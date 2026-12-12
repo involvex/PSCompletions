@@ -4,26 +4,26 @@
     <a href="README.md">English</a> |
     <span>简体中文</span> |
     <a href="https://www.powershellgallery.com/packages/PSCompletions">PowerShell Gallery</a> |
-    <a href="https://github.com/abgox/PSCompletions">GitHub</a> |
+    <a href="https://github.com/involvex/PSCompletions">GitHub</a> |
     <a href="https://atomgit.com/abgox/PSCompletions">AtomGit</a> |
     <a href="https://gitee.com/abgox/PSCompletions">Gitee</a>
 </p>
 
 <p align="center">
-    <a href="https://github.com/abgox/PSCompletions/blob/main/LICENSE">
-        <img src="https://img.shields.io/github/license/abgox/PSCompletions" alt="license" />
+    <a href="https://github.com/involvex/PSCompletions/blob/main/LICENSE">
+        <img src="https://img.shields.io/github/license/involvex/PSCompletions" alt="license" />
     </a>
     <a href="https://www.powershellgallery.com/packages/PSCompletions">
         <img src="https://img.shields.io/powershellgallery/v/PSCompletions?label=version" alt="module version" />
     </a>
     <a href="../index/completions.zh-CN.md">
-        <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fabgox%2FPSCompletions%2Frefs%2Fheads%2Findex%2Fcompletions.json&query=%24.count&label=completions" alt="completions" />
+        <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Finvolvex%2FPSCompletions%2Frefs%2Fheads%2Findex%2Fcompletions.json&query=%24.count&label=completions" alt="completions" />
     </a>
     <a href="https://www.powershellgallery.com/packages/PSCompletions">
         <img src="https://img.shields.io/powershellgallery/dt/PSCompletions" alt="PowerShell Gallery" />
     </a>
-    <a href="https://github.com/abgox/PSCompletions">
-        <img src="https://img.shields.io/github/created-at/abgox/PSCompletions" alt="created" />
+    <a href="https://github.com/involvex/PSCompletions">
+        <img src="https://img.shields.io/github/created-at/involvex/PSCompletions" alt="created" />
     </a>
 </p>
 
@@ -59,7 +59,7 @@
    - bash / zsh / fish - 运行 [安装脚本](install.sh)
 
      ```shell
-     curl -fsSL https://raw.githubusercontent.com/abgox/PSCompletions/main/install.sh | sh
+     curl -fsSL https://raw.githubusercontent.com/involvex/PSCompletions/main/install.sh | sh
      ```
 
    - [Scoop](https://scoop.sh)

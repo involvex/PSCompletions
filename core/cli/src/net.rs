@@ -8,14 +8,13 @@ use serde_json::Value;
 use crate::data::{remove_completion_entry, Settings};
 use crate::validate::{is_valid_name, normalize_alias_list};
 
-/// Default completion source URLs (order follows the module's language preference).
-/// The raw CDN hosts, not the `/<repo>/raw/` pages: those answer with a redirect to the same content, so every request would pay a hop for nothing.
-const GITEE: &str = "https://raw.giteeusercontent.com/abgox/PSCompletions/raw/main";
-const GITHUB: &str = "https://raw.githubusercontent.com/abgox/PSCompletions/main";
-const GH_PAGES: &str = "https://abgox.github.io/PSCompletions";
+/// Default completion source: this fork's GitHub raw library.
+/// The raw host, not the `/<repo>/raw/` page: that page answers with a redirect to the same content, so every request would pay a hop for nothing.
+/// The upstream GitHub repository and its Pages site no longer answer, and the Gitee copies serve an older index that lacks this fork's packs.
+const FORK: &str = "https://raw.githubusercontent.com/involvex/PSCompletions/main";
 
 /// Derive the index-branch variant of a content base: only raw-style bases ending in the branch segment `main` qualify (`.../raw/main` -> `.../raw/index`).
-/// Anything else (Pages roots, custom path prefixes, bare hosts) has no known index layout and is tried as-is: guessing `.../index` there wastes a request at best (GH_PAGES: a 404 before the fallback heals it) and mangles the URL at worst.
+/// Anything else (a site root, a custom path prefix, a bare host) has no known index layout and is tried as-is: guessing `.../index` there wastes a request at best and mangles the URL at worst.
 fn index_branch_url(base: &str) -> Option<String> {
     let b = base.trim_end_matches('/');
     let (head, last) = b.rsplit_once('/')?;
@@ -61,7 +60,7 @@ pub fn official_sources(data_dir: &str, language: &str) -> Vec<String> {
             .iter()
             .find(|n| n.get("name").and_then(|x| x.as_str()) == Some(name))
     }
-    let mut out = vec![GITEE.to_string(), GITHUB.to_string(), GH_PAGES.to_string()];
+    let mut out = vec![FORK.to_string()];
     let lang_file = if language.starts_with("zh") {
         "zh-CN"
     } else {
@@ -108,7 +107,7 @@ pub fn is_official_source(data_dir: &str, language: &str, url: &str) -> bool {
             .any(|o| o == u.trim_end_matches('/'))
 }
 
-/// Source URLs: `config.url` if set, else defaults (zh prefers gitee first).
+/// Source URLs: `config.url` if set, else this fork's GitHub raw library.
 pub fn resolve_urls(settings: &Settings) -> Vec<String> {
     if let Some(u) = settings.config.get("url").and_then(|v| v.as_str()) {
         let u = u.trim();
@@ -116,11 +115,7 @@ pub fn resolve_urls(settings: &Settings) -> Vec<String> {
             return vec![u.to_string()];
         }
     }
-    if settings.language().starts_with("zh") {
-        vec![GITEE.into(), GITHUB.into(), GH_PAGES.into()]
-    } else {
-        vec![GITHUB.into(), GITEE.into(), GH_PAGES.into()]
-    }
+    vec![FORK.into()]
 }
 
 /// Shared blocking HTTP client: built once, reused across requests and threads (reqwest's blocking Client is Send + Sync and keeps a connection pool).
@@ -772,22 +767,17 @@ mod tests {
     }
 
     #[test]
-    fn resolve_urls_prefers_language_order() {
+    fn resolve_urls_uses_the_fork() {
+        let fork = "https://raw.githubusercontent.com/involvex/PSCompletions/main";
         let s = Settings::default();
-        let urls = resolve_urls(&s);
-        assert_eq!(urls.len(), 3);
-        assert!(
-            urls[0].contains("raw.githubusercontent.com")
-                || urls[0].contains("raw.giteeusercontent.com")
-        );
-        // The defaults point at the raw CDN hosts: the `/<repo>/raw/` page forms answer with a redirect to the same bytes, so a default that used them would pay a hop on every request.
-        assert!(urls
-            .contains(&"https://raw.githubusercontent.com/abgox/PSCompletions/main".to_string()));
-        assert!(urls.contains(
-            &"https://raw.giteeusercontent.com/abgox/PSCompletions/raw/main".to_string()
-        ));
-        assert!(!urls.contains(&"https://github.com/abgox/PSCompletions/raw/main".to_string()));
-        assert!(!urls.contains(&"https://gitee.com/abgox/PSCompletions/raw/main".to_string()));
+        assert_eq!(resolve_urls(&s), vec![fork.to_string()]);
+        // Language no longer picks a mirror: zh-CN and en-US share this fork's library.
+        let mut zh = Settings::default();
+        zh.config["language"] = serde_json::json!("zh-CN");
+        assert_eq!(resolve_urls(&zh), vec![fork.to_string()]);
+        // The default is the raw host, not the page that redirects to it.
+        assert!(!resolve_urls(&s)
+            .contains(&"https://github.com/involvex/PSCompletions/raw/main".to_string()));
     }
 
     #[test]
@@ -839,7 +829,10 @@ mod tests {
         std::fs::remove_dir_all(&base).ok();
         let bare = test_base();
         let src = official_sources(bare.to_str().unwrap(), "en-US");
-        assert_eq!(src.len(), 3);
+        assert_eq!(
+            src,
+            vec!["https://raw.githubusercontent.com/involvex/PSCompletions/main".to_string()]
+        );
         std::fs::remove_dir_all(&bare).ok();
     }
 

@@ -4,6 +4,7 @@ English | [简体中文](./CHANGELOG.zh-CN.md)
 
 ## Unreleased
 
+- cli: Pointed the completion source at this fork's GitHub raw URL, because the upstream GitHub repository and Pages site no longer answer.
 - bridge: Trigger aliases can now contain multiple words and are matched by their longest leading token sequence
   - Add `npx vite` as a trigger alias for `vite`: `psc alias add vite "npx vite"`
   - `npx vite <Tab>` then triggers `vite`'s completion instead of `npx`'s `vite` completion

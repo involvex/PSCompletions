@@ -336,7 +336,8 @@
               "name": "url",
               "tip": [
                 "Set the url of the completion library.",
-                "The default value is \"\", and it will select GitHub or Gitee repository based on the language."
+                "The default value is \"\", and it uses this fork's GitHub raw library.",
+                "A base ending in main is read from the index branch for the index, then from main for the completion files."
               ],
               "example": [
                 {
@@ -353,28 +354,15 @@
                   "name": "\"\"",
                   "tip": [
                     "Default.",
-                    "Set to \"\"",
-                    "It will select GitHub or Gitee repository based on the language.",
-                    "Chinese: https://raw.giteeusercontent.com/abgox/PSCompletions/raw/main",
-                    "Other: https://raw.githubusercontent.com/abgox/PSCompletions/main"
+                    "Set to \"\".",
+                    "Uses this fork's GitHub raw library: https://raw.githubusercontent.com/involvex/PSCompletions/main",
+                    "A base ending in main is read from the index branch for the index, then from main for the completion files."
                   ]
                 },
                 {
-                  "name": "\"https://gh-proxy.org/https://raw.githubusercontent.com/abgox/PSCompletions/main\"",
+                  "name": "\"https://raw.githubusercontent.com/involvex/PSCompletions/main\"",
                   "tip": [
-                    "Use GitHub + Proxy as the completion library."
-                  ]
-                },
-                {
-                  "name": "\"https://raw.giteeusercontent.com/abgox/PSCompletions/raw/main\"",
-                  "tip": [
-                    "Use Gitee as the completion library."
-                  ]
-                },
-                {
-                  "name": "\"https://raw.githubusercontent.com/abgox/PSCompletions/main\"",
-                  "tip": [
-                    "Use GitHub as the completion library."
+                    "Use this fork's GitHub raw library."
                   ]
                 }
               ]
@@ -1931,7 +1919,7 @@
       "\n",
       "<@Cyan>[Other]\n",
       "Website : <@Blue>https://pscompletions.abgox.com<@Cyan>\n",
-      "GitHub  : <@Blue>https://github.com/abgox/PSCompletions<@Cyan>\n",
+      "GitHub  : <@Blue>https://github.com/involvex/PSCompletions<@Cyan>\n",
       "AtomGit : <@Blue>https://atomgit.com/abgox/PSCompletions<@Cyan>\n",
       "Gitee   : <@Blue>https://gitee.com/abgox/PSCompletions<@Cyan>\n",
       "\n",
@@ -1956,7 +1944,7 @@
         "<@Cyan>[Version]\n",
         "<@Blue><@Magenta>{{Version}} <@Cyan>> <@Magenta>{{NewVersion}}\n",
         "<@Cyan>[Changelog]\n",
-        "GitHub  : <@Blue>https://github.com/abgox/PSCompletions/blob/main/module/CHANGELOG.md<@Cyan>\n",
+        "GitHub  : <@Blue>https://github.com/involvex/PSCompletions/blob/main/module/CHANGELOG.md<@Cyan>\n",
         "AtomGit : <@Blue>https://atomgit.com/abgox/PSCompletions/blob/main/module/CHANGELOG.zh-CN.md<@Cyan>\n",
         "Gitee   : <@Blue>https://gitee.com/abgox/PSCompletions/blob/main/module/CHANGELOG.md<@Cyan>\n",
         "<@Cyan>[Suggestion]\n",

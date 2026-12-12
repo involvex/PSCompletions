@@ -273,7 +273,7 @@ All keys live in one object (`settings.json` → `config`), managed through `con
 
 | Key | Type / range | Default |
 | --- | --- | --- |
-| `url` | string, empty or `http(s)://…` | `""` (auto: Gitee/GitHub by language, then the Pages root; raw-style bases ending in `main` are tried on the `index` branch first, then the legacy layout; a custom URL is tried as-is). Setting a non-official URL (anything outside the psc manifest's `config core url` candidates, see `design/trust.md`) prints a trust warning. |
+| `url` | string, empty or `http(s)://…` | `""` (auto: `https://raw.githubusercontent.com/involvex/PSCompletions/main`; raw-style bases ending in `main` are tried on the `index` branch first, then the legacy layout; a custom URL is tried as-is). Setting a non-official URL (anything outside the psc manifest's `config core url` candidates, see `design/trust.md`) prints a trust warning. |
 | `language` | string | `en-US` (Rust fallback; the module bootstraps `$PSUICulture` via `--language` at init) |
 
 **`menu`** (completion menu):

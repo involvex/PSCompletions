@@ -334,7 +334,8 @@
               "name": "url",
               "tip": [
                 "设置补全库的 url。",
-                "默认值为 \"\"，表示根据语言自动选择仓库(GitHub/Gitee)。"
+                "默认值为 \"\"，使用本仓库在 GitHub 上的 raw 补全库。",
+                "以 main 结尾的地址会先从 index 分支读取索引，再从 main 读取补全文件。"
               ],
               "example": [
                 {
@@ -351,28 +352,15 @@
                   "name": "\"\"",
                   "tip": [
                     "默认值。",
-                    "设置为 \"\"",
-                    "它表示根据语言自动选择仓库(GitHub/Gitee)。",
-                    "中文: https://raw.giteeusercontent.com/abgox/PSCompletions/raw/main",
-                    "其他: https://raw.githubusercontent.com/abgox/PSCompletions/main"
+                    "设置为 \"\"。",
+                    "使用本仓库在 GitHub 上的 raw 补全库: https://raw.githubusercontent.com/involvex/PSCompletions/main",
+                    "以 main 结尾的地址会先从 index 分支读取索引，再从 main 读取补全文件。"
                   ]
                 },
                 {
-                  "name": "\"https://gh-proxy.org/https://raw.githubusercontent.com/abgox/PSCompletions/main\"",
+                  "name": "\"https://raw.githubusercontent.com/involvex/PSCompletions/main\"",
                   "tip": [
-                    "使用 GitHub + Proxy 作为补全库"
-                  ]
-                },
-                {
-                  "name": "\"https://raw.giteeusercontent.com/abgox/PSCompletions/raw/main\"",
-                  "tip": [
-                    "使用 Gitee 作为补全库"
-                  ]
-                },
-                {
-                  "name": "\"https://raw.githubusercontent.com/abgox/PSCompletions/main\"",
-                  "tip": [
-                    "使用 GitHub 作为补全库"
+                    "使用本仓库在 GitHub 上的 raw 补全库。"
                   ]
                 }
               ]
@@ -1929,7 +1917,7 @@
       "\n",
       "<@Cyan>[其他]\n",
       "Website : <@Blue>https://pscompletions.abgox.com<@Cyan>\n",
-      "GitHub  : <@Blue>https://github.com/abgox/PSCompletions<@Cyan>\n",
+      "GitHub  : <@Blue>https://github.com/involvex/PSCompletions<@Cyan>\n",
       "AtomGit : <@Blue>https://atomgit.com/abgox/PSCompletions<@Cyan>\n",
       "Gitee   : <@Blue>https://gitee.com/abgox/PSCompletions<@Cyan>\n",
       "\n",
@@ -1954,7 +1942,7 @@
         "<@Cyan>[版本]\n",
         "<@Blue><@Magenta>{{Version}} <@Cyan>> <@Magenta>{{NewVersion}}\n",
         "<@Cyan>[日志]\n",
-        "GitHub  : <@Blue>https://github.com/abgox/PSCompletions/blob/main/module/CHANGELOG.zh-CN.md<@Cyan>\n",
+        "GitHub  : <@Blue>https://github.com/involvex/PSCompletions/blob/main/module/CHANGELOG.zh-CN.md<@Cyan>\n",
         "AtomGit : <@Blue>https://atomgit.com/abgox/PSCompletions/blob/main/module/CHANGELOG.zh-CN.md<@Cyan>\n",
         "Gitee   : <@Blue>https://gitee.com/abgox/PSCompletions/blob/main/module/CHANGELOG.zh-CN.md<@Cyan>\n",
         "<@Cyan>[建议]\n",

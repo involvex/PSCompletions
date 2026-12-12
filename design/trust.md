@@ -28,9 +28,9 @@ Same as installing software, two legs:
 
 An official source is any `config.core.url` value the project itself suggests:
 
-- `""` (auto: Gitee/GitHub by language, then the Pages root), or
+- `""` (auto: this fork's GitHub raw library, `https://raw.githubusercontent.com/involvex/PSCompletions/main`), or
 - a candidate from the installed psc manifest's `config core url` value list (`next → config → core → url → next[].name`, quotes stripped), or
-- a static default base (`core/cli/src/net.rs`: Gitee, GitHub, Pages root) when the manifest is unreadable.
+- a static default base (`core/cli/src/net.rs`: that same raw URL) when the manifest is unreadable.
 
 Setting any other URL prints a one-time warning (`url_untrusted`, text + `--json` `warning` field): the source is unreviewed and its `hooks.lua` runs with the user's privileges.
 Clearing `url` back to `""` returns to official.
