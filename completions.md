@@ -615,6 +615,7 @@ English | [简体中文](./completions.zh-CN.md)
 |[run0](https://github.com/systemd/systemd)|Elevate privileges interactively.|
 |[runcon@GNU](https://www.gnu.org/software/coreutils/)|Run a program in a different SELinux security context.|
 |[runcon@uutils](https://uutils.org)|Run command with specified security context under SELinux enabled systems.|
+|[rune](https://github.com/anomalyco/rune)|Project scaffolding, pin checks, and cross-platform guarded hot reload for Rune apps.|
 |[runuser](https://github.com/util-linux/util-linux)|Run a command with the effective user ID and group ID of <user>.<br>Without -u, fall back to su(1)-compatible semantics.|
 |[rustc](https://doc.rust-lang.org/rustc)|The Rust compiler|
 |[rustfmt](https://github.com/rust-lang/rustfmt)|A tool for formatting Rust code according to style guidelines.|

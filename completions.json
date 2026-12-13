@@ -1,5 +1,5 @@
 {
-  "count": 879,
+  "count": 880,
   "update": {
     "7z": "cac4d4accba5c11d5b3ae1fde2e491070f69e522c974cc3004950acea1ffa593",
     "accessdb": "11f75135b12fe904afe6e383a3c12bab63005550e28f361fb43b7acbf1aa1c91",
@@ -608,6 +608,7 @@
     "run0": "61dcbc96f7c7c64ca79891e2bbfe68747eb2941964f325c70a60a6ef5e0e092a",
     "runcon@GNU": "39d1b2c43e15e4773346a3a282b40ce159f223573a7a02720d4ea852c9439b41",
     "runcon@uutils": "4702eff7d4f00568f2550dd0f4056403155c0832175c7efb0d009ecee65b7e3c",
+    "rune": "d854fc8bbb5806d3727c15fdefc6385ea893caac63a0a3ebea11e5b991b56a2a",
     "runuser": "4ec89dcbb58f1bb9d7b5b36e42427d2dc0c7fedfc2b920ff96044e62426b1f1a",
     "rustc": "7534b15f5c65fe820f04db83fb4a24c9bece5f4b0f83c9f0ff641f4c3214add3",
     "rustfmt": "6a6deb843f3579c710bab4c59c36faed8c6a17c55b7a25eac90f323653929452",
@@ -7715,6 +7716,17 @@
       "zh-CN": {
         "url": "https://uutils.org",
         "description": "在启用 SELinux 的系统上以指定的安全上下文运行命令"
+      }
+    },
+    "rune": {
+      "id": "f9cd5af7-b963-4679-b884-4c42cebb115c",
+      "en-US": {
+        "url": "https://github.com/anomalyco/rune",
+        "description": "Project scaffolding, pin checks, and cross-platform guarded hot reload for Rune apps."
+      },
+      "zh-CN": {
+        "url": "https://github.com/anomalyco/rune",
+        "description": "面向 Rune 应用的项目脚手架、固定依赖检查，以及跨平台受保护热重载。"
       }
     },
     "runuser": {

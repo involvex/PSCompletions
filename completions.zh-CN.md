@@ -615,6 +615,7 @@
 |[run0](https://github.com/systemd/systemd)|交互式提升权限。|
 |[runcon@GNU](https://www.gnu.org/software/coreutils/)|在不同的 SELinux 安全上下文中运行程序。|
 |[runcon@uutils](https://uutils.org)|在启用 SELinux 的系统上以指定的安全上下文运行命令|
+|[rune](https://github.com/anomalyco/rune)|面向 Rune 应用的项目脚手架、固定依赖检查，以及跨平台受保护热重载。|
 |[runuser](https://github.com/util-linux/util-linux)|以 <user> 的有效用户 ID 和组 ID 运行命令。<br>未指定 -u 时，回退到与 su(1) 兼容的语义。|
 |[rustc](https://doc.rust-lang.org/rustc)|Rust 编译器|
 |[rustfmt](https://github.com/rust-lang/rustfmt)|根据风格指南格式化 Rust 代码的工具。|
