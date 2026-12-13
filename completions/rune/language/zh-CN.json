@@ -1,0 +1,2270 @@
+{
+  "meta": {
+    "url": "https://github.com/anomalyco/rune",
+    "description": [
+      "面向 Rune 应用的项目脚手架、固定依赖检查，以及跨平台受保护热重载。"
+    ]
+  },
+  "next": [
+    {
+      "name": "android",
+      "tip": [
+        "构建、签名、安装并启动 Android APK（Windows、macOS、Linux）。"
+      ],
+      "option": [
+        {
+          "name": "--abi",
+          "usage": [
+            "--abi <abi>"
+          ],
+          "tip": [
+            "目标 ABI（可重复或以逗号分隔）。",
+            "默认将多个 ABI 打入一个通用 APK。",
+            "可能值: arm64-v8a, armeabi-v7a, x86_64, x86"
+          ],
+          "repeat": 99,
+          "next": [
+            {
+              "name": "arm64-v8a"
+            },
+            {
+              "name": "armeabi-v7a"
+            },
+            {
+              "name": "x86"
+            },
+            {
+              "name": "x86_64"
+            }
+          ]
+        },
+        {
+          "name": "--android-manifest",
+          "usage": [
+            "--android-manifest <file>"
+          ],
+          "tip": [
+            "AndroidManifest.xml 路径（默认：<crate>/AndroidManifest.xml）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--compile-sdk",
+          "usage": [
+            "--compile-sdk <api>"
+          ],
+          "tip": [
+            "$ANDROID_HOME/platforms 下的特定 SDK 平台 API。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "解析工具链并打印构建计划，但不执行。"
+          ]
+        },
+        {
+          "name": "--features",
+          "alias": [
+            "-F"
+          ],
+          "usage": [
+            "-F, --features <a,b>"
+          ],
+          "tip": [
+            "额外的 Cargo features（可重复或以逗号分隔）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--key-alias",
+          "usage": [
+            "--key-alias <alias>"
+          ],
+          "tip": [
+            "签名密钥别名（环境变量：RUNE_ANDROID_KEY_ALIAS）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--key-pass",
+          "usage": [
+            "--key-pass <pass>"
+          ],
+          "tip": [
+            "签名密钥密码（环境变量：RUNE_ANDROID_KEY_PASS；默认与 store-pass 相同）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--keystore",
+          "usage": [
+            "--keystore <file>"
+          ],
+          "tip": [
+            "发布签名密钥库（环境变量：RUNE_ANDROID_KEYSTORE）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--lib-name",
+          "usage": [
+            "--lib-name <stem>"
+          ],
+          "tip": [
+            "覆盖原生库词干（不含 `lib` 前缀或 `.so`）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "应用的 Cargo.toml 路径（默认自动检测）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--min-sdk",
+          "usage": [
+            "--min-sdk <api>"
+          ],
+          "tip": [
+            "最低 Android API 级别（默认：清单 minSdkVersion 或 26）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--ndk",
+          "usage": [
+            "--ndk <dir>"
+          ],
+          "tip": [
+            "覆盖 Android NDK 根目录（否则使用 ANDROID_NDK_LATEST_HOME / ANDROID_NDK_HOME）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-default-features",
+          "tip": [
+            "向 Cargo 传递 --no-default-features。"
+          ]
+        },
+        {
+          "name": "--out-dir",
+          "alias": [
+            "-o"
+          ],
+          "usage": [
+            "-o, --out-dir <dir>"
+          ],
+          "tip": [
+            "已构建 APK 的输出目录。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--package",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --package <name>"
+          ],
+          "tip": [
+            "Cargo 包名。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "以 release 配置构建原生库。"
+          ]
+        },
+        {
+          "name": "--require-symbol",
+          "usage": [
+            "--require-symbol <sym>"
+          ],
+          "tip": [
+            "额外要求导出的 .so 符号（可重复）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--res",
+          "usage": [
+            "--res <dir>"
+          ],
+          "tip": [
+            "通过 `aapt2 compile --dir` 编译的 Android 资源目录。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--rune-kotlin-dir",
+          "usage": [
+            "--rune-kotlin-dir <dir>"
+          ],
+          "tip": [
+            "覆盖 Rune 的 Kotlin 宿主源码（`dev.rune.*`）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--sdk",
+          "usage": [
+            "--sdk <dir>"
+          ],
+          "tip": [
+            "覆盖 Android SDK 根目录（否则使用 ANDROID_HOME / ANDROID_SDK_ROOT）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--skip-so-check",
+          "tip": [
+            "跳过原生 .so 符号与 DT_NEEDED 校验。"
+          ]
+        },
+        {
+          "name": "--source",
+          "usage": [
+            "--source <path>"
+          ],
+          "tip": [
+            "额外的 Kotlin/Java 源目录或文件（可重复）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--split-per-abi",
+          "tip": [
+            "为每个请求的 ABI 各生成一个 APK，而不是通用 APK。"
+          ]
+        },
+        {
+          "name": "--store-pass",
+          "usage": [
+            "--store-pass <pass>"
+          ],
+          "tip": [
+            "密钥库密码（环境变量：RUNE_ANDROID_STORE_PASS）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--target-dir",
+          "usage": [
+            "--target-dir <dir>"
+          ],
+          "tip": [
+            "覆盖 Cargo 目标目录。"
+          ],
+          "next": []
+        }
+      ],
+      "next": [
+        {
+          "name": "build",
+          "tip": [
+            "为 Rune 应用构建已签名的 Android APK。"
+          ]
+        },
+        {
+          "name": "run",
+          "tip": [
+            "为 Rune 应用构建、安装并启动 Android APK。"
+          ],
+          "option": [
+            {
+              "name": "--abi",
+              "usage": [
+                "--abi <abi>"
+              ],
+              "tip": [
+                "目标 ABI（可重复或以逗号分隔）。",
+                "默认将多个 ABI 打入一个通用 APK。",
+                "可能值: arm64-v8a, armeabi-v7a, x86_64, x86"
+              ],
+              "repeat": 99,
+              "next": [
+                {
+                  "name": "arm64-v8a"
+                },
+                {
+                  "name": "armeabi-v7a"
+                },
+                {
+                  "name": "x86"
+                },
+                {
+                  "name": "x86_64"
+                }
+              ]
+            },
+            {
+              "name": "--activity",
+              "usage": [
+                "--activity <name>"
+              ],
+              "tip": [
+                "启动 Activity 名称（默认：清单 LAUNCHER 或 dev.rune.RuneActivity）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--android-manifest",
+              "usage": [
+                "--android-manifest <file>"
+              ],
+              "tip": [
+                "AndroidManifest.xml 路径（默认：<crate>/AndroidManifest.xml）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--compile-sdk",
+              "usage": [
+                "--compile-sdk <api>"
+              ],
+              "tip": [
+                "$ANDROID_HOME/platforms 下的特定 SDK 平台 API。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--dry-run",
+              "tip": [
+                "解析工具链并打印构建计划，但不执行。"
+              ]
+            },
+            {
+              "name": "--features",
+              "alias": [
+                "-F"
+              ],
+              "usage": [
+                "-F, --features <a,b>"
+              ],
+              "tip": [
+                "额外的 Cargo features（可重复或以逗号分隔）。"
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--inspect-socket",
+              "usage": [
+                "--inspect-socket <addr>"
+              ],
+              "tip": [
+                "启动时传递 `--es dev.rune.INSPECT_SOCKET <addr>`。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--key-alias",
+              "usage": [
+                "--key-alias <alias>"
+              ],
+              "tip": [
+                "签名密钥别名（环境变量：RUNE_ANDROID_KEY_ALIAS）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--key-pass",
+              "usage": [
+                "--key-pass <pass>"
+              ],
+              "tip": [
+                "签名密钥密码（环境变量：RUNE_ANDROID_KEY_PASS；默认与 store-pass 相同）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--keystore",
+              "usage": [
+                "--keystore <file>"
+              ],
+              "tip": [
+                "发布签名密钥库（环境变量：RUNE_ANDROID_KEYSTORE）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--lib-name",
+              "usage": [
+                "--lib-name <stem>"
+              ],
+              "tip": [
+                "覆盖原生库词干（不含 `lib` 前缀或 `.so`）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "应用的 Cargo.toml 路径（默认自动检测）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--min-sdk",
+              "usage": [
+                "--min-sdk <api>"
+              ],
+              "tip": [
+                "最低 Android API 级别（默认：清单 minSdkVersion 或 26）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--ndk",
+              "usage": [
+                "--ndk <dir>"
+              ],
+              "tip": [
+                "覆盖 Android NDK 根目录（否则使用 ANDROID_NDK_LATEST_HOME / ANDROID_NDK_HOME）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-default-features",
+              "tip": [
+                "向 Cargo 传递 --no-default-features。"
+              ]
+            },
+            {
+              "name": "--no-launch",
+              "tip": [
+                "用 `adb install -r` 安装 APK，但不启动。"
+              ]
+            },
+            {
+              "name": "--out-dir",
+              "alias": [
+                "-o"
+              ],
+              "usage": [
+                "-o, --out-dir <dir>"
+              ],
+              "tip": [
+                "已构建 APK 的输出目录。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--package",
+              "alias": [
+                "-p"
+              ],
+              "usage": [
+                "-p, --package <name>"
+              ],
+              "tip": [
+                "Cargo 包名。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--release",
+              "tip": [
+                "以 release 配置构建原生库。"
+              ]
+            },
+            {
+              "name": "--require-symbol",
+              "usage": [
+                "--require-symbol <sym>"
+              ],
+              "tip": [
+                "额外要求导出的 .so 符号（可重复）。"
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--res",
+              "usage": [
+                "--res <dir>"
+              ],
+              "tip": [
+                "通过 `aapt2 compile --dir` 编译的 Android 资源目录。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--rune-kotlin-dir",
+              "usage": [
+                "--rune-kotlin-dir <dir>"
+              ],
+              "tip": [
+                "覆盖 Rune 的 Kotlin 宿主源码（`dev.rune.*`）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--sdk",
+              "usage": [
+                "--sdk <dir>"
+              ],
+              "tip": [
+                "覆盖 Android SDK 根目录（否则使用 ANDROID_HOME / ANDROID_SDK_ROOT）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--serial",
+              "alias": [
+                "-s"
+              ],
+              "usage": [
+                "-s, --serial <id>"
+              ],
+              "tip": [
+                "目标 adb 设备或模拟器序列号。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--skip-so-check",
+              "tip": [
+                "跳过原生 .so 符号与 DT_NEEDED 校验。"
+              ]
+            },
+            {
+              "name": "--source",
+              "usage": [
+                "--source <path>"
+              ],
+              "tip": [
+                "额外的 Kotlin/Java 源目录或文件（可重复）。"
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--split-per-abi",
+              "tip": [
+                "为每个请求的 ABI 各生成一个 APK，而不是通用 APK。"
+              ]
+            },
+            {
+              "name": "--store-pass",
+              "usage": [
+                "--store-pass <pass>"
+              ],
+              "tip": [
+                "密钥库密码（环境变量：RUNE_ANDROID_STORE_PASS）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--target-dir",
+              "usage": [
+                "--target-dir <dir>"
+              ],
+              "tip": [
+                "覆盖 Cargo 目标目录。"
+              ],
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "capture",
+      "tip": [
+        "检查、比较或保存隐私安全的观测 .runecap 诊断包。"
+      ],
+      "next": [
+        {
+          "name": "diff",
+          "usage": [
+            "diff <base.runecap> <other.runecap>"
+          ],
+          "tip": [
+            "比较两个 .runecap 诊断包。"
+          ],
+          "option": [
+            {
+              "name": "--json",
+              "tip": [
+                "输出机器可读的 JSON。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "inspect",
+          "usage": [
+            "inspect <file.runecap>"
+          ],
+          "tip": [
+            "检查一个 .runecap 诊断包。"
+          ],
+          "option": [
+            {
+              "name": "--json",
+              "tip": [
+                "输出机器可读的 JSON。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "save",
+          "tip": [
+            "从活动的 inspect socket 保存隐私安全的 .runecap 诊断包。"
+          ],
+          "option": [
+            {
+              "name": "--build-id",
+              "usage": [
+                "--build-id <id>"
+              ],
+              "tip": [
+                "可选的非敏感构建标识。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "输出机器可读的 JSON。"
+              ]
+            },
+            {
+              "name": "--max-bytes",
+              "usage": [
+                "--max-bytes <n>"
+              ],
+              "tip": [
+                "字节预算（超出时会明确截断最旧观测）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--out",
+              "usage": [
+                "--out <file>"
+              ],
+              "tip": [
+                "输出 .runecap 文件路径。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键（默认：主窗口）。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "view",
+          "usage": [
+            "view <file.runecap>"
+          ],
+          "tip": [
+            "查看一个 .runecap 诊断包。"
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "解析查看器计划，但不执行。"
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "输出机器可读的 JSON。"
+              ]
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "Cargo.toml 路径。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--viewer-bin",
+              "usage": [
+                "--viewer-bin <path>"
+              ],
+              "tip": [
+                "查看器二进制路径。"
+              ],
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "tip": [
+        "校验 Rune git/[patch.crates-io] pin，并运行 `cargo check`。"
+      ],
+      "option": [
+        {
+          "name": "--lock",
+          "usage": [
+            "--lock <Cargo.lock>"
+          ],
+          "tip": [
+            "Cargo.lock 路径（默认：工作区 Cargo.lock）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Cargo.toml 路径（默认自动检测）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--pins-only",
+          "tip": [
+            "仅校验 Rune pin；跳过 `cargo check`。"
+          ]
+        },
+        {
+          "name": "--rune-manifest",
+          "usage": [
+            "--rune-manifest <Cargo.toml>"
+          ],
+          "tip": [
+            "用于读取必需 [patch.crates-io] 的 Rune 根 Cargo.toml。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--wasm-bindgen-cli",
+          "usage": [
+            "--wasm-bindgen-cli <version>"
+          ],
+          "tip": [
+            "验证 Cargo.lock 中的 wasm-bindgen 与该 CLI 版本匹配。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "dev",
+      "tip": [
+        "以受保护热补丁运行应用（或自动回退到监视并重启）。"
+      ],
+      "option": [
+        {
+          "name": "--bin",
+          "usage": [
+            "--bin <name>"
+          ],
+          "tip": [
+            "二进制目标名称。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--features",
+          "alias": [
+            "-F"
+          ],
+          "usage": [
+            "-F, --features <a,b>"
+          ],
+          "tip": [
+            "额外的 Cargo features（可重复或以逗号分隔）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--interactive",
+          "usage": [
+            "--interactive[=<bool>]"
+          ],
+          "tip": [
+            "启用或禁用 dx 交互式 TUI（默认在 TTY 上自动开启）。",
+            "可能值: true, false"
+          ],
+          "next": [
+            {
+              "name": "false"
+            },
+            {
+              "name": "true"
+            }
+          ]
+        },
+        {
+          "name": "--jobs",
+          "alias": [
+            "-j"
+          ],
+          "usage": [
+            "-j, --jobs <n>"
+          ],
+          "tip": [
+            "Cargo 构建并行数（默认：RUNE_DEV_JOBS / CARGO_BUILD_JOBS / 2）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "应用的 Cargo.toml 路径（默认自动检测）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--mode",
+          "usage": [
+            "--mode <auto|hot|restart>"
+          ],
+          "tip": [
+            "开发循环模式（默认：auto）。",
+            "可能值: auto, hot, restart"
+          ],
+          "next": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "hot"
+            },
+            {
+              "name": "restart"
+            }
+          ]
+        },
+        {
+          "name": "--no-interactive",
+          "tip": [
+            "禁用 dx 交互式 TUI（等价于 --interactive=false）。"
+          ]
+        },
+        {
+          "name": "--package",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --package <name>"
+          ],
+          "tip": [
+            "Cargo 包名。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--patch",
+          "usage": [
+            "--patch <glob>"
+          ],
+          "tip": [
+            "可用于实时函数体补丁的相对源 glob（可重复）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--port",
+          "usage": [
+            "--port <port>"
+          ],
+          "tip": [
+            "dx 热补丁开发服务器端口（默认：18745）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--target-dir",
+          "usage": [
+            "--target-dir <dir>"
+          ],
+          "tip": [
+            "覆盖 Cargo 目标目录（默认：<workspace>/target）。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "doctor",
+      "tip": [
+        "检查 Rust 工具链、`dx` 0.7.10 状态、平台库与项目配置。"
+      ],
+      "option": [
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Rune 应用的 Cargo.toml 路径。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--rune-manifest",
+          "usage": [
+            "--rune-manifest <Cargo.toml>"
+          ],
+          "tip": [
+            "用于对照检查 [patch.crates-io] 的 Rune 根 Cargo.toml。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "usage": [
+        "help [cmd]"
+      ],
+      "tip": [
+        "显示某命令的帮助。"
+      ],
+      "next": [
+        {
+          "name": "android",
+          "tip": [
+            "显示 `android` 的帮助。"
+          ]
+        },
+        {
+          "name": "capture",
+          "tip": [
+            "显示 `capture` 的帮助。"
+          ]
+        },
+        {
+          "name": "check",
+          "tip": [
+            "显示 `check` 的帮助。"
+          ]
+        },
+        {
+          "name": "dev",
+          "tip": [
+            "显示 `dev` 的帮助。"
+          ]
+        },
+        {
+          "name": "doctor",
+          "tip": [
+            "显示 `doctor` 的帮助。"
+          ]
+        },
+        {
+          "name": "help",
+          "tip": [
+            "显示 `help` 的帮助。"
+          ]
+        },
+        {
+          "name": "inspect",
+          "tip": [
+            "显示 `inspect` 的帮助。"
+          ]
+        },
+        {
+          "name": "new",
+          "tip": [
+            "显示 `new` 的帮助。"
+          ]
+        },
+        {
+          "name": "pins",
+          "tip": [
+            "显示 `pins` 的帮助。"
+          ]
+        },
+        {
+          "name": "preview",
+          "tip": [
+            "显示 `preview` 的帮助。"
+          ]
+        },
+        {
+          "name": "replay",
+          "tip": [
+            "显示 `replay` 的帮助。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inspect",
+      "tip": [
+        "通过活动的 --inspect-socket 查询、控制、捕获或桥接 MCP。"
+      ],
+      "option": [
+        {
+          "name": "--compact",
+          "tip": [
+            "输出单行紧凑 JSON，而不是美化 JSON。"
+          ]
+        },
+        {
+          "name": "--socket",
+          "usage": [
+            "--socket <path>"
+          ],
+          "tip": [
+            "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+          ],
+          "next": []
+        }
+      ],
+      "next": [
+        {
+          "name": "action",
+          "usage": [
+            "action <action>"
+          ],
+          "tip": [
+            "派发带修订栅栏的语义无障碍动作。"
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--custom-id",
+              "usage": [
+                "--custom-id <id>"
+              ],
+              "tip": [
+                "自定义动作 id。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--key",
+              "usage": [
+                "--key <key>"
+              ],
+              "tip": [
+                "目标元素键。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-await-frame",
+              "tip": [
+                "动作后不等待下一帧。"
+              ]
+            },
+            {
+              "name": "--node-id",
+              "usage": [
+                "--node-id <id>"
+              ],
+              "tip": [
+                "目标节点 id。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--revision",
+              "usage": [
+                "--revision <n>"
+              ],
+              "tip": [
+                "必需的语义修订栅栏。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "超时时间（秒）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "call",
+          "usage": [
+            "call <method> [<params-json>]"
+          ],
+          "tip": [
+            "发送原始 JSON-RPC 2.0 方法与 JSON 对象参数。"
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--file",
+              "usage": [
+                "--file <path>"
+              ],
+              "tip": [
+                "从文件读取参数 JSON。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--params",
+              "usage": [
+                "--params <json>"
+              ],
+              "tip": [
+                "JSON 对象参数。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--stdin",
+              "tip": [
+                "从标准输入读取参数 JSON。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "capture-save",
+          "usage": [
+            "capture-save <out.runecap>"
+          ],
+          "tip": [
+            "保存有界、隐私安全的 .runecap 诊断包。"
+          ],
+          "option": [
+            {
+              "name": "--allow-key",
+              "usage": [
+                "--allow-key <k>"
+              ],
+              "tip": [
+                "捕获允许列表中的键（可重复）。"
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--build-id",
+              "usage": [
+                "--build-id <id>"
+              ],
+              "tip": [
+                "可选的非敏感构建标识。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--max-bytes",
+              "usage": [
+                "--max-bytes <n>"
+              ],
+              "tip": [
+                "包的字节预算。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "tip": [
+            "检查、切换或推进窗口的虚拟帧时钟。"
+          ],
+          "option": [
+            {
+              "name": "--advance",
+              "usage": [
+                "--advance <s>"
+              ],
+              "tip": [
+                "将虚拟时钟推进指定秒数。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--mode",
+              "usage": [
+                "--mode <wall|virtual>"
+              ],
+              "tip": [
+                "时钟模式。",
+                "可能值: wall, virtual"
+              ],
+              "next": [
+                {
+                  "name": "virtual"
+                },
+                {
+                  "name": "wall"
+                }
+              ]
+            },
+            {
+              "name": "--no-await-frame",
+              "tip": [
+                "时钟变更后不等待下一帧。"
+              ]
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "超时时间（秒）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "hello",
+          "tip": [
+            "查询协议版本、传输层、支持的方法与窗口。"
+          ]
+        },
+        {
+          "name": "input",
+          "usage": [
+            "input [<events-json>]"
+          ],
+          "tip": [
+            "注入合成的指针、滚轮、键盘、文本、IME 或文件事件。"
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--file",
+              "usage": [
+                "--file <path>"
+              ],
+              "tip": [
+                "从文件读取事件 JSON。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-await-frame",
+              "tip": [
+                "输入后不等待下一帧。"
+              ]
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--stdin",
+              "tip": [
+                "从标准输入读取事件 JSON。"
+              ]
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "超时时间（秒）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "mcp",
+          "tip": [
+            "在 inspect socket 上运行 stdio MCP JSON-RPC 2.0 适配器。"
+          ]
+        },
+        {
+          "name": "snap",
+          "usage": [
+            "snap <out.png>"
+          ],
+          "tip": [
+            "在 UI 线程外捕获窗口 PNG 截图。"
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--rect",
+              "usage": [
+                "--rect <X,Y,W,H>"
+              ],
+              "tip": [
+                "捕获矩形区域。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "tree",
+          "tip": [
+            "转储窗口元素树并记录其语义修订。"
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "tree-diff",
+          "tip": [
+            "返回增量、隐私安全的语义树差分。"
+          ],
+          "option": [
+            {
+              "name": "--allow-key",
+              "usage": [
+                "--allow-key <k>"
+              ],
+              "tip": [
+                "增量允许列表中的键（可重复）。"
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--since-revision",
+              "usage": [
+                "--since-revision <n>"
+              ],
+              "tip": [
+                "作为差分起点的语义修订。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "wait",
+          "tip": [
+            "等待确定的元素、文本、空闲或帧条件。"
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "输出单行紧凑 JSON，而不是美化 JSON。"
+              ]
+            },
+            {
+              "name": "--frame",
+              "usage": [
+                "--frame <n>"
+              ],
+              "tip": [
+                "等待到达该帧号。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--idle",
+              "tip": [
+                "等待 UI 进入空闲。"
+              ]
+            },
+            {
+              "name": "--key",
+              "usage": [
+                "--key <key>"
+              ],
+              "tip": [
+                "等待某个元素键。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket 路径或 Windows 命名管道（\\\\.\\pipe\\<name>）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--text",
+              "usage": [
+                "--text <substr>"
+              ],
+              "tip": [
+                "等待包含该子串的文本。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "超时时间（秒）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "目标窗口键。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "windows",
+          "tip": [
+            "列出打开的窗口及其帧计数、修订与时钟模式。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "usage": [
+        "new <path>"
+      ],
+      "tip": [
+        "创建带固定依赖并接好热重载的新 Rune 应用。"
+      ],
+      "option": [
+        {
+          "name": "--force",
+          "tip": [
+            "写入非空目标目录。"
+          ]
+        },
+        {
+          "name": "--git",
+          "usage": [
+            "--git <url>"
+          ],
+          "tip": [
+            "使用自定义 Rune git URL 或镜像。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--name",
+          "usage": [
+            "--name <pkg>"
+          ],
+          "tip": [
+            "覆盖 Cargo 包名（默认使用目录名）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-git",
+          "tip": [
+            "不在新项目中运行 `git init`。"
+          ]
+        },
+        {
+          "name": "--no-lockfile",
+          "tip": [
+            "创建项目后不运行 `cargo generate-lockfile`。"
+          ]
+        },
+        {
+          "name": "--path",
+          "usage": [
+            "--path <rune-dir>"
+          ],
+          "tip": [
+            "依赖本地 Rune 检出，而不是 git。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--rev",
+          "usage": [
+            "--rev <rev>"
+          ],
+          "tip": [
+            "固定特定的 Rune git 修订（默认：上游 `dev`）。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "pins",
+      "tip": [
+        "同步 Rune git 修订、[patch.crates-io] 与 .rune-pin.json，或仅检查 pin。"
+      ],
+      "next": [
+        {
+          "name": "check",
+          "tip": [
+            "`rune check --pins-only` 的别名。"
+          ],
+          "option": [
+            {
+              "name": "--lock",
+              "usage": [
+                "--lock <Cargo.lock>"
+              ],
+              "tip": [
+                "Cargo.lock 路径（默认：工作区 Cargo.lock）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "Cargo.toml 路径（默认自动检测）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--rune-manifest",
+              "usage": [
+                "--rune-manifest <Cargo.toml>"
+              ],
+              "tip": [
+                "用于读取必需 [patch.crates-io] 的 Rune 根 Cargo.toml。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--wasm-bindgen-cli",
+              "usage": [
+                "--wasm-bindgen-cli <version>"
+              ],
+              "tip": [
+                "验证 Cargo.lock 中的 wasm-bindgen 与该 CLI 版本匹配。"
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "sync",
+          "tip": [
+            "重写 Rune git pin，写入必需的 [patch.crates-io]，生成 .rune-pin.json，并刷新 Cargo.lock。"
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "仅报告变更，不写清单、pin 或锁文件。"
+              ]
+            },
+            {
+              "name": "--from-peer",
+              "usage": [
+                "--from-peer <path>"
+              ],
+              "tip": [
+                "要从中复制 Rune 修订的对等工作区或 Cargo.toml。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "任意应用/工作区成员的清单（默认自动检测）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-lock",
+              "tip": [
+                "跳过刷新 Cargo.lock。"
+              ]
+            },
+            {
+              "name": "--peer-rev",
+              "usage": [
+                "--peer-rev <sha>"
+              ],
+              "tip": [
+                "同时设置该对等仓库自身的 git 修订（需要 --from-peer）。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--rev",
+              "usage": [
+                "--rev <sha>"
+              ],
+              "tip": [
+                "目标 40 字符的 anomalyco/rune 提交。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--rune-manifest",
+              "usage": [
+                "--rune-manifest <Cargo.toml>"
+              ],
+              "tip": [
+                "本地 Rune 检出的根 Cargo.toml，用于必需补丁；未指定 --rev 时也作为目标修订。"
+              ],
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "preview",
+      "tip": [
+        "构建或校验离线、静态优先的 story 预览包。"
+      ],
+      "option": [
+        {
+          "name": "--app-bin",
+          "usage": [
+            "--app-bin <exe>"
+          ],
+          "tip": [
+            "用于无头调用 --scene/--html 的已构建 Rune 二进制。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--base-ref",
+          "usage": [
+            "--base-ref <name>"
+          ],
+          "tip": [
+            "基线 git 引用标签。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--base-rev",
+          "usage": [
+            "--base-rev <sha>"
+          ],
+          "tip": [
+            "基线 git 提交 SHA（省略时从基线预览包继承）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--baseline",
+          "usage": [
+            "--baseline <dir>"
+          ],
+          "tip": [
+            "可选的基线 HTML 导出或先前预览包。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--bin",
+          "usage": [
+            "--bin <name>"
+          ],
+          "tip": [
+            "无头捕获使用的 Cargo 二进制目标名。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--clock",
+          "usage": [
+            "--clock <timestamp>"
+          ],
+          "tip": [
+            "虚拟时钟时间戳标签（默认：1970-01-01T00:00:00Z）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--features",
+          "alias": [
+            "-F"
+          ],
+          "usage": [
+            "-F, --features <a,b>"
+          ],
+          "tip": [
+            "无头捕获使用的额外 Cargo features。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--fixture",
+          "usage": [
+            "--fixture <id>"
+          ],
+          "tip": [
+            "写入清单的 fixture 标识（默认：story slug）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--font-pack",
+          "usage": [
+            "--font-pack <id>"
+          ],
+          "tip": [
+            "写入清单的字体包标识（默认：builtin-inter）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--force",
+          "tip": [
+            "允许写入非空且非预览包的输出目录。"
+          ]
+        },
+        {
+          "name": "--handoff-displacement",
+          "usage": [
+            "--handoff-displacement <px>"
+          ],
+          "tip": [
+            "可选的实测视觉交接偏移（限定于该 story/视口/字体）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--head",
+          "usage": [
+            "--head <dir>"
+          ],
+          "tip": [
+            "预捕获 head HTML 导出目录，或已有预览包。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--head-ref",
+          "usage": [
+            "--head-ref <name>"
+          ],
+          "tip": [
+            "Head git 引用标签。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--head-rev",
+          "usage": [
+            "--head-rev <sha>"
+          ],
+          "tip": [
+            "Head git 提交 SHA（除非指定 --no-git，否则本地自动检测）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--height",
+          "usage": [
+            "--height <h>"
+          ],
+          "tip": [
+            "逻辑视口高度（像素，默认：720）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--interactive",
+          "usage": [
+            "--interactive <wasm-dir>"
+          ],
+          "tip": [
+            "可选的独立 story WASM 目录（仅在点击时加载）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "向标准输出写出机器可读的 JSON 摘要。"
+          ]
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "无头 `cargo run -- --scene/--html` 捕获使用的 Cargo 清单。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-git",
+          "tip": [
+            "跳过自动查找本地 git HEAD。"
+          ]
+        },
+        {
+          "name": "--no-webgpu",
+          "tip": [
+            "在支持 WebGL2 时不要求 WebGPU。"
+          ]
+        },
+        {
+          "name": "--out",
+          "usage": [
+            "--out <dir>"
+          ],
+          "tip": [
+            "输出预览包目录（默认：target/rune-preview/<story-slug>）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--package",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --package <name>"
+          ],
+          "tip": [
+            "无头捕获使用的 Cargo 包名。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--requires-jspi",
+          "usage": [
+            "--requires-jspi[=<bool>]"
+          ],
+          "tip": [
+            "声明需要 WebAssembly JSPI（默认：false）。",
+            "可能值: true, false"
+          ],
+          "next": [
+            {
+              "name": "false"
+            },
+            {
+              "name": "true"
+            }
+          ]
+        },
+        {
+          "name": "--scale",
+          "usage": [
+            "--scale <s>"
+          ],
+          "tip": [
+            "设备像素缩放因子，范围 (0, 16]（默认：2.0）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--scene",
+          "usage": [
+            "--scene <name>"
+          ],
+          "tip": [
+            "用于 --app-bin / Cargo --html 捕获的应用场景名（默认与 --story 相同）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--script",
+          "usage": [
+            "--script <file.json>"
+          ],
+          "tip": [
+            "写入预览包的共享 Rune 动作脚本 JSON。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--seed",
+          "usage": [
+            "--seed <u64>"
+          ],
+          "tip": [
+            "确定性 fixture 种子（默认：0）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--story",
+          "usage": [
+            "--story <name>"
+          ],
+          "tip": [
+            "Story 或已播种场景名（除非使用 --verify，否则必需）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--theme",
+          "usage": [
+            "--theme <dark|light>"
+          ],
+          "tip": [
+            "捕获的颜色主题（默认：dark）。",
+            "可能值: dark, light"
+          ],
+          "next": [
+            {
+              "name": "dark"
+            },
+            {
+              "name": "light"
+            }
+          ]
+        },
+        {
+          "name": "--title",
+          "usage": [
+            "--title <text>"
+          ],
+          "tip": [
+            "显示标题（默认与 --story 相同）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--variant",
+          "usage": [
+            "--variant <name>"
+          ],
+          "tip": [
+            "记录的 story 变体标签（配合 --head <dir>）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--verify",
+          "usage": [
+            "--verify <bundle-dir>"
+          ],
+          "tip": [
+            "校验 manifest.json，并验证所有哈希资源的 blake3 摘要。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--webgl2",
+          "tip": [
+            "在 WebGPU 之外声明 WebGL2 回退支持。"
+          ]
+        },
+        {
+          "name": "--width",
+          "usage": [
+            "--width <w>"
+          ],
+          "tip": [
+            "逻辑视口宽度（像素，可重复或以逗号分隔；最多 16 个）。"
+          ],
+          "repeat": 99,
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "replay",
+      "usage": [
+        "replay <plan.json>"
+      ],
+      "tip": [
+        "校验声明的 fixture 回放计划并定位语义分歧。"
+      ],
+      "option": [
+        {
+          "name": "--actual-revisions",
+          "usage": [
+            "--actual-revisions <revisions.json>"
+          ],
+          "tip": [
+            "用于比较的逐步实际语义修订 JSON 文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "输出机器可读的 JSON。"
+          ]
+        },
+        {
+          "name": "--validate-only",
+          "tip": [
+            "仅校验计划，不比较实际修订。"
+          ]
+        }
+      ]
+    }
+  ],
+  "option": [
+    {
+      "name": "--version",
+      "alias": [
+        "-V"
+      ],
+      "usage": [
+        "-V, --version"
+      ],
+      "tip": [
+        "显示版本与固定的 Rune 修订。"
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "显示帮助。"
+      ]
+    }
+  ]
+}

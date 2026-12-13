@@ -1,0 +1,2270 @@
+{
+  "meta": {
+    "url": "https://github.com/anomalyco/rune",
+    "description": [
+      "Project scaffolding, pin checks, and cross-platform guarded hot reload for Rune apps."
+    ]
+  },
+  "next": [
+    {
+      "name": "android",
+      "tip": [
+        "Build, sign, install, and launch Android APKs (Windows, macOS, Linux)."
+      ],
+      "option": [
+        {
+          "name": "--abi",
+          "usage": [
+            "--abi <abi>"
+          ],
+          "tip": [
+            "Target ABI (repeatable or comma-separated).",
+            "Multiple ABIs pack into one universal APK by default.",
+            "Possible values: arm64-v8a, armeabi-v7a, x86_64, x86"
+          ],
+          "repeat": 99,
+          "next": [
+            {
+              "name": "arm64-v8a"
+            },
+            {
+              "name": "armeabi-v7a"
+            },
+            {
+              "name": "x86"
+            },
+            {
+              "name": "x86_64"
+            }
+          ]
+        },
+        {
+          "name": "--android-manifest",
+          "usage": [
+            "--android-manifest <file>"
+          ],
+          "tip": [
+            "Path to AndroidManifest.xml (default: <crate>/AndroidManifest.xml)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--compile-sdk",
+          "usage": [
+            "--compile-sdk <api>"
+          ],
+          "tip": [
+            "Specific SDK platform API under $ANDROID_HOME/platforms."
+          ],
+          "next": []
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "Resolve toolchain and print the build plan without executing."
+          ]
+        },
+        {
+          "name": "--features",
+          "alias": [
+            "-F"
+          ],
+          "usage": [
+            "-F, --features <a,b>"
+          ],
+          "tip": [
+            "Extra Cargo features (repeatable or comma-separated)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--key-alias",
+          "usage": [
+            "--key-alias <alias>"
+          ],
+          "tip": [
+            "Signing key alias (env: RUNE_ANDROID_KEY_ALIAS)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--key-pass",
+          "usage": [
+            "--key-pass <pass>"
+          ],
+          "tip": [
+            "Signing key password (env: RUNE_ANDROID_KEY_PASS; defaults to store-pass)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--keystore",
+          "usage": [
+            "--keystore <file>"
+          ],
+          "tip": [
+            "Release signing keystore (env: RUNE_ANDROID_KEYSTORE)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--lib-name",
+          "usage": [
+            "--lib-name <stem>"
+          ],
+          "tip": [
+            "Override native library stem (without `lib` prefix or `.so`)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Path to the app's Cargo.toml (auto-detected by default)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--min-sdk",
+          "usage": [
+            "--min-sdk <api>"
+          ],
+          "tip": [
+            "Minimum Android API level (default: manifest minSdkVersion or 26)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--ndk",
+          "usage": [
+            "--ndk <dir>"
+          ],
+          "tip": [
+            "Override Android NDK root (else ANDROID_NDK_LATEST_HOME / ANDROID_NDK_HOME)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-default-features",
+          "tip": [
+            "Pass --no-default-features to Cargo."
+          ]
+        },
+        {
+          "name": "--out-dir",
+          "alias": [
+            "-o"
+          ],
+          "usage": [
+            "-o, --out-dir <dir>"
+          ],
+          "tip": [
+            "Output directory for built APK(s)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--package",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --package <name>"
+          ],
+          "tip": [
+            "Cargo package name."
+          ],
+          "next": []
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "Build native libraries in release profile."
+          ]
+        },
+        {
+          "name": "--require-symbol",
+          "usage": [
+            "--require-symbol <sym>"
+          ],
+          "tip": [
+            "Additional required exported symbol for .so check (repeatable)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--res",
+          "usage": [
+            "--res <dir>"
+          ],
+          "tip": [
+            "Android resources directory compiled via `aapt2 compile --dir`."
+          ],
+          "next": []
+        },
+        {
+          "name": "--rune-kotlin-dir",
+          "usage": [
+            "--rune-kotlin-dir <dir>"
+          ],
+          "tip": [
+            "Override Rune's Kotlin host sources (`dev.rune.*`)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--sdk",
+          "usage": [
+            "--sdk <dir>"
+          ],
+          "tip": [
+            "Override Android SDK root (else ANDROID_HOME / ANDROID_SDK_ROOT)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--skip-so-check",
+          "tip": [
+            "Skip native .so symbol and DT_NEEDED verification."
+          ]
+        },
+        {
+          "name": "--source",
+          "usage": [
+            "--source <path>"
+          ],
+          "tip": [
+            "Extra Kotlin/Java source directory or file (repeatable)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--split-per-abi",
+          "tip": [
+            "Emit one APK per requested ABI instead of a universal APK."
+          ]
+        },
+        {
+          "name": "--store-pass",
+          "usage": [
+            "--store-pass <pass>"
+          ],
+          "tip": [
+            "Keystore password (env: RUNE_ANDROID_STORE_PASS)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--target-dir",
+          "usage": [
+            "--target-dir <dir>"
+          ],
+          "tip": [
+            "Override Cargo target directory."
+          ],
+          "next": []
+        }
+      ],
+      "next": [
+        {
+          "name": "build",
+          "tip": [
+            "Build a signed Android APK for a Rune app."
+          ]
+        },
+        {
+          "name": "run",
+          "tip": [
+            "Build, install, and launch an Android APK for a Rune app."
+          ],
+          "option": [
+            {
+              "name": "--abi",
+              "usage": [
+                "--abi <abi>"
+              ],
+              "tip": [
+                "Target ABI (repeatable or comma-separated).",
+                "Multiple ABIs pack into one universal APK by default.",
+                "Possible values: arm64-v8a, armeabi-v7a, x86_64, x86"
+              ],
+              "repeat": 99,
+              "next": [
+                {
+                  "name": "arm64-v8a"
+                },
+                {
+                  "name": "armeabi-v7a"
+                },
+                {
+                  "name": "x86"
+                },
+                {
+                  "name": "x86_64"
+                }
+              ]
+            },
+            {
+              "name": "--activity",
+              "usage": [
+                "--activity <name>"
+              ],
+              "tip": [
+                "Launch activity name (default: manifest LAUNCHER or dev.rune.RuneActivity)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--android-manifest",
+              "usage": [
+                "--android-manifest <file>"
+              ],
+              "tip": [
+                "Path to AndroidManifest.xml (default: <crate>/AndroidManifest.xml)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--compile-sdk",
+              "usage": [
+                "--compile-sdk <api>"
+              ],
+              "tip": [
+                "Specific SDK platform API under $ANDROID_HOME/platforms."
+              ],
+              "next": []
+            },
+            {
+              "name": "--dry-run",
+              "tip": [
+                "Resolve toolchain and print the build plan without executing."
+              ]
+            },
+            {
+              "name": "--features",
+              "alias": [
+                "-F"
+              ],
+              "usage": [
+                "-F, --features <a,b>"
+              ],
+              "tip": [
+                "Extra Cargo features (repeatable or comma-separated)."
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--inspect-socket",
+              "usage": [
+                "--inspect-socket <addr>"
+              ],
+              "tip": [
+                "Pass `--es dev.rune.INSPECT_SOCKET <addr>` on launch."
+              ],
+              "next": []
+            },
+            {
+              "name": "--key-alias",
+              "usage": [
+                "--key-alias <alias>"
+              ],
+              "tip": [
+                "Signing key alias (env: RUNE_ANDROID_KEY_ALIAS)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--key-pass",
+              "usage": [
+                "--key-pass <pass>"
+              ],
+              "tip": [
+                "Signing key password (env: RUNE_ANDROID_KEY_PASS; defaults to store-pass)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--keystore",
+              "usage": [
+                "--keystore <file>"
+              ],
+              "tip": [
+                "Release signing keystore (env: RUNE_ANDROID_KEYSTORE)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--lib-name",
+              "usage": [
+                "--lib-name <stem>"
+              ],
+              "tip": [
+                "Override native library stem (without `lib` prefix or `.so`)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "Path to the app's Cargo.toml (auto-detected by default)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--min-sdk",
+              "usage": [
+                "--min-sdk <api>"
+              ],
+              "tip": [
+                "Minimum Android API level (default: manifest minSdkVersion or 26)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--ndk",
+              "usage": [
+                "--ndk <dir>"
+              ],
+              "tip": [
+                "Override Android NDK root (else ANDROID_NDK_LATEST_HOME / ANDROID_NDK_HOME)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-default-features",
+              "tip": [
+                "Pass --no-default-features to Cargo."
+              ]
+            },
+            {
+              "name": "--no-launch",
+              "tip": [
+                "Install the APK with `adb install -r` without launching it."
+              ]
+            },
+            {
+              "name": "--out-dir",
+              "alias": [
+                "-o"
+              ],
+              "usage": [
+                "-o, --out-dir <dir>"
+              ],
+              "tip": [
+                "Output directory for built APK(s)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--package",
+              "alias": [
+                "-p"
+              ],
+              "usage": [
+                "-p, --package <name>"
+              ],
+              "tip": [
+                "Cargo package name."
+              ],
+              "next": []
+            },
+            {
+              "name": "--release",
+              "tip": [
+                "Build native libraries in release profile."
+              ]
+            },
+            {
+              "name": "--require-symbol",
+              "usage": [
+                "--require-symbol <sym>"
+              ],
+              "tip": [
+                "Additional required exported symbol for .so check (repeatable)."
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--res",
+              "usage": [
+                "--res <dir>"
+              ],
+              "tip": [
+                "Android resources directory compiled via `aapt2 compile --dir`."
+              ],
+              "next": []
+            },
+            {
+              "name": "--rune-kotlin-dir",
+              "usage": [
+                "--rune-kotlin-dir <dir>"
+              ],
+              "tip": [
+                "Override Rune's Kotlin host sources (`dev.rune.*`)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--sdk",
+              "usage": [
+                "--sdk <dir>"
+              ],
+              "tip": [
+                "Override Android SDK root (else ANDROID_HOME / ANDROID_SDK_ROOT)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--serial",
+              "alias": [
+                "-s"
+              ],
+              "usage": [
+                "-s, --serial <id>"
+              ],
+              "tip": [
+                "Target adb device or emulator serial."
+              ],
+              "next": []
+            },
+            {
+              "name": "--skip-so-check",
+              "tip": [
+                "Skip native .so symbol and DT_NEEDED verification."
+              ]
+            },
+            {
+              "name": "--source",
+              "usage": [
+                "--source <path>"
+              ],
+              "tip": [
+                "Extra Kotlin/Java source directory or file (repeatable)."
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--split-per-abi",
+              "tip": [
+                "Emit one APK per requested ABI instead of a universal APK."
+              ]
+            },
+            {
+              "name": "--store-pass",
+              "usage": [
+                "--store-pass <pass>"
+              ],
+              "tip": [
+                "Keystore password (env: RUNE_ANDROID_STORE_PASS)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--target-dir",
+              "usage": [
+                "--target-dir <dir>"
+              ],
+              "tip": [
+                "Override Cargo target directory."
+              ],
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "capture",
+      "tip": [
+        "Inspect, diff, or save privacy-safe observed .runecap diagnostic bundles."
+      ],
+      "next": [
+        {
+          "name": "diff",
+          "usage": [
+            "diff <base.runecap> <other.runecap>"
+          ],
+          "tip": [
+            "Diff two .runecap diagnostic bundles."
+          ],
+          "option": [
+            {
+              "name": "--json",
+              "tip": [
+                "Emit machine-readable JSON output."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "inspect",
+          "usage": [
+            "inspect <file.runecap>"
+          ],
+          "tip": [
+            "Inspect a .runecap diagnostic bundle."
+          ],
+          "option": [
+            {
+              "name": "--json",
+              "tip": [
+                "Emit machine-readable JSON output."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "save",
+          "tip": [
+            "Save a privacy-safe .runecap diagnostic bundle from a live inspect socket."
+          ],
+          "option": [
+            {
+              "name": "--build-id",
+              "usage": [
+                "--build-id <id>"
+              ],
+              "tip": [
+                "Optional non-sensitive build identifier."
+              ],
+              "next": []
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "Emit machine-readable JSON output."
+              ]
+            },
+            {
+              "name": "--max-bytes",
+              "usage": [
+                "--max-bytes <n>"
+              ],
+              "tip": [
+                "Byte budget (oldest observations truncated explicitly if exceeded)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--out",
+              "usage": [
+                "--out <file>"
+              ],
+              "tip": [
+                "Output .runecap file path."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key (defaults to primary window)."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "view",
+          "usage": [
+            "view <file.runecap>"
+          ],
+          "tip": [
+            "View a .runecap diagnostic bundle."
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "Resolve the viewer plan without executing."
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "Emit machine-readable JSON output."
+              ]
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "Path to Cargo.toml."
+              ],
+              "next": []
+            },
+            {
+              "name": "--viewer-bin",
+              "usage": [
+                "--viewer-bin <path>"
+              ],
+              "tip": [
+                "Path to the viewer binary."
+              ],
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "tip": [
+        "Verify Rune git/[patch.crates-io] pins and run `cargo check`."
+      ],
+      "option": [
+        {
+          "name": "--lock",
+          "usage": [
+            "--lock <Cargo.lock>"
+          ],
+          "tip": [
+            "Path to Cargo.lock (defaults to workspace Cargo.lock)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Path to Cargo.toml (auto-detected by default)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--pins-only",
+          "tip": [
+            "Validate Rune pins only; skip `cargo check`."
+          ]
+        },
+        {
+          "name": "--rune-manifest",
+          "usage": [
+            "--rune-manifest <Cargo.toml>"
+          ],
+          "tip": [
+            "Rune root Cargo.toml to read required [patch.crates-io] from."
+          ],
+          "next": []
+        },
+        {
+          "name": "--wasm-bindgen-cli",
+          "usage": [
+            "--wasm-bindgen-cli <version>"
+          ],
+          "tip": [
+            "Verify Cargo.lock's wasm-bindgen matches this CLI version."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "dev",
+      "tip": [
+        "Run the app with guarded hot patching (or automatic watch-and-restart fallback)."
+      ],
+      "option": [
+        {
+          "name": "--bin",
+          "usage": [
+            "--bin <name>"
+          ],
+          "tip": [
+            "Binary target name."
+          ],
+          "next": []
+        },
+        {
+          "name": "--features",
+          "alias": [
+            "-F"
+          ],
+          "usage": [
+            "-F, --features <a,b>"
+          ],
+          "tip": [
+            "Extra Cargo features (repeatable or comma-separated)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--interactive",
+          "usage": [
+            "--interactive[=<bool>]"
+          ],
+          "tip": [
+            "Enable or disable dx interactive TUI (default: auto on TTY).",
+            "Possible values: true, false"
+          ],
+          "next": [
+            {
+              "name": "false"
+            },
+            {
+              "name": "true"
+            }
+          ]
+        },
+        {
+          "name": "--jobs",
+          "alias": [
+            "-j"
+          ],
+          "usage": [
+            "-j, --jobs <n>"
+          ],
+          "tip": [
+            "Cargo build jobs (default: RUNE_DEV_JOBS / CARGO_BUILD_JOBS / 2)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Path to the app's Cargo.toml (auto-detected by default)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--mode",
+          "usage": [
+            "--mode <auto|hot|restart>"
+          ],
+          "tip": [
+            "Dev loop mode (default: auto).",
+            "Possible values: auto, hot, restart"
+          ],
+          "next": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "hot"
+            },
+            {
+              "name": "restart"
+            }
+          ]
+        },
+        {
+          "name": "--no-interactive",
+          "tip": [
+            "Disable dx interactive TUI (alias for --interactive=false)."
+          ]
+        },
+        {
+          "name": "--package",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --package <name>"
+          ],
+          "tip": [
+            "Cargo package name."
+          ],
+          "next": []
+        },
+        {
+          "name": "--patch",
+          "usage": [
+            "--patch <glob>"
+          ],
+          "tip": [
+            "Relative source globs eligible for live fn-body patching (repeatable)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--port",
+          "usage": [
+            "--port <port>"
+          ],
+          "tip": [
+            "Devserver port for dx hot patching (default: 18745)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--target-dir",
+          "usage": [
+            "--target-dir <dir>"
+          ],
+          "tip": [
+            "Override Cargo target directory (default: <workspace>/target)."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "doctor",
+      "tip": [
+        "Check Rust toolchain, `dx` 0.7.10 status, platform libraries, and project config."
+      ],
+      "option": [
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Path to a Rune app's Cargo.toml."
+          ],
+          "next": []
+        },
+        {
+          "name": "--rune-manifest",
+          "usage": [
+            "--rune-manifest <Cargo.toml>"
+          ],
+          "tip": [
+            "Rune root Cargo.toml to check [patch.crates-io] against."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "usage": [
+        "help [cmd]"
+      ],
+      "tip": [
+        "Show help for a command."
+      ],
+      "next": [
+        {
+          "name": "android",
+          "tip": [
+            "Show help for `android`."
+          ]
+        },
+        {
+          "name": "capture",
+          "tip": [
+            "Show help for `capture`."
+          ]
+        },
+        {
+          "name": "check",
+          "tip": [
+            "Show help for `check`."
+          ]
+        },
+        {
+          "name": "dev",
+          "tip": [
+            "Show help for `dev`."
+          ]
+        },
+        {
+          "name": "doctor",
+          "tip": [
+            "Show help for `doctor`."
+          ]
+        },
+        {
+          "name": "help",
+          "tip": [
+            "Show help for `help`."
+          ]
+        },
+        {
+          "name": "inspect",
+          "tip": [
+            "Show help for `inspect`."
+          ]
+        },
+        {
+          "name": "new",
+          "tip": [
+            "Show help for `new`."
+          ]
+        },
+        {
+          "name": "pins",
+          "tip": [
+            "Show help for `pins`."
+          ]
+        },
+        {
+          "name": "preview",
+          "tip": [
+            "Show help for `preview`."
+          ]
+        },
+        {
+          "name": "replay",
+          "tip": [
+            "Show help for `replay`."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inspect",
+      "tip": [
+        "Query, control, capture, or bridge MCP over a live --inspect-socket."
+      ],
+      "option": [
+        {
+          "name": "--compact",
+          "tip": [
+            "Print single-line compact JSON instead of pretty JSON."
+          ]
+        },
+        {
+          "name": "--socket",
+          "usage": [
+            "--socket <path>"
+          ],
+          "tip": [
+            "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+          ],
+          "next": []
+        }
+      ],
+      "next": [
+        {
+          "name": "action",
+          "usage": [
+            "action <action>"
+          ],
+          "tip": [
+            "Dispatch a revision-fenced semantic accessibility action."
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--custom-id",
+              "usage": [
+                "--custom-id <id>"
+              ],
+              "tip": [
+                "Custom action id."
+              ],
+              "next": []
+            },
+            {
+              "name": "--key",
+              "usage": [
+                "--key <key>"
+              ],
+              "tip": [
+                "Target element key."
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-await-frame",
+              "tip": [
+                "Do not wait for a frame after the action."
+              ]
+            },
+            {
+              "name": "--node-id",
+              "usage": [
+                "--node-id <id>"
+              ],
+              "tip": [
+                "Target node id."
+              ],
+              "next": []
+            },
+            {
+              "name": "--revision",
+              "usage": [
+                "--revision <n>"
+              ],
+              "tip": [
+                "Required semantic revision fence."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "Timeout in seconds."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "call",
+          "usage": [
+            "call <method> [<params-json>]"
+          ],
+          "tip": [
+            "Send a raw JSON-RPC 2.0 method and JSON object params."
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--file",
+              "usage": [
+                "--file <path>"
+              ],
+              "tip": [
+                "Read params JSON from a file."
+              ],
+              "next": []
+            },
+            {
+              "name": "--params",
+              "usage": [
+                "--params <json>"
+              ],
+              "tip": [
+                "JSON object params."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--stdin",
+              "tip": [
+                "Read params JSON from stdin."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "capture-save",
+          "usage": [
+            "capture-save <out.runecap>"
+          ],
+          "tip": [
+            "Save a bounded privacy-safe .runecap diagnostic bundle."
+          ],
+          "option": [
+            {
+              "name": "--allow-key",
+              "usage": [
+                "--allow-key <k>"
+              ],
+              "tip": [
+                "Allow-listed key for the capture (repeatable)."
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--build-id",
+              "usage": [
+                "--build-id <id>"
+              ],
+              "tip": [
+                "Optional non-sensitive build identifier."
+              ],
+              "next": []
+            },
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--max-bytes",
+              "usage": [
+                "--max-bytes <n>"
+              ],
+              "tip": [
+                "Byte budget for the bundle."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "tip": [
+            "Inspect, switch, or advance a window's virtual frame clock."
+          ],
+          "option": [
+            {
+              "name": "--advance",
+              "usage": [
+                "--advance <s>"
+              ],
+              "tip": [
+                "Advance the virtual clock by seconds."
+              ],
+              "next": []
+            },
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--mode",
+              "usage": [
+                "--mode <wall|virtual>"
+              ],
+              "tip": [
+                "Clock mode.",
+                "Possible values: wall, virtual"
+              ],
+              "next": [
+                {
+                  "name": "virtual"
+                },
+                {
+                  "name": "wall"
+                }
+              ]
+            },
+            {
+              "name": "--no-await-frame",
+              "tip": [
+                "Do not wait for a frame after the clock change."
+              ]
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "Timeout in seconds."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "hello",
+          "tip": [
+            "Query protocol version, transport, supported methods, and windows."
+          ]
+        },
+        {
+          "name": "input",
+          "usage": [
+            "input [<events-json>]"
+          ],
+          "tip": [
+            "Inject synthetic pointer, wheel, keyboard, text, IME, or file events."
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--file",
+              "usage": [
+                "--file <path>"
+              ],
+              "tip": [
+                "Read events JSON from a file."
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-await-frame",
+              "tip": [
+                "Do not wait for a frame after input."
+              ]
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--stdin",
+              "tip": [
+                "Read events JSON from stdin."
+              ]
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "Timeout in seconds."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "mcp",
+          "tip": [
+            "Run stdio MCP JSON-RPC 2.0 adapter over the inspect socket."
+          ]
+        },
+        {
+          "name": "snap",
+          "usage": [
+            "snap <out.png>"
+          ],
+          "tip": [
+            "Capture a window PNG screenshot off the UI thread."
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--rect",
+              "usage": [
+                "--rect <X,Y,W,H>"
+              ],
+              "tip": [
+                "Capture rectangle."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "tree",
+          "tip": [
+            "Dump a window's element tree and record its semantic revision."
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "tree-diff",
+          "tip": [
+            "Return an incremental privacy-safe semantic tree delta."
+          ],
+          "option": [
+            {
+              "name": "--allow-key",
+              "usage": [
+                "--allow-key <k>"
+              ],
+              "tip": [
+                "Allow-listed key for the delta (repeatable)."
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--since-revision",
+              "usage": [
+                "--since-revision <n>"
+              ],
+              "tip": [
+                "Semantic revision to diff from."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "wait",
+          "tip": [
+            "Wait for a deterministic element, text, idle, or frame condition."
+          ],
+          "option": [
+            {
+              "name": "--compact",
+              "tip": [
+                "Print single-line compact JSON instead of pretty JSON."
+              ]
+            },
+            {
+              "name": "--frame",
+              "usage": [
+                "--frame <n>"
+              ],
+              "tip": [
+                "Wait until this frame number."
+              ],
+              "next": []
+            },
+            {
+              "name": "--idle",
+              "tip": [
+                "Wait until the UI is idle."
+              ]
+            },
+            {
+              "name": "--key",
+              "usage": [
+                "--key <key>"
+              ],
+              "tip": [
+                "Wait for an element key."
+              ],
+              "next": []
+            },
+            {
+              "name": "--socket",
+              "usage": [
+                "--socket <path>"
+              ],
+              "tip": [
+                "Unix socket path or Windows named pipe (\\\\.\\pipe\\<name>)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--text",
+              "usage": [
+                "--text <substr>"
+              ],
+              "tip": [
+                "Wait for text containing this substring."
+              ],
+              "next": []
+            },
+            {
+              "name": "--timeout",
+              "usage": [
+                "--timeout <s>"
+              ],
+              "tip": [
+                "Timeout in seconds."
+              ],
+              "next": []
+            },
+            {
+              "name": "--window",
+              "usage": [
+                "--window <key>"
+              ],
+              "tip": [
+                "Target window key."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "windows",
+          "tip": [
+            "List open windows with frame counts, revisions, and clock mode."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "usage": [
+        "new <path>"
+      ],
+      "tip": [
+        "Create a new Rune application with pinned dependencies and hot reload wired in."
+      ],
+      "option": [
+        {
+          "name": "--force",
+          "tip": [
+            "Write into a non-empty target directory."
+          ]
+        },
+        {
+          "name": "--git",
+          "usage": [
+            "--git <url>"
+          ],
+          "tip": [
+            "Use a custom Rune git URL or mirror."
+          ],
+          "next": []
+        },
+        {
+          "name": "--name",
+          "usage": [
+            "--name <pkg>"
+          ],
+          "tip": [
+            "Override Cargo package name (defaults to directory name)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-git",
+          "tip": [
+            "Do not run `git init` in the new project."
+          ]
+        },
+        {
+          "name": "--no-lockfile",
+          "tip": [
+            "Do not run `cargo generate-lockfile` after creating the project."
+          ]
+        },
+        {
+          "name": "--path",
+          "usage": [
+            "--path <rune-dir>"
+          ],
+          "tip": [
+            "Depend on a local Rune checkout instead of git."
+          ],
+          "next": []
+        },
+        {
+          "name": "--rev",
+          "usage": [
+            "--rev <rev>"
+          ],
+          "tip": [
+            "Pin a specific Rune git revision (defaults to upstream `dev`)."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "pins",
+      "tip": [
+        "Sync Rune git revs, [patch.crates-io], and .rune-pin.json, or check pins only."
+      ],
+      "next": [
+        {
+          "name": "check",
+          "tip": [
+            "Alias for `rune check --pins-only`."
+          ],
+          "option": [
+            {
+              "name": "--lock",
+              "usage": [
+                "--lock <Cargo.lock>"
+              ],
+              "tip": [
+                "Path to Cargo.lock (defaults to workspace Cargo.lock)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "Path to Cargo.toml (auto-detected by default)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--rune-manifest",
+              "usage": [
+                "--rune-manifest <Cargo.toml>"
+              ],
+              "tip": [
+                "Rune root Cargo.toml to read required [patch.crates-io] from."
+              ],
+              "next": []
+            },
+            {
+              "name": "--wasm-bindgen-cli",
+              "usage": [
+                "--wasm-bindgen-cli <version>"
+              ],
+              "tip": [
+                "Verify Cargo.lock's wasm-bindgen matches this CLI version."
+              ],
+              "next": []
+            }
+          ]
+        },
+        {
+          "name": "sync",
+          "tip": [
+            "Rewrite Rune git pins, upsert required [patch.crates-io] entries, write .rune-pin.json, and refresh Cargo.lock."
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "Report changes without writing manifests, pins, or the lockfile."
+              ]
+            },
+            {
+              "name": "--from-peer",
+              "usage": [
+                "--from-peer <path>"
+              ],
+              "tip": [
+                "Peer workspace or Cargo.toml to copy the Rune rev from."
+              ],
+              "next": []
+            },
+            {
+              "name": "--manifest-path",
+              "usage": [
+                "--manifest-path <Cargo.toml>"
+              ],
+              "tip": [
+                "Any app/workspace member manifest (auto-detected by default)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--no-lock",
+              "tip": [
+                "Skip refreshing Cargo.lock."
+              ]
+            },
+            {
+              "name": "--peer-rev",
+              "usage": [
+                "--peer-rev <sha>"
+              ],
+              "tip": [
+                "Also set that peer repository's own git rev (requires --from-peer)."
+              ],
+              "next": []
+            },
+            {
+              "name": "--rev",
+              "usage": [
+                "--rev <sha>"
+              ],
+              "tip": [
+                "Target 40-character anomalyco/rune commit."
+              ],
+              "next": []
+            },
+            {
+              "name": "--rune-manifest",
+              "usage": [
+                "--rune-manifest <Cargo.toml>"
+              ],
+              "tip": [
+                "Local Rune checkout's root Cargo.toml for required patches and, without --rev, the target rev."
+              ],
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "preview",
+      "tip": [
+        "Build or verify an offline static-first story preview bundle."
+      ],
+      "option": [
+        {
+          "name": "--app-bin",
+          "usage": [
+            "--app-bin <exe>"
+          ],
+          "tip": [
+            "Built Rune binary to invoke headlessly with --scene/--html."
+          ],
+          "next": []
+        },
+        {
+          "name": "--base-ref",
+          "usage": [
+            "--base-ref <name>"
+          ],
+          "tip": [
+            "Baseline git ref label."
+          ],
+          "next": []
+        },
+        {
+          "name": "--base-rev",
+          "usage": [
+            "--base-rev <sha>"
+          ],
+          "tip": [
+            "Baseline git commit SHA (auto-inherited from baseline bundle if omitted)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--baseline",
+          "usage": [
+            "--baseline <dir>"
+          ],
+          "tip": [
+            "Optional baseline HTML exports or previous preview bundle."
+          ],
+          "next": []
+        },
+        {
+          "name": "--bin",
+          "usage": [
+            "--bin <name>"
+          ],
+          "tip": [
+            "Cargo binary target name for headless capture."
+          ],
+          "next": []
+        },
+        {
+          "name": "--clock",
+          "usage": [
+            "--clock <timestamp>"
+          ],
+          "tip": [
+            "Virtual clock timestamp label (default: 1970-01-01T00:00:00Z)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--features",
+          "alias": [
+            "-F"
+          ],
+          "usage": [
+            "-F, --features <a,b>"
+          ],
+          "tip": [
+            "Extra Cargo features for headless capture."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--fixture",
+          "usage": [
+            "--fixture <id>"
+          ],
+          "tip": [
+            "Fixture identifier recorded in manifest (default: story slug)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--font-pack",
+          "usage": [
+            "--font-pack <id>"
+          ],
+          "tip": [
+            "Font pack identifier recorded in manifest (default: builtin-inter)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--force",
+          "tip": [
+            "Allow writing into a non-empty non-bundle output directory."
+          ]
+        },
+        {
+          "name": "--handoff-displacement",
+          "usage": [
+            "--handoff-displacement <px>"
+          ],
+          "tip": [
+            "Optional measured visual handoff displacement (scoped to this story/viewport/font)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--head",
+          "usage": [
+            "--head <dir>"
+          ],
+          "tip": [
+            "Directory of pre-captured head HTML exports or an existing preview bundle."
+          ],
+          "next": []
+        },
+        {
+          "name": "--head-ref",
+          "usage": [
+            "--head-ref <name>"
+          ],
+          "tip": [
+            "Head git ref label."
+          ],
+          "next": []
+        },
+        {
+          "name": "--head-rev",
+          "usage": [
+            "--head-rev <sha>"
+          ],
+          "tip": [
+            "Head git commit SHA (auto-detected locally unless --no-git)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--height",
+          "usage": [
+            "--height <h>"
+          ],
+          "tip": [
+            "Logical viewport height in px (default: 720)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--interactive",
+          "usage": [
+            "--interactive <wasm-dir>"
+          ],
+          "tip": [
+            "Optional standalone story WASM directory (loaded only on click)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "Emit machine-readable JSON summary to stdout."
+          ]
+        },
+        {
+          "name": "--manifest-path",
+          "usage": [
+            "--manifest-path <Cargo.toml>"
+          ],
+          "tip": [
+            "Cargo manifest for headless `cargo run -- --scene/--html` capture."
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-git",
+          "tip": [
+            "Skip automatic local git HEAD lookup."
+          ]
+        },
+        {
+          "name": "--no-webgpu",
+          "tip": [
+            "Do not require WebGPU when WebGL2 is supported."
+          ]
+        },
+        {
+          "name": "--out",
+          "usage": [
+            "--out <dir>"
+          ],
+          "tip": [
+            "Output bundle directory (default: target/rune-preview/<story-slug>)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--package",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --package <name>"
+          ],
+          "tip": [
+            "Cargo package name for headless capture."
+          ],
+          "next": []
+        },
+        {
+          "name": "--requires-jspi",
+          "usage": [
+            "--requires-jspi[=<bool>]"
+          ],
+          "tip": [
+            "Declare WebAssembly JSPI requirement (default: false).",
+            "Possible values: true, false"
+          ],
+          "next": [
+            {
+              "name": "false"
+            },
+            {
+              "name": "true"
+            }
+          ]
+        },
+        {
+          "name": "--scale",
+          "usage": [
+            "--scale <s>"
+          ],
+          "tip": [
+            "Device pixel scale factor in (0, 16] (default: 2.0)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--scene",
+          "usage": [
+            "--scene <name>"
+          ],
+          "tip": [
+            "App scene name for --app-bin / Cargo --html capture (defaults to --story)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--script",
+          "usage": [
+            "--script <file.json>"
+          ],
+          "tip": [
+            "Shared Rune action script JSON recorded in the bundle."
+          ],
+          "next": []
+        },
+        {
+          "name": "--seed",
+          "usage": [
+            "--seed <u64>"
+          ],
+          "tip": [
+            "Deterministic fixture seed (default: 0)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--story",
+          "usage": [
+            "--story <name>"
+          ],
+          "tip": [
+            "Story or seeded scenario name (required unless --verify)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--theme",
+          "usage": [
+            "--theme <dark|light>"
+          ],
+          "tip": [
+            "Captured color theme (default: dark).",
+            "Possible values: dark, light"
+          ],
+          "next": [
+            {
+              "name": "dark"
+            },
+            {
+              "name": "light"
+            }
+          ]
+        },
+        {
+          "name": "--title",
+          "usage": [
+            "--title <text>"
+          ],
+          "tip": [
+            "Display title (defaults to --story)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--variant",
+          "usage": [
+            "--variant <name>"
+          ],
+          "tip": [
+            "Recorded story variant label (with --head <dir>)."
+          ],
+          "next": []
+        },
+        {
+          "name": "--verify",
+          "usage": [
+            "--verify <bundle-dir>"
+          ],
+          "tip": [
+            "Validate manifest.json and verify blake3 digests of all hashed assets."
+          ],
+          "next": []
+        },
+        {
+          "name": "--webgl2",
+          "tip": [
+            "Declare WebGL2 fallback support alongside WebGPU."
+          ]
+        },
+        {
+          "name": "--width",
+          "usage": [
+            "--width <w>"
+          ],
+          "tip": [
+            "Logical viewport width in px (repeatable or comma-separated; max 16)."
+          ],
+          "repeat": 99,
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "replay",
+      "usage": [
+        "replay <plan.json>"
+      ],
+      "tip": [
+        "Validate a declared fixture replay plan and pinpoint semantic divergence."
+      ],
+      "option": [
+        {
+          "name": "--actual-revisions",
+          "usage": [
+            "--actual-revisions <revisions.json>"
+          ],
+          "tip": [
+            "JSON file of actual per-step semantic revisions to compare."
+          ],
+          "next": []
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "Emit machine-readable JSON output."
+          ]
+        },
+        {
+          "name": "--validate-only",
+          "tip": [
+            "Validate the plan without comparing actual revisions."
+          ]
+        }
+      ]
+    }
+  ],
+  "option": [
+    {
+      "name": "--version",
+      "alias": [
+        "-V"
+      ],
+      "usage": [
+        "-V, --version"
+      ],
+      "tip": [
+        "Show version and pinned Rune revision."
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "Show help."
+      ]
+    }
+  ]
+}
