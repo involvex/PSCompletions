@@ -1,5 +1,5 @@
 {
-  "count": 880,
+  "count": 881,
   "update": {
     "7z": "cac4d4accba5c11d5b3ae1fde2e491070f69e522c974cc3004950acea1ffa593",
     "accessdb": "11f75135b12fe904afe6e383a3c12bab63005550e28f361fb43b7acbf1aa1c91",
@@ -653,6 +653,7 @@
     "size": "2265e5cec77e88e4a576a505c11557f8065aab30397d18996252e0494052f327",
     "sk": "3375369c085013af85dd7d9b8ef9c57b1d9f3edbcbdc19ac2c99a277df41ebb0",
     "skill": "a9fa48b3502d782b1a31b95625bd61a69627d0694b526cdefe3d9ba5c601ba3e",
+    "skills": "a2155c22374b7da4627f9b8dcfa0c5b0aad55a53cefd46c2a5bf528fff9a9ad7",
     "slabtop": "13b84a9d61330e693db0141bc51d225828c8c69e72024c0b1d9f5d03e1177446",
     "slattach": "0cbfe72b207a6314f64114da5d0aed4b4dd0665ad169998ba24eb79b747d231a",
     "sleep@GNU": "fa9e8d547024e34bab26bcbc3d2e6bb0713d77b958280dae6862ec4e7f7eeff6",
@@ -8230,6 +8231,17 @@
       "zh-CN": {
         "url": "https://gitlab.com/procps-ng/procps",
         "description": "向由表达式选择的进程发送信号。"
+      }
+    },
+    "skills": {
+      "id": "1c4746d3-7df2-47a8-b42c-ff984a7ebf2c",
+      "en-US": {
+        "url": "https://github.com/vercel-labs/skills",
+        "description": "The open agent skills ecosystem."
+      },
+      "zh-CN": {
+        "url": "https://github.com/vercel-labs/skills",
+        "description": "开放的代理技能生态系统。"
       }
     },
     "slabtop": {

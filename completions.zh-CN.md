@@ -660,6 +660,7 @@
 |[size](https://www.gnu.org/software/binutils)|显示二进制文件中各节的大小。|
 |[sk](https://github.com/skim-rs/skim)|一款用 Rust 语言编写的命令行快速模糊查找工具|
 |[skill](https://gitlab.com/procps-ng/procps)|向由表达式选择的进程发送信号。|
+|[skills](https://github.com/vercel-labs/skills)|开放的代理技能生态系统。|
 |[slabtop](https://gitlab.com/procps-ng/procps)|实时显示内核 slab 缓存信息。|
 |[slattach](https://sourceforge.net/projects/net-tools)|将网络接口连接到串行线路。|
 |[sleep@GNU](https://www.gnu.org/software/coreutils/)|暂停 NUMBER 秒，NUMBER 可以是整数或浮点数。|

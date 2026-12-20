@@ -660,6 +660,7 @@ English | [简体中文](./completions.zh-CN.md)
 |[size](https://www.gnu.org/software/binutils)|Display the sizes of sections inside binary files.|
 |[sk](https://github.com/skim-rs/skim)|A fast fuzzy finder for the command line written in Rust|
 |[skill](https://gitlab.com/procps-ng/procps)|Send a signal to processes selected by expression.|
+|[skills](https://github.com/vercel-labs/skills)|The open agent skills ecosystem.|
 |[slabtop](https://gitlab.com/procps-ng/procps)|Display kernel slab cache information in real time.|
 |[slattach](https://sourceforge.net/projects/net-tools)|Attach a network interface to a serial line.|
 |[sleep@GNU](https://www.gnu.org/software/coreutils/)|Pause for NUMBER seconds, where NUMBER is an integer or floating-point.|
