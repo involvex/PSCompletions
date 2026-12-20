@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "url": "https://apktool.org",
+    "description": [
+      "Apktool 3.0.3 - 用于重新工程化 Android APK 文件的工具。",
+      "解码和构建 Android APK 文件，并安装或检查框架文件。"
+    ]
+  },
+  "next": [
+    {
+      "name": "build",
+      "alias": [
+        "b"
+      ],
+      "usage": [
+        "b|build <apk-dir>"
+      ],
+      "tip": [
+        "从解码后的目录构建 APK 或 JAR 文件。"
+      ],
+      "option": [
+        {
+          "name": "--aapt",
+          "usage": [
+            "--aapt <file>"
+          ],
+          "tip": [
+            "使用位于 <file> 的 aapt2 二进制文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--copy-original",
+          "tip": [
+            "复制原始的 AndroidManifest.xml 和 META-INF。"
+          ]
+        },
+        {
+          "name": "--debuggable",
+          "tip": [
+            "将 AndroidManifest.xml 中的 android:debuggable 设置为 \"true\"，以便构建可调试的 APK。"
+          ]
+        },
+        {
+          "name": "--force",
+          "alias": [
+            "-f"
+          ],
+          "usage": [
+            "-f, --force"
+          ],
+          "tip": [
+            "跳过更改检测，构建所有文件。"
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "使用位于 <dir> 的框架文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--jobs",
+          "alias": [
+            "-j"
+          ],
+          "usage": [
+            "-j, --jobs <num>"
+          ],
+          "tip": [
+            "将并行执行的作业数量设置为 <num>。"
+          ],
+          "next": [
+            {
+              "name": "1"
+            },
+            {
+              "name": "4"
+            },
+            {
+              "name": "8"
+            }
+          ]
+        },
+        {
+          "name": "--lib",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --lib <package:file>"
+          ],
+          "tip": [
+            "使用位于 <file> 的共享库 <package>。",
+            "可以指定多次。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--net-sec-conf",
+          "tip": [
+            "向构建的 APK 添加通用网络安全配置文件。"
+          ]
+        },
+        {
+          "name": "--no-apk",
+          "tip": [
+            "不将构建文件重新打包为新的 APK。"
+          ]
+        },
+        {
+          "name": "--no-crunch",
+          "tip": [
+            "禁用构建步骤中的资源文件 crunch 处理。"
+          ]
+        },
+        {
+          "name": "--output",
+          "alias": [
+            "-o"
+          ],
+          "usage": [
+            "-o, --output <file>"
+          ],
+          "tip": [
+            "将构建的 APK 输出到 <file>。（默认值：dist/name.apk）"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "clean-frameworks",
+      "alias": [
+        "cf"
+      ],
+      "usage": [
+        "cf|clean-frameworks"
+      ],
+      "tip": [
+        "删除所有已安装的框架文件。"
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --all"
+          ],
+          "tip": [
+            "无论标签如何，都包含所有框架文件。"
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "将框架文件的路径设置为 <dir>。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "用 <tag> 为框架文件添加后缀。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "decode",
+      "alias": [
+        "d"
+      ],
+      "usage": [
+        "d|decode <apk-file>"
+      ],
+      "tip": [
+        "将 APK 或 JAR 文件解码为 smali 和资源。"
+      ],
+      "option": [
+        {
+          "name": "--all-src",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --all-src"
+          ],
+          "tip": [
+            "解码 APK 中的所有源码（包括未知 dex 文件）。"
+          ]
+        },
+        {
+          "name": "--force",
+          "alias": [
+            "-f"
+          ],
+          "usage": [
+            "-f, --force"
+          ],
+          "tip": [
+            "强制删除目标目录。"
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "使用位于 <dir> 的框架文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "使用标记为 <tag> 的框架文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--ignore-raw-values",
+          "tip": [
+            "忽略 XML 资源文件中的原始属性值。"
+          ]
+        },
+        {
+          "name": "--jobs",
+          "alias": [
+            "-j"
+          ],
+          "usage": [
+            "-j, --jobs <num>"
+          ],
+          "tip": [
+            "将并行执行的作业数量设置为 <num>。"
+          ],
+          "next": [
+            {
+              "name": "1"
+            },
+            {
+              "name": "4"
+            },
+            {
+              "name": "8"
+            }
+          ]
+        },
+        {
+          "name": "--keep-broken-res",
+          "tip": [
+            "当错误导致部分资源被丢弃（例如 “Invalid resource config detected. Dropping resources”），但仍希望继续解码这些资源，即使存在错误，也请使用此选项。",
+            "构建前必须手动修复它们。"
+          ]
+        },
+        {
+          "name": "--lib",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --lib <package:file>"
+          ],
+          "tip": [
+            "使用位于 <file> 的共享库 <package>。",
+            "可以指定多次。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--match-original",
+          "tip": [
+            "尽量保持文件与原版一致（防止重新构建）。"
+          ]
+        },
+        {
+          "name": "--no-assets",
+          "tip": [
+            "不解码资源（assets）。"
+          ]
+        },
+        {
+          "name": "--no-debug-info",
+          "tip": [
+            "不在源码中包含调试信息（.local、.param、.line 等）"
+          ]
+        },
+        {
+          "name": "--no-res",
+          "alias": [
+            "-r"
+          ],
+          "usage": [
+            "-r, --no-res"
+          ],
+          "tip": [
+            "不解码资源。"
+          ]
+        },
+        {
+          "name": "--no-src",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --no-src"
+          ],
+          "tip": [
+            "不解码源码。"
+          ]
+        },
+        {
+          "name": "--only-manifest",
+          "tip": [
+            "只解码 AndroidManifest.xml，而不解码资源。"
+          ]
+        },
+        {
+          "name": "--output",
+          "alias": [
+            "-o"
+          ],
+          "usage": [
+            "-o, --output <dir>"
+          ],
+          "tip": [
+            "输出解码后的文件到 <dir>。（默认值：apk.out）"
+          ],
+          "next": []
+        },
+        {
+          "name": "--res-resolve-mode",
+          "usage": [
+            "--res-resolve-mode <mode>"
+          ],
+          "tip": [
+            "将资源的解析模式设置为 <mode>。",
+            "可能值：'default'、'greedy' 或 'lazy'。"
+          ],
+          "next": [
+            {
+              "name": "default"
+            },
+            {
+              "name": "greedy"
+            },
+            {
+              "name": "lazy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "alias": [
+        "h"
+      ],
+      "usage": [
+        "h|help"
+      ],
+      "tip": [
+        "显示帮助信息。"
+      ]
+    },
+    {
+      "name": "install-framework",
+      "alias": [
+        "if"
+      ],
+      "usage": [
+        "if|install-framework <apk-file>"
+      ],
+      "tip": [
+        "从 APK 或 JAR 文件安装框架。"
+      ],
+      "option": [
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "将框架文件的路径设置为 <dir>。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "用 <tag> 为框架文件添加后缀。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "list-frameworks",
+      "alias": [
+        "lf"
+      ],
+      "usage": [
+        "lf|list-frameworks"
+      ],
+      "tip": [
+        "列出已安装的框架文件。"
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --all"
+          ],
+          "tip": [
+            "无论标签如何，都包含所有框架文件。"
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "将框架文件的路径设置为 <dir>。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "用 <tag> 为框架文件添加后缀。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "publicize-resources",
+      "alias": [
+        "pr"
+      ],
+      "usage": [
+        "pr|publicize-resources <arsc-file>"
+      ],
+      "tip": [
+        "公开 ARSC 文件中的资源。"
+      ]
+    },
+    {
+      "name": "version",
+      "alias": [
+        "v"
+      ],
+      "usage": [
+        "v|version"
+      ],
+      "tip": [
+        "显示 apktool 版本。"
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "显示帮助信息。"
+      ]
+    },
+    {
+      "name": "--quiet",
+      "alias": [
+        "-q"
+      ],
+      "usage": [
+        "-q, --quiet"
+      ],
+      "tip": [
+        "抑制正常输出。",
+        "不能与 -v/--verbose 组合使用。"
+      ]
+    },
+    {
+      "name": "--verbose",
+      "alias": [
+        "-v"
+      ],
+      "usage": [
+        "-v, --verbose"
+      ],
+      "tip": [
+        "增加输出详细程度。",
+        "不能与 -q/--quiet 组合使用。",
+        "可以指定多次。"
+      ],
+      "repeat": 99
+    }
+  ]
+}

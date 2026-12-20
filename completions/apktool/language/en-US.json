@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "url": "https://apktool.org",
+    "description": [
+      "Apktool 3.0.3 - a tool for reengineering Android apk files.",
+      "Decode and build Android APK files, and install or inspect framework files."
+    ]
+  },
+  "next": [
+    {
+      "name": "build",
+      "alias": [
+        "b"
+      ],
+      "usage": [
+        "b|build <apk-dir>"
+      ],
+      "tip": [
+        "Build an APK or JAR from a decoded directory."
+      ],
+      "option": [
+        {
+          "name": "--aapt",
+          "usage": [
+            "--aapt <file>"
+          ],
+          "tip": [
+            "Use aapt2 binary located in <file>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--copy-original",
+          "tip": [
+            "Copy original AndroidManifest.xml and META-INF."
+          ]
+        },
+        {
+          "name": "--debuggable",
+          "tip": [
+            "Set android:debuggable to \"true\" in AndroidManifest.xml for the built apk."
+          ]
+        },
+        {
+          "name": "--force",
+          "alias": [
+            "-f"
+          ],
+          "usage": [
+            "-f, --force"
+          ],
+          "tip": [
+            "Skip changes detection and build all files."
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "Use framework files located in <dir>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--jobs",
+          "alias": [
+            "-j"
+          ],
+          "usage": [
+            "-j, --jobs <num>"
+          ],
+          "tip": [
+            "Set the number of jobs to execute in parallel to <num>."
+          ],
+          "next": [
+            {
+              "name": "1"
+            },
+            {
+              "name": "4"
+            },
+            {
+              "name": "8"
+            }
+          ]
+        },
+        {
+          "name": "--lib",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --lib <package:file>"
+          ],
+          "tip": [
+            "Use shared library <package> located in <file>.",
+            "Can be specified multiple times."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--net-sec-conf",
+          "tip": [
+            "Add a generic network security configuration file to the built apk."
+          ]
+        },
+        {
+          "name": "--no-apk",
+          "tip": [
+            "Disable repacking of the built files into a new apk."
+          ]
+        },
+        {
+          "name": "--no-crunch",
+          "tip": [
+            "Disable crunching of resource files during the build step."
+          ]
+        },
+        {
+          "name": "--output",
+          "alias": [
+            "-o"
+          ],
+          "usage": [
+            "-o, --output <file>"
+          ],
+          "tip": [
+            "Output the built apk to <file>. (default: dist/name.apk)"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "clean-frameworks",
+      "alias": [
+        "cf"
+      ],
+      "usage": [
+        "cf|clean-frameworks"
+      ],
+      "tip": [
+        "Remove all installed framework files."
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --all"
+          ],
+          "tip": [
+            "Include all framework files regardless of tag."
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "Set the path for framework files to <dir>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "Suffix framework files with <tag>."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "decode",
+      "alias": [
+        "d"
+      ],
+      "usage": [
+        "d|decode <apk-file>"
+      ],
+      "tip": [
+        "Decode an APK or JAR file to smali and resources."
+      ],
+      "option": [
+        {
+          "name": "--all-src",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --all-src"
+          ],
+          "tip": [
+            "Decode all sources in the apk (includes unknown dex files)."
+          ]
+        },
+        {
+          "name": "--force",
+          "alias": [
+            "-f"
+          ],
+          "usage": [
+            "-f, --force"
+          ],
+          "tip": [
+            "Force delete destination directory."
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "Use framework files located in <dir>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "Use framework files tagged with <tag>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--ignore-raw-values",
+          "tip": [
+            "Ignore raw attribute values in XML resource files."
+          ]
+        },
+        {
+          "name": "--jobs",
+          "alias": [
+            "-j"
+          ],
+          "usage": [
+            "-j, --jobs <num>"
+          ],
+          "tip": [
+            "Set the number of jobs to execute in parallel to <num>."
+          ],
+          "next": [
+            {
+              "name": "1"
+            },
+            {
+              "name": "4"
+            },
+            {
+              "name": "8"
+            }
+          ]
+        },
+        {
+          "name": "--keep-broken-res",
+          "tip": [
+            "Use if there was an error and some resources were dropped, e.g. \"Invalid resource config detected. Dropping resources\", but you want to decode them anyway, even with errors.",
+            "You will have to fix them manually before building."
+          ]
+        },
+        {
+          "name": "--lib",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --lib <package:file>"
+          ],
+          "tip": [
+            "Use shared library <package> located in <file>.",
+            "Can be specified multiple times."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--match-original",
+          "tip": [
+            "Keep files closest to original as possible (prevents rebuild)."
+          ]
+        },
+        {
+          "name": "--no-assets",
+          "tip": [
+            "Do not decode assets."
+          ]
+        },
+        {
+          "name": "--no-debug-info",
+          "tip": [
+            "Do not include debug info in sources (.local, .param, .line, etc.)"
+          ]
+        },
+        {
+          "name": "--no-res",
+          "alias": [
+            "-r"
+          ],
+          "usage": [
+            "-r, --no-res"
+          ],
+          "tip": [
+            "Do not decode resources."
+          ]
+        },
+        {
+          "name": "--no-src",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --no-src"
+          ],
+          "tip": [
+            "Do not decode sources."
+          ]
+        },
+        {
+          "name": "--only-manifest",
+          "tip": [
+            "Only decode AndroidManifest.xml without resources."
+          ]
+        },
+        {
+          "name": "--output",
+          "alias": [
+            "-o"
+          ],
+          "usage": [
+            "-o, --output <dir>"
+          ],
+          "tip": [
+            "Output decoded files to <dir>. (default: apk.out)"
+          ],
+          "next": []
+        },
+        {
+          "name": "--res-resolve-mode",
+          "usage": [
+            "--res-resolve-mode <mode>"
+          ],
+          "tip": [
+            "Set the resolve mode for resources to <mode>.",
+            "Possible values: 'default', 'greedy' or 'lazy'."
+          ],
+          "next": [
+            {
+              "name": "default"
+            },
+            {
+              "name": "greedy"
+            },
+            {
+              "name": "lazy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "alias": [
+        "h"
+      ],
+      "usage": [
+        "h|help"
+      ],
+      "tip": [
+        "Show the help message."
+      ]
+    },
+    {
+      "name": "install-framework",
+      "alias": [
+        "if"
+      ],
+      "usage": [
+        "if|install-framework <apk-file>"
+      ],
+      "tip": [
+        "Install a framework from an APK or JAR file."
+      ],
+      "option": [
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "Set the path for framework files to <dir>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "Suffix framework files with <tag>."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "list-frameworks",
+      "alias": [
+        "lf"
+      ],
+      "usage": [
+        "lf|list-frameworks"
+      ],
+      "tip": [
+        "List installed framework files."
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --all"
+          ],
+          "tip": [
+            "Include all framework files regardless of tag."
+          ]
+        },
+        {
+          "name": "--frame-path",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --frame-path <dir>"
+          ],
+          "tip": [
+            "Set the path for framework files to <dir>."
+          ],
+          "next": []
+        },
+        {
+          "name": "--frame-tag",
+          "alias": [
+            "-t"
+          ],
+          "usage": [
+            "-t, --frame-tag <tag>"
+          ],
+          "tip": [
+            "Suffix framework files with <tag>."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "publicize-resources",
+      "alias": [
+        "pr"
+      ],
+      "usage": [
+        "pr|publicize-resources <arsc-file>"
+      ],
+      "tip": [
+        "Publicize resources in an ARSC file."
+      ]
+    },
+    {
+      "name": "version",
+      "alias": [
+        "v"
+      ],
+      "usage": [
+        "v|version"
+      ],
+      "tip": [
+        "Show the apktool version."
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "Show the help message."
+      ]
+    },
+    {
+      "name": "--quiet",
+      "alias": [
+        "-q"
+      ],
+      "usage": [
+        "-q, --quiet"
+      ],
+      "tip": [
+        "Suppress normal output.",
+        "Cannot be combined with -v/--verbose."
+      ]
+    },
+    {
+      "name": "--verbose",
+      "alias": [
+        "-v"
+      ],
+      "usage": [
+        "-v, --verbose"
+      ],
+      "tip": [
+        "Increase output verbosity.",
+        "Cannot be combined with -q/--quiet.",
+        "Can be specified multiple times."
+      ],
+      "repeat": 99
+    }
+  ]
+}
