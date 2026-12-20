@@ -15,6 +15,7 @@ English | [简体中文](./completions.zh-CN.md)
 |[addr2line](https://www.gnu.org/software/binutils)|Convert addresses into line number and file name pairs.|
 |[agetty](https://github.com/util-linux/util-linux)|Open a terminal and set its mode.|
 |[android](https://developer.android.com/tools/agents/android-cli)|Command-line interface for Android app development with AI agents.|
+|[apktool](https://apktool.org)|Apktool 3.0.3 - a tool for reengineering Android apk files.<br>Decode and build Android APK files, and install or inspect framework files.|
 |[apropos](https://gitlab.com/man-db/man-db)|Search manual page names and descriptions.|
 |[apt](https://wiki.debian.org/Apt)|A command-line package manager for Debian and derivatives.|
 |[apt-cache](https://wiki.debian.org/Apt)|Query and display package information from the local cache, without changing the system.|

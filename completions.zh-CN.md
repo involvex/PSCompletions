@@ -15,6 +15,7 @@
 |[addr2line](https://www.gnu.org/software/binutils)|将地址转换为行号和文件名。|
 |[agetty](https://github.com/util-linux/util-linux)|打开终端并设置其模式。|
 |[android](https://developer.android.com/tools/agents/android-cli)|供 AI agent 做 Android 应用开发的命令行界面。|
+|[apktool](https://apktool.org)|Apktool 3.0.3 - 用于重新工程化 Android APK 文件的工具。<br>解码和构建 Android APK 文件，并安装或检查框架文件。|
 |[apropos](https://gitlab.com/man-db/man-db)|搜索手册页名称和描述。|
 |[apt](https://wiki.debian.org/Apt)|Debian 及衍生系统的命令行包管理器。|
 |[apt-cache](https://wiki.debian.org/Apt)|从本地缓存查询并显示软件包信息，不改变系统状态。|

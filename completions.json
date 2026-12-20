@@ -1,5 +1,5 @@
 {
-  "count": 881,
+  "count": 882,
   "update": {
     "7z": "cac4d4accba5c11d5b3ae1fde2e491070f69e522c974cc3004950acea1ffa593",
     "accessdb": "11f75135b12fe904afe6e383a3c12bab63005550e28f361fb43b7acbf1aa1c91",
@@ -8,6 +8,7 @@
     "addr2line": "8a47cca84b3ea631153f89434d152fe023bdf5fe32a688a5f9035998eb8f8f37",
     "agetty": "3dd4cdeb8af7c2d4c69e60be64a2c93b8c0b5ebfe7ce8469275e8e2df7b24c4b",
     "android": "c7214cc37d88a814b4fd3bd68c2197aa087520ae6c1b374129d7654e0f83fc38",
+    "apktool": "a71bc58efa1bcc33dbb16a1220aa61f9f9592a22752f6e56faa941b4581d1621",
     "apropos": "5db04c841974d842f42a0261c969eb904dc20a4952da26dda0eaecce2ef076e1",
     "apt": "48553ea278bcc7491c2c4406c7b3889e6d35552b7e4045e5739bff0273246c4c",
     "apt-cache": "beac23c009eda57263703ebf7d5418b8bb092085da4a477ee727bbcd150aa132",
@@ -960,6 +961,17 @@
       "zh-CN": {
         "url": "https://developer.android.com/tools/agents/android-cli",
         "description": "供 AI agent 做 Android 应用开发的命令行界面。"
+      }
+    },
+    "apktool": {
+      "id": "8a69fe97-8f86-4934-9f86-65bd16f96c2f",
+      "en-US": {
+        "url": "https://apktool.org",
+        "description": "Apktool 3.0.3 - a tool for reengineering Android apk files.\nDecode and build Android APK files, and install or inspect framework files."
+      },
+      "zh-CN": {
+        "url": "https://apktool.org",
+        "description": "Apktool 3.0.3 - 用于重新工程化 Android APK 文件的工具。\n解码和构建 Android APK 文件，并安装或检查框架文件。"
       }
     },
     "apropos": {
