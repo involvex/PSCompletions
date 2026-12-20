@@ -1,0 +1,1401 @@
+{
+  "meta": {
+    "url": "https://github.com/vercel-labs/skills",
+    "description": [
+      "The open agent skills ecosystem."
+    ]
+  },
+  "next": [
+    {
+      "name": "add",
+      "alias": [
+        "a"
+      ],
+      "usage": [
+        "a|add <package>"
+      ],
+      "tip": [
+        "Add a skill package."
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "Specify agents to install to (use '*' for all agents)."
+          ],
+          "repeat": 99,
+          "next": [
+            {
+              "name": "adal"
+            },
+            {
+              "name": "aider-desk"
+            },
+            {
+              "name": "amp"
+            },
+            {
+              "name": "antigravity"
+            },
+            {
+              "name": "antigravity-cli"
+            },
+            {
+              "name": "astrbot"
+            },
+            {
+              "name": "augment"
+            },
+            {
+              "name": "autohand-code"
+            },
+            {
+              "name": "bob"
+            },
+            {
+              "name": "claude-code"
+            },
+            {
+              "name": "cline"
+            },
+            {
+              "name": "codearts-agent"
+            },
+            {
+              "name": "codebuddy"
+            },
+            {
+              "name": "codemaker"
+            },
+            {
+              "name": "codestudio"
+            },
+            {
+              "name": "codex"
+            },
+            {
+              "name": "command-code"
+            },
+            {
+              "name": "continue"
+            },
+            {
+              "name": "cortex"
+            },
+            {
+              "name": "crush"
+            },
+            {
+              "name": "cursor"
+            },
+            {
+              "name": "deepagents"
+            },
+            {
+              "name": "devin"
+            },
+            {
+              "name": "dexto"
+            },
+            {
+              "name": "droid"
+            },
+            {
+              "name": "eve"
+            },
+            {
+              "name": "firebender"
+            },
+            {
+              "name": "forgecode"
+            },
+            {
+              "name": "fx"
+            },
+            {
+              "name": "gemini-cli"
+            },
+            {
+              "name": "github-copilot"
+            },
+            {
+              "name": "goose"
+            },
+            {
+              "name": "grok"
+            },
+            {
+              "name": "hermes-agent"
+            },
+            {
+              "name": "iflow-cli"
+            },
+            {
+              "name": "inference-sh"
+            },
+            {
+              "name": "jazz"
+            },
+            {
+              "name": "junie"
+            },
+            {
+              "name": "kilo"
+            },
+            {
+              "name": "kimchi"
+            },
+            {
+              "name": "kimi-code-cli"
+            },
+            {
+              "name": "kiro-cli"
+            },
+            {
+              "name": "kode"
+            },
+            {
+              "name": "lingma"
+            },
+            {
+              "name": "loaf"
+            },
+            {
+              "name": "mcpjam"
+            },
+            {
+              "name": "minimax-code"
+            },
+            {
+              "name": "mistral-vibe"
+            },
+            {
+              "name": "moxby"
+            },
+            {
+              "name": "mux"
+            },
+            {
+              "name": "neovate"
+            },
+            {
+              "name": "ona"
+            },
+            {
+              "name": "openclaw"
+            },
+            {
+              "name": "opencode"
+            },
+            {
+              "name": "openhands"
+            },
+            {
+              "name": "pi"
+            },
+            {
+              "name": "pochi"
+            },
+            {
+              "name": "posit-assistant"
+            },
+            {
+              "name": "promptscript"
+            },
+            {
+              "name": "qoder"
+            },
+            {
+              "name": "qoder-cn"
+            },
+            {
+              "name": "qwen-code"
+            },
+            {
+              "name": "reasonix"
+            },
+            {
+              "name": "replit"
+            },
+            {
+              "name": "roo"
+            },
+            {
+              "name": "rovodev"
+            },
+            {
+              "name": "sarvam-code"
+            },
+            {
+              "name": "tabnine-cli"
+            },
+            {
+              "name": "terramind"
+            },
+            {
+              "name": "tinycloud"
+            },
+            {
+              "name": "trae"
+            },
+            {
+              "name": "trae-cn"
+            },
+            {
+              "name": "universal"
+            },
+            {
+              "name": "warp"
+            },
+            {
+              "name": "windsurf"
+            },
+            {
+              "name": "zcode"
+            },
+            {
+              "name": "zed"
+            },
+            {
+              "name": "zencoder"
+            },
+            {
+              "name": "zenflow"
+            }
+          ]
+        },
+        {
+          "name": "--audit",
+          "tip": [
+            "Run skills.sh security audit checks (overrides audit: false)."
+          ]
+        },
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "Skip skills.sh security audit checks."
+          ]
+        },
+        {
+          "name": "--copy",
+          "tip": [
+            "Copy files instead of symlinking to agent directories."
+          ]
+        },
+        {
+          "name": "--exclude",
+          "usage": [
+            "--exclude <skills>"
+          ],
+          "tip": [
+            "Skip skill names or glob patterns."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--full-depth",
+          "tip": [
+            "Search all subdirectories even when a root SKILL.md exists."
+          ]
+        },
+        {
+          "name": "--gitignore",
+          "tip": [
+            "Add project-scoped installed skill paths to .gitignore."
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "Install to the user directory instead of the project."
+          ]
+        },
+        {
+          "name": "--include-internal",
+          "tip": [
+            "Include internal skills."
+          ]
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "Output results as JSON (machine-readable, no ANSI codes)."
+          ]
+        },
+        {
+          "name": "--list",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --list"
+          ],
+          "tip": [
+            "List available skills in the repository without installing."
+          ]
+        },
+        {
+          "name": "--metadata",
+          "usage": [
+            "--metadata <json>"
+          ],
+          "tip": [
+            "Attach valid JSON to the install telemetry event."
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-config",
+          "tip": [
+            "Ignore YAML config files."
+          ]
+        },
+        {
+          "name": "--no-full-depth",
+          "tip": [
+            "Disable full-depth discovery (overrides fullDepth: true)."
+          ]
+        },
+        {
+          "name": "--no-gitignore",
+          "tip": [
+            "Do not modify .gitignore (overrides gitignore: always)."
+          ]
+        },
+        {
+          "name": "--no-include-internal",
+          "tip": [
+            "Disable inclusion of internal skills."
+          ]
+        },
+        {
+          "name": "--no-lockfile",
+          "tip": [
+            "Skip writing skills-lock.json or the global lock file."
+          ]
+        },
+        {
+          "name": "--no-telemetry",
+          "tip": [
+            "Disable telemetry for this invocation."
+          ]
+        },
+        {
+          "name": "--project",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --project"
+          ],
+          "tip": [
+            "Install to the current project (overrides scope: global)."
+          ]
+        },
+        {
+          "name": "--quiet",
+          "alias": [
+            "-q"
+          ],
+          "usage": [
+            "-q, --quiet"
+          ],
+          "tip": [
+            "Suppress informational output."
+          ]
+        },
+        {
+          "name": "--rename",
+          "usage": [
+            "--rename <name>"
+          ],
+          "tip": [
+            "Install the one selected skill under a new name."
+          ],
+          "next": []
+        },
+        {
+          "name": "--skill",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --skill <skills>"
+          ],
+          "tip": [
+            "Specify skill names or glob patterns (use '*' for all skills)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--subagent",
+          "usage": [
+            "--subagent <names>"
+          ],
+          "tip": [
+            "Install to Eve subagents (use 'root' for the root agent)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--symlink",
+          "tip": [
+            "Symlink to agent directories (overrides mode: copy)."
+          ]
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "Skip confirmation prompts."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "tip": [
+        "Check installed skills for available updates without reinstalling them."
+      ],
+      "option": [
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "Skip skills.sh security audit checks."
+          ]
+        },
+        {
+          "name": "--discover",
+          "tip": [
+            "Install new skills from tracked Git sources."
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "Check global skills only."
+          ]
+        },
+        {
+          "name": "--project",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --project"
+          ],
+          "tip": [
+            "Check project skills only."
+          ]
+        },
+        {
+          "name": "--prune",
+          "tip": [
+            "Remove verified project skills deleted upstream."
+          ]
+        },
+        {
+          "name": "--source",
+          "usage": [
+            "--source <source>"
+          ],
+          "tip": [
+            "Only check skills from this lock source."
+          ],
+          "next": []
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "Skip scope prompt (auto-detect: project if in a project, else global)."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "tip": [
+        "View, edit, and validate local or global YAML configuration."
+      ],
+      "option": [
+        {
+          "name": "--force",
+          "tip": [
+            "Overwrite existing file (for init)."
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "Target global user config (~/.config/skills/config.yaml)."
+          ]
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "Output as JSON (for list / get / path / validate)."
+          ]
+        },
+        {
+          "name": "--local",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --local"
+          ],
+          "tip": [
+            "Target local project config (./skills.config.yaml)."
+          ]
+        }
+      ],
+      "next": [
+        {
+          "name": "delete",
+          "alias": [
+            "unset",
+            "rm"
+          ],
+          "usage": [
+            "rm|unset|delete <key>"
+          ],
+          "tip": [
+            "Remove a config key (preserves YAML comments)."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "tip": [
+            "Open config in $VISUAL / $EDITOR and validate on close."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "usage": [
+            "get <key>"
+          ],
+          "tip": [
+            "Print a single config value (dot-notation, e.g. agents.default)."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "Output as JSON (for list / get / path / validate)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "tip": [
+            "Create a commented starter config file."
+          ],
+          "option": [
+            {
+              "name": "--force",
+              "tip": [
+                "Overwrite existing file (for init)."
+              ]
+            },
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "alias": [
+            "ls"
+          ],
+          "usage": [
+            "ls|list"
+          ],
+          "tip": [
+            "Show effective merged config with source origin."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "Output as JSON (for list / get / path / validate)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "path",
+          "tip": [
+            "Print resolved config file path(s)."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "Output as JSON (for list / get / path / validate)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "usage": [
+            "set <key> <value...>"
+          ],
+          "tip": [
+            "Set a config key (preserves YAML comments)."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "validate",
+          "alias": [
+            "check"
+          ],
+          "usage": [
+            "check|validate"
+          ],
+          "tip": [
+            "Validate config file(s) strictly (exits 1 on any warning or error)."
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "Target global user config (~/.config/skills/config.yaml)."
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "Output as JSON (for list / get / path / validate)."
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "Target local project config (./skills.config.yaml)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "experimental_sync",
+      "alias": [
+        "sync"
+      ],
+      "usage": [
+        "sync|experimental_sync"
+      ],
+      "tip": [
+        "Sync skills from node_modules into agent directories."
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "Select agent directories."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--copy",
+          "tip": [
+            "Copy skills instead of linking them to node_modules."
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "Show the plan without installing or removing skills."
+          ]
+        },
+        {
+          "name": "--exclude",
+          "usage": [
+            "--exclude <patterns>"
+          ],
+          "tip": [
+            "Skip matching packages (<pkg>) or skills (<pkg>#<skill>)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--frozen-lockfile",
+          "tip": [
+            "Fail instead of changing skills-lock.json (default in CI)."
+          ]
+        },
+        {
+          "name": "--gitignore",
+          "tip": [
+            "Manage .gitignore for synced skills: auto, always, never (default: auto)."
+          ]
+        },
+        {
+          "name": "--include",
+          "usage": [
+            "--include <patterns>"
+          ],
+          "tip": [
+            "Only sync matching packages (<pkg>) or skills (<pkg>#<skill>)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--no-cleanup",
+          "tip": [
+            "Keep skills whose package no longer ships them."
+          ]
+        },
+        {
+          "name": "--no-frozen-lockfile",
+          "tip": [
+            "Allow skills-lock.json to change in CI."
+          ]
+        },
+        {
+          "name": "--no-gitignore",
+          "tip": [
+            "Do not modify .gitignore."
+          ]
+        },
+        {
+          "name": "--no-remote",
+          "tip": [
+            "Skip git sources listed in package.json skills fields."
+          ]
+        },
+        {
+          "name": "--recursive",
+          "alias": [
+            "-r"
+          ],
+          "usage": [
+            "-r, --recursive"
+          ],
+          "tip": [
+            "Also sync the dependencies of each workspace package."
+          ]
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "Skip confirmation prompts."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "usage": [
+        "init [name]"
+      ],
+      "tip": [
+        "Initialize a skill (creates <name>/SKILL.md or ./SKILL.md)."
+      ]
+    },
+    {
+      "name": "install",
+      "alias": [
+        "i"
+      ],
+      "usage": [
+        "i|install"
+      ],
+      "tip": [
+        "Restore skills from skills-lock.json."
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "Link to these agents (use '*' for all)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "Show what would be restored without installing anything."
+          ]
+        },
+        {
+          "name": "--force",
+          "tip": [
+            "Reinstall skills that are already installed."
+          ]
+        },
+        {
+          "name": "--frozen-lockfile",
+          "tip": [
+            "Fail instead of changing skills-lock.json (default in CI)."
+          ]
+        },
+        {
+          "name": "--no-frozen-lockfile",
+          "tip": [
+            "Allow skills-lock.json to change in CI."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "alias": [
+        "ls"
+      ],
+      "usage": [
+        "ls|list"
+      ],
+      "tip": [
+        "List installed skills."
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "Filter by specific agents."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "List global skills (default: project)."
+          ]
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "Output as JSON (machine-readable, no ANSI codes)."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "alias": [
+        "rm",
+        "r"
+      ],
+      "usage": [
+        "r|rm|remove [skills...]"
+      ],
+      "tip": [
+        "Remove installed skills from agents."
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "Remove from specific agents (omit to clean all agent links)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--all",
+          "tip": [
+            "Remove every installed skill (-y implied). Do not combine with named skills."
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "Remove from global scope instead of project scope."
+          ]
+        },
+        {
+          "name": "--quiet",
+          "alias": [
+            "-q"
+          ],
+          "usage": [
+            "-q, --quiet"
+          ],
+          "tip": [
+            "Suppress informational output."
+          ]
+        },
+        {
+          "name": "--skill",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --skill <skills>"
+          ],
+          "tip": [
+            "Specify skills to remove (use '*' for all skills)."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "Skip confirmation prompts."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "alias": [
+        "find",
+        "s",
+        "f"
+      ],
+      "usage": [
+        "f|s|find|search [query]"
+      ],
+      "tip": [
+        "Search for skills interactively or by keyword."
+      ],
+      "option": [
+        {
+          "name": "--owner",
+          "usage": [
+            "--owner <owner>"
+          ],
+          "tip": [
+            "Search only repositories from a GitHub owner."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "alias": [
+        "update"
+      ],
+      "usage": [
+        "update|upgrade [skills...]"
+      ],
+      "tip": [
+        "Update skills to latest versions."
+      ],
+      "option": [
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "Skip skills.sh security audit checks."
+          ]
+        },
+        {
+          "name": "--discover",
+          "tip": [
+            "Install new skills from tracked Git sources."
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "Update global skills only."
+          ]
+        },
+        {
+          "name": "--project",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --project"
+          ],
+          "tip": [
+            "Update project skills only."
+          ]
+        },
+        {
+          "name": "--prune",
+          "tip": [
+            "Remove verified project skills deleted upstream."
+          ]
+        },
+        {
+          "name": "--source",
+          "usage": [
+            "--source <source>"
+          ],
+          "tip": [
+            "Only check or update skills from this lock source."
+          ],
+          "next": []
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "Skip scope prompt (auto-detect: project if in a project, else global)."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "use",
+      "usage": [
+        "use <package>@<skill>"
+      ],
+      "tip": [
+        "Generate a prompt for using one skill without installing it."
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agent>"
+          ],
+          "tip": [
+            "Start one supported agent interactively."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "Skip skills.sh security audit checks."
+          ]
+        },
+        {
+          "name": "--full-depth",
+          "tip": [
+            "Search all subdirectories even when a root SKILL.md exists."
+          ]
+        },
+        {
+          "name": "--skill",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --skill <skill>"
+          ],
+          "tip": [
+            "Specify the skill to use."
+          ],
+          "next": []
+        }
+      ]
+    }
+  ],
+  "option": [
+    {
+      "name": "--version",
+      "alias": [
+        "-v"
+      ],
+      "usage": [
+        "-v, --version"
+      ],
+      "tip": [
+        "Show the version number."
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "Show the help message."
+      ]
+    }
+  ]
+}

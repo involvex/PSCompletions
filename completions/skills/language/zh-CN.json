@@ -1,0 +1,1401 @@
+{
+  "meta": {
+    "url": "https://github.com/vercel-labs/skills",
+    "description": [
+      "开放的代理技能生态系统。"
+    ]
+  },
+  "next": [
+    {
+      "name": "add",
+      "alias": [
+        "a"
+      ],
+      "usage": [
+        "a|add <package>"
+      ],
+      "tip": [
+        "添加技能包。"
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "指定要安装到的代理（使用 '*' 表示所有代理）。"
+          ],
+          "repeat": 99,
+          "next": [
+            {
+              "name": "adal"
+            },
+            {
+              "name": "aider-desk"
+            },
+            {
+              "name": "amp"
+            },
+            {
+              "name": "antigravity"
+            },
+            {
+              "name": "antigravity-cli"
+            },
+            {
+              "name": "astrbot"
+            },
+            {
+              "name": "augment"
+            },
+            {
+              "name": "autohand-code"
+            },
+            {
+              "name": "bob"
+            },
+            {
+              "name": "claude-code"
+            },
+            {
+              "name": "cline"
+            },
+            {
+              "name": "codearts-agent"
+            },
+            {
+              "name": "codebuddy"
+            },
+            {
+              "name": "codemaker"
+            },
+            {
+              "name": "codestudio"
+            },
+            {
+              "name": "codex"
+            },
+            {
+              "name": "command-code"
+            },
+            {
+              "name": "continue"
+            },
+            {
+              "name": "cortex"
+            },
+            {
+              "name": "crush"
+            },
+            {
+              "name": "cursor"
+            },
+            {
+              "name": "deepagents"
+            },
+            {
+              "name": "devin"
+            },
+            {
+              "name": "dexto"
+            },
+            {
+              "name": "droid"
+            },
+            {
+              "name": "eve"
+            },
+            {
+              "name": "firebender"
+            },
+            {
+              "name": "forgecode"
+            },
+            {
+              "name": "fx"
+            },
+            {
+              "name": "gemini-cli"
+            },
+            {
+              "name": "github-copilot"
+            },
+            {
+              "name": "goose"
+            },
+            {
+              "name": "grok"
+            },
+            {
+              "name": "hermes-agent"
+            },
+            {
+              "name": "iflow-cli"
+            },
+            {
+              "name": "inference-sh"
+            },
+            {
+              "name": "jazz"
+            },
+            {
+              "name": "junie"
+            },
+            {
+              "name": "kilo"
+            },
+            {
+              "name": "kimchi"
+            },
+            {
+              "name": "kimi-code-cli"
+            },
+            {
+              "name": "kiro-cli"
+            },
+            {
+              "name": "kode"
+            },
+            {
+              "name": "lingma"
+            },
+            {
+              "name": "loaf"
+            },
+            {
+              "name": "mcpjam"
+            },
+            {
+              "name": "minimax-code"
+            },
+            {
+              "name": "mistral-vibe"
+            },
+            {
+              "name": "moxby"
+            },
+            {
+              "name": "mux"
+            },
+            {
+              "name": "neovate"
+            },
+            {
+              "name": "ona"
+            },
+            {
+              "name": "openclaw"
+            },
+            {
+              "name": "opencode"
+            },
+            {
+              "name": "openhands"
+            },
+            {
+              "name": "pi"
+            },
+            {
+              "name": "pochi"
+            },
+            {
+              "name": "posit-assistant"
+            },
+            {
+              "name": "promptscript"
+            },
+            {
+              "name": "qoder"
+            },
+            {
+              "name": "qoder-cn"
+            },
+            {
+              "name": "qwen-code"
+            },
+            {
+              "name": "reasonix"
+            },
+            {
+              "name": "replit"
+            },
+            {
+              "name": "roo"
+            },
+            {
+              "name": "rovodev"
+            },
+            {
+              "name": "sarvam-code"
+            },
+            {
+              "name": "tabnine-cli"
+            },
+            {
+              "name": "terramind"
+            },
+            {
+              "name": "tinycloud"
+            },
+            {
+              "name": "trae"
+            },
+            {
+              "name": "trae-cn"
+            },
+            {
+              "name": "universal"
+            },
+            {
+              "name": "warp"
+            },
+            {
+              "name": "windsurf"
+            },
+            {
+              "name": "zcode"
+            },
+            {
+              "name": "zed"
+            },
+            {
+              "name": "zencoder"
+            },
+            {
+              "name": "zenflow"
+            }
+          ]
+        },
+        {
+          "name": "--audit",
+          "tip": [
+            "运行 skills.sh 安全审计检查（覆盖 audit: false）。"
+          ]
+        },
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "跳过 skills.sh 安全审计检查。"
+          ]
+        },
+        {
+          "name": "--copy",
+          "tip": [
+            "复制文件，而不是将其符号链接到代理目录。"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "usage": [
+            "--exclude <skills>"
+          ],
+          "tip": [
+            "跳过技能名称或 glob 模式。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--full-depth",
+          "tip": [
+            "搜索所有子目录，即使根目录存在 SKILL.md 文件。"
+          ]
+        },
+        {
+          "name": "--gitignore",
+          "tip": [
+            "将项目范围的已安装技能路径添加到 .gitignore。"
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "安装到用户目录，而不是项目。"
+          ]
+        },
+        {
+          "name": "--include-internal",
+          "tip": [
+            "包括内部技能。"
+          ]
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "以 JSON 格式输出结果（可机器读取，不含 ANSI 代码）。"
+          ]
+        },
+        {
+          "name": "--list",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --list"
+          ],
+          "tip": [
+            "列出仓库中可用的技能，不进行安装。"
+          ]
+        },
+        {
+          "name": "--metadata",
+          "usage": [
+            "--metadata <json>"
+          ],
+          "tip": [
+            "将有效的 JSON 附加到安装遥测事件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--no-config",
+          "tip": [
+            "忽略 YAML 配置文件。"
+          ]
+        },
+        {
+          "name": "--no-full-depth",
+          "tip": [
+            "禁用全深度发现（覆盖 fullDepth: true）。"
+          ]
+        },
+        {
+          "name": "--no-gitignore",
+          "tip": [
+            "不修改 .gitignore（覆盖 gitignore: always）。"
+          ]
+        },
+        {
+          "name": "--no-include-internal",
+          "tip": [
+            "禁用内部技能的包含。"
+          ]
+        },
+        {
+          "name": "--no-lockfile",
+          "tip": [
+            "跳过写入 skills-lock.json 或全局锁文件。"
+          ]
+        },
+        {
+          "name": "--no-telemetry",
+          "tip": [
+            "禁用本次调用的遥测。"
+          ]
+        },
+        {
+          "name": "--project",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --project"
+          ],
+          "tip": [
+            "安装到当前项目（覆盖 scope: global）。"
+          ]
+        },
+        {
+          "name": "--quiet",
+          "alias": [
+            "-q"
+          ],
+          "usage": [
+            "-q, --quiet"
+          ],
+          "tip": [
+            "抑制信息输出。"
+          ]
+        },
+        {
+          "name": "--rename",
+          "usage": [
+            "--rename <name>"
+          ],
+          "tip": [
+            "将所选的单个技能安装到新名称下。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--skill",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --skill <skills>"
+          ],
+          "tip": [
+            "指定技能名称或 glob 模式（使用 '*' 表示所有技能）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--subagent",
+          "usage": [
+            "--subagent <names>"
+          ],
+          "tip": [
+            "安装到 Eve 子代理（使用 'root' 作为根代理）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--symlink",
+          "tip": [
+            "符号链接到代理目录（覆盖 mode: copy）。"
+          ]
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "跳过确认提示。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "tip": [
+        "检查已安装技能的可用更新，无需重新安装。"
+      ],
+      "option": [
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "跳过 skills.sh 安全审计检查。"
+          ]
+        },
+        {
+          "name": "--discover",
+          "tip": [
+            "从跟踪的 Git 源安装新技能。"
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "仅检查全局技能。"
+          ]
+        },
+        {
+          "name": "--project",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --project"
+          ],
+          "tip": [
+            "仅检查项目技能。"
+          ]
+        },
+        {
+          "name": "--prune",
+          "tip": [
+            "移除上游已删除的已验证项目技能。"
+          ]
+        },
+        {
+          "name": "--source",
+          "usage": [
+            "--source <source>"
+          ],
+          "tip": [
+            "仅检查来自此锁源的技能。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "跳过范围提示（自动检测：如果在项目中则为项目，否则为全局）。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "tip": [
+        "查看、编辑和验证本地或全局 YAML 配置。"
+      ],
+      "option": [
+        {
+          "name": "--force",
+          "tip": [
+            "覆盖现有文件（用于 init）。"
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "面向全局用户配置（~/.config/skills/config.yaml）。"
+          ]
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "以 JSON 格式输出（适用于 list / get / path / validate）。"
+          ]
+        },
+        {
+          "name": "--local",
+          "alias": [
+            "-l"
+          ],
+          "usage": [
+            "-l, --local"
+          ],
+          "tip": [
+            "面向本地项目配置（./skills.config.yaml）。"
+          ]
+        }
+      ],
+      "next": [
+        {
+          "name": "delete",
+          "alias": [
+            "unset",
+            "rm"
+          ],
+          "usage": [
+            "rm|unset|delete <key>"
+          ],
+          "tip": [
+            "移除配置键（保留 YAML 注释）。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "tip": [
+            "在 $VISUAL / $EDITOR 中打开配置并在关闭时验证。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "usage": [
+            "get <key>"
+          ],
+          "tip": [
+            "打印单个配置值（点号表示法，例如 agents.default）。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "以 JSON 格式输出（适用于 list / get / path / validate）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "tip": [
+            "创建带注释的入门配置文件。"
+          ],
+          "option": [
+            {
+              "name": "--force",
+              "tip": [
+                "覆盖现有文件（用于 init）。"
+              ]
+            },
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "alias": [
+            "ls"
+          ],
+          "usage": [
+            "ls|list"
+          ],
+          "tip": [
+            "显示带来源的已合并有效配置。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "以 JSON 格式输出（适用于 list / get / path / validate）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "path",
+          "tip": [
+            "打印已解析的配置文件路径。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "以 JSON 格式输出（适用于 list / get / path / validate）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "usage": [
+            "set <key> <value...>"
+          ],
+          "tip": [
+            "设置配置键（保留 YAML 注释）。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "validate",
+          "alias": [
+            "check"
+          ],
+          "usage": [
+            "check|validate"
+          ],
+          "tip": [
+            "严格验证配置文件（有任何警告或错误时退出代码 1）。"
+          ],
+          "option": [
+            {
+              "name": "--global",
+              "alias": [
+                "-g"
+              ],
+              "usage": [
+                "-g, --global"
+              ],
+              "tip": [
+                "面向全局用户配置（~/.config/skills/config.yaml）。"
+              ]
+            },
+            {
+              "name": "--json",
+              "tip": [
+                "以 JSON 格式输出（适用于 list / get / path / validate）。"
+              ]
+            },
+            {
+              "name": "--local",
+              "alias": [
+                "-l"
+              ],
+              "usage": [
+                "-l, --local"
+              ],
+              "tip": [
+                "面向本地项目配置（./skills.config.yaml）。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "experimental_sync",
+      "alias": [
+        "sync"
+      ],
+      "usage": [
+        "sync|experimental_sync"
+      ],
+      "tip": [
+        "将 node_modules 中的技能同步到代理目录。"
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "选择代理目录。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--copy",
+          "tip": [
+            "复制技能，而不是将其链接到 node_modules 目录。"
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "显示计划，但不安装或移除任何技能。"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "usage": [
+            "--exclude <patterns>"
+          ],
+          "tip": [
+            "跳过匹配的软件包（<pkg>）或技能（<pkg>#<skill>）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--frozen-lockfile",
+          "tip": [
+            "失败，而不是更改 skills-lock.json（默认在 CI 中）。"
+          ]
+        },
+        {
+          "name": "--gitignore",
+          "tip": [
+            "为已同步的技能管理 .gitignore：auto、always、never（默认：auto）。"
+          ]
+        },
+        {
+          "name": "--include",
+          "usage": [
+            "--include <patterns>"
+          ],
+          "tip": [
+            "仅同步匹配的软件包（<pkg>）或技能（<pkg>#<skill>）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--no-cleanup",
+          "tip": [
+            "保留其软件包不再提供的技能。"
+          ]
+        },
+        {
+          "name": "--no-frozen-lockfile",
+          "tip": [
+            "允许 skills-lock.json 在 CI 中更改。"
+          ]
+        },
+        {
+          "name": "--no-gitignore",
+          "tip": [
+            "不修改 .gitignore。"
+          ]
+        },
+        {
+          "name": "--no-remote",
+          "tip": [
+            "跳过 package.json skills 字段中列出的 Git 源。"
+          ]
+        },
+        {
+          "name": "--recursive",
+          "alias": [
+            "-r"
+          ],
+          "usage": [
+            "-r, --recursive"
+          ],
+          "tip": [
+            "同时同步每个工作区软件包的依赖项。"
+          ]
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "跳过确认提示。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "usage": [
+        "init [name]"
+      ],
+      "tip": [
+        "初始化一个技能（创建 <name>/SKILL.md 或 ./SKILL.md）。"
+      ]
+    },
+    {
+      "name": "install",
+      "alias": [
+        "i"
+      ],
+      "usage": [
+        "i|install"
+      ],
+      "tip": [
+        "从 skills-lock.json 恢复技能。"
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "链接到这些代理（使用 '*' 表示所有）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "显示将要恢复的内容，但不安装任何内容。"
+          ]
+        },
+        {
+          "name": "--force",
+          "tip": [
+            "重新安装已安装的技能。"
+          ]
+        },
+        {
+          "name": "--frozen-lockfile",
+          "tip": [
+            "失败，而不是更改 skills-lock.json（默认在 CI 中）。"
+          ]
+        },
+        {
+          "name": "--no-frozen-lockfile",
+          "tip": [
+            "允许 skills-lock.json 在 CI 中更改。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "alias": [
+        "ls"
+      ],
+      "usage": [
+        "ls|list"
+      ],
+      "tip": [
+        "列出已安装的技能。"
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "按特定代理过滤。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "列出全局技能（默认：项目）。"
+          ]
+        },
+        {
+          "name": "--json",
+          "tip": [
+            "以 JSON 格式输出（可机器读取，不含 ANSI 代码）。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "alias": [
+        "rm",
+        "r"
+      ],
+      "usage": [
+        "r|rm|remove [skills...]"
+      ],
+      "tip": [
+        "从代理中移除已安装的技能。"
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agents>"
+          ],
+          "tip": [
+            "从特定代理移除（省略以清除所有代理链接）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--all",
+          "tip": [
+            "移除每个已安装的技能（隐含 -y）。不要与指定的技能一起使用。"
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "从全局范围移除，而不是项目范围。"
+          ]
+        },
+        {
+          "name": "--quiet",
+          "alias": [
+            "-q"
+          ],
+          "usage": [
+            "-q, --quiet"
+          ],
+          "tip": [
+            "抑制信息输出。"
+          ]
+        },
+        {
+          "name": "--skill",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --skill <skills>"
+          ],
+          "tip": [
+            "指定要移除的技能（使用 '*' 表示所有技能）。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "跳过确认提示。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "alias": [
+        "find",
+        "s",
+        "f"
+      ],
+      "usage": [
+        "f|s|find|search [query]"
+      ],
+      "tip": [
+        "交互式或按关键字搜索技能。"
+      ],
+      "option": [
+        {
+          "name": "--owner",
+          "usage": [
+            "--owner <owner>"
+          ],
+          "tip": [
+            "仅搜索来自 GitHub 拥有者的仓库。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "alias": [
+        "update"
+      ],
+      "usage": [
+        "update|upgrade [skills...]"
+      ],
+      "tip": [
+        "将技能更新到最新版本。"
+      ],
+      "option": [
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "跳过 skills.sh 安全审计检查。"
+          ]
+        },
+        {
+          "name": "--discover",
+          "tip": [
+            "从跟踪的 Git 源安装新技能。"
+          ]
+        },
+        {
+          "name": "--global",
+          "alias": [
+            "-g"
+          ],
+          "usage": [
+            "-g, --global"
+          ],
+          "tip": [
+            "仅更新全局技能。"
+          ]
+        },
+        {
+          "name": "--project",
+          "alias": [
+            "-p"
+          ],
+          "usage": [
+            "-p, --project"
+          ],
+          "tip": [
+            "仅更新项目技能。"
+          ]
+        },
+        {
+          "name": "--prune",
+          "tip": [
+            "移除上游已删除的已验证项目技能。"
+          ]
+        },
+        {
+          "name": "--source",
+          "usage": [
+            "--source <source>"
+          ],
+          "tip": [
+            "仅检查或更新来自此锁源的技能。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--yes",
+          "alias": [
+            "-y"
+          ],
+          "usage": [
+            "-y, --yes"
+          ],
+          "tip": [
+            "跳过范围提示（自动检测：如果在项目中则为项目，否则为全局）。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "use",
+      "usage": [
+        "use <package>@<skill>"
+      ],
+      "tip": [
+        "生成使用单个技能的提示，无需安装。"
+      ],
+      "option": [
+        {
+          "name": "--agent",
+          "alias": [
+            "-a"
+          ],
+          "usage": [
+            "-a, --agent <agent>"
+          ],
+          "tip": [
+            "交互式启动一个受支持的代理。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--bypass-audit",
+          "tip": [
+            "跳过 skills.sh 安全审计检查。"
+          ]
+        },
+        {
+          "name": "--full-depth",
+          "tip": [
+            "搜索所有子目录，即使根目录存在 SKILL.md 文件。"
+          ]
+        },
+        {
+          "name": "--skill",
+          "alias": [
+            "-s"
+          ],
+          "usage": [
+            "-s, --skill <skill>"
+          ],
+          "tip": [
+            "指定要使用的技能。"
+          ],
+          "next": []
+        }
+      ]
+    }
+  ],
+  "option": [
+    {
+      "name": "--version",
+      "alias": [
+        "-v"
+      ],
+      "usage": [
+        "-v, --version"
+      ],
+      "tip": [
+        "显示版本号。"
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "显示帮助信息。"
+      ]
+    }
+  ]
+}

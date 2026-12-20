@@ -1,0 +1,9 @@
+{
+  "id": "1c4746d3-7df2-47a8-b42c-ff984a7ebf2c",
+  "version": "skills 1.11.0",
+  "hooks": true,
+  "language": [
+    "en-US",
+    "zh-CN"
+  ]
+}
