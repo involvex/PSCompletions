@@ -64,6 +64,7 @@ English | [简体中文](./completions.zh-CN.md)
 |[blkid](https://github.com/util-linux/util-linux)|Locate or print block device attributes.|
 |[blkzone](https://github.com/util-linux/util-linux)|Run zone command on the given block device.|
 |[blockdev](https://github.com/util-linux/util-linux)|Call block device ioctls from the command line.|
+|[blood](https://github.com/anomalyco/blood)|A stupidly fast language for building anything.|
 |[bootctl](https://github.com/systemd/systemd)|Control EFI firmware boot settings and manage boot loaders.|
 |[brew](https://brew.sh)|Homebrew is an open-source package manager that was originally designed for macOS and now also supports Linux and WSL (Windows Subsystem for Linux)|
 |[bridge](https://github.com/iproute2/iproute2)|Show / manipulate bridge settings.|

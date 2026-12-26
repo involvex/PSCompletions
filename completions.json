@@ -1,5 +1,5 @@
 {
-  "count": 882,
+  "count": 883,
   "update": {
     "7z": "cac4d4accba5c11d5b3ae1fde2e491070f69e522c974cc3004950acea1ffa593",
     "accessdb": "11f75135b12fe904afe6e383a3c12bab63005550e28f361fb43b7acbf1aa1c91",
@@ -57,6 +57,7 @@
     "blkid": "c0f2b45cdacc441b88d84282abba956ed81ae29b00fa9b07c6766243d30cba19",
     "blkzone": "da9144b0d3034eea084562fcc8132b7a17a038a60211d6c5aa4fbdd5c3842657",
     "blockdev": "cfcfc8d441e916a4ca6d726536caaf3e62a6544a9c91bfafa46bd1760b091385",
+    "blood": "9ce68f371fca399bbbc58f6dff296eb3e9aede09851cf142e5a85805202b4e6c",
     "bootctl": "b97d4b7a3c2aec8468d74a4bfa77f41c3fcc56bb8f50896f9687cfc2b605b83a",
     "brew": "b8bf835633f10a3dbd08d6f15e5b44311568db06cf9c5c914ddd28a068d5b5e0",
     "bridge": "44b0c87e5ade325ac7b80176cc1302f0e3cc6671fb0eb881a11fb7a106d6bc2a",
@@ -1515,6 +1516,17 @@
       "zh-CN": {
         "url": "https://github.com/util-linux/util-linux",
         "description": "从命令行调用块设备 ioctl。"
+      }
+    },
+    "blood": {
+      "id": "8d01ba28-dd6d-44e1-88d2-0e96b76be6b3",
+      "en-US": {
+        "url": "https://github.com/anomalyco/blood",
+        "description": "A stupidly fast language for building anything."
+      },
+      "zh-CN": {
+        "url": "https://github.com/anomalyco/blood",
+        "description": "一门用于构建一切的超快语言。"
       }
     },
     "bootctl": {

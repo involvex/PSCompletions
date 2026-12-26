@@ -64,6 +64,7 @@
 |[blkid](https://github.com/util-linux/util-linux)|查找或打印块设备属性。|
 |[blkzone](https://github.com/util-linux/util-linux)|对给定块设备运行区域命令。|
 |[blockdev](https://github.com/util-linux/util-linux)|从命令行调用块设备 ioctl。|
+|[blood](https://github.com/anomalyco/blood)|一门用于构建一切的超快语言。|
 |[bootctl](https://github.com/systemd/systemd)|控制 EFI 固件启动设置并管理引导加载器。|
 |[brew](https://brew.sh)|Homebrew 是一个开源的包管理器，最初为 macOS 设计，现在还支持 Linux 和 WSL (Windows Subsystem for Linux)|
 |[bridge](https://github.com/iproute2/iproute2)|显示/操作网桥设置。|
