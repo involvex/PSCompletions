@@ -1,0 +1,2407 @@
+{
+  "meta": {
+    "url": "https://github.com/anomalyco/blood",
+    "description": [
+      "一门用于构建一切的超快语言。"
+    ]
+  },
+  "next": [
+    {
+      "name": "bench",
+      "usage": [
+        "bench [FILE|DIR|NAME...]"
+      ],
+      "tip": [
+        "用回归门禁为公开的 bench_* 函数计时。"
+      ],
+      "option": [
+        {
+          "name": "--compare",
+          "usage": [
+            "--compare <REF>"
+          ],
+          "tip": [
+            "与已保存的基线比较。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--hw",
+          "tip": [
+            "报告硬件计数器。"
+          ]
+        },
+        {
+          "name": "--min-ms",
+          "usage": [
+            "--min-ms <MS>"
+          ],
+          "tip": [
+            "设置最短测量时间（毫秒）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--samples",
+          "usage": [
+            "--samples <N>"
+          ],
+          "tip": [
+            "设置采样数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--save",
+          "usage": [
+            "--save <PATH|NAME>"
+          ],
+          "tip": [
+            "保存基准或性能剖析基线。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--sums",
+          "usage": [
+            "--sums <TSV>"
+          ],
+          "tip": [
+            "写入 TSV 汇总。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--twin",
+          "usage": [
+            "--twin <NAME>"
+          ],
+          "tip": [
+            "指定对照基准名称。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--warmup-ms",
+          "usage": [
+            "--warmup-ms <MS>"
+          ],
+          "tip": [
+            "设置预热时间（毫秒）。"
+          ],
+          "next": []
+        },
+        {
+          "name": "-k",
+          "usage": [
+            "-k <SUBSTR>"
+          ],
+          "tip": [
+            "按子串过滤基准。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "usage": [
+        "build [ENTRY]"
+      ],
+      "tip": [
+        "构建可执行文件、共享库、wasm 模块或 IR。"
+      ],
+      "option": [
+        {
+          "name": "--asan",
+          "tip": [
+            "启用地址 sanitizer。"
+          ]
+        },
+        {
+          "name": "--dev",
+          "tip": [
+            "不优化，用于快速构建。"
+          ]
+        },
+        {
+          "name": "--emit",
+          "usage": [
+            "--emit <exe|dylib|cdylib|staticlib|ir>"
+          ],
+          "tip": [
+            "选择输出产物的类型。",
+            "可能值: exe, dylib, cdylib, staticlib, ir"
+          ],
+          "next": [
+            {
+              "name": "cdylib"
+            },
+            {
+              "name": "dylib"
+            },
+            {
+              "name": "exe"
+            },
+            {
+              "name": "ir"
+            },
+            {
+              "name": "staticlib"
+            }
+          ]
+        },
+        {
+          "name": "--emit-header",
+          "usage": [
+            "--emit-header <PATH>"
+          ],
+          "tip": [
+            "为 cdylib 或 staticlib 写入 C 头文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--lto",
+          "usage": [
+            "--lto <off|thin|full>"
+          ],
+          "tip": [
+            "选择链接时优化。",
+            "可能值: off, thin, full"
+          ],
+          "next": [
+            {
+              "name": "full"
+            },
+            {
+              "name": "off"
+            },
+            {
+              "name": "thin"
+            }
+          ]
+        },
+        {
+          "name": "--opt",
+          "usage": [
+            "--opt <0|1|2|3|s|z>"
+          ],
+          "tip": [
+            "设置优化级别。",
+            "可能值: 0, 1, 2, 3, s, z"
+          ],
+          "next": [
+            {
+              "name": "0"
+            },
+            {
+              "name": "1"
+            },
+            {
+              "name": "2"
+            },
+            {
+              "name": "3"
+            },
+            {
+              "name": "s"
+            },
+            {
+              "name": "z"
+            }
+          ]
+        },
+        {
+          "name": "--pgo",
+          "usage": [
+            "--pgo <off|generate[=DIR]|use=PATH>"
+          ],
+          "tip": [
+            "配置基于性能剖析的优化。",
+            "可能值: off, generate, generate=<DIR>, use=<PATH>"
+          ],
+          "next": [
+            {
+              "name": "generate"
+            },
+            {
+              "name": "generate=<DIR>"
+            },
+            {
+              "name": "off"
+            },
+            {
+              "name": "use=<PATH>"
+            }
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "生成发布版本构建。"
+          ]
+        },
+        {
+          "name": "--rt-prefix",
+          "usage": [
+            "--rt-prefix <NAME>"
+          ],
+          "tip": [
+            "为 C 库中的运行时钩子添加前缀。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--state-type",
+          "usage": [
+            "--state-type <TYPE>"
+          ],
+          "tip": [
+            "记录可热重载 dylib 的状态布局。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--symbols",
+          "tip": [
+            "在输出中保留调试符号。"
+          ]
+        },
+        {
+          "name": "--target",
+          "usage": [
+            "--target <TRIPLE>"
+          ],
+          "tip": [
+            "为其他平台构建。",
+            "可能值及 LLVM 三元组见 docs/targets.md。"
+          ],
+          "next": [
+            {
+              "name": "aarch64-apple-darwin"
+            },
+            {
+              "name": "aarch64-pc-windows-msvc"
+            },
+            {
+              "name": "aarch64-unknown-linux-android28"
+            },
+            {
+              "name": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "android-arm64"
+            },
+            {
+              "name": "arm64-apple-ios17.4"
+            },
+            {
+              "name": "arm64-apple-ios17.4-macabi"
+            },
+            {
+              "name": "arm64-apple-ios17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-tvos17.4"
+            },
+            {
+              "name": "arm64-apple-tvos17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-watchos26.0"
+            },
+            {
+              "name": "arm64-apple-xros1.1"
+            },
+            {
+              "name": "arm64-apple-xros1.1-simulator"
+            },
+            {
+              "name": "ios-arm64"
+            },
+            {
+              "name": "ios-sim-arm64"
+            },
+            {
+              "name": "linux-arm64"
+            },
+            {
+              "name": "linux-x64"
+            },
+            {
+              "name": "maccatalyst-arm64"
+            },
+            {
+              "name": "macos-arm64"
+            },
+            {
+              "name": "macos-x64"
+            },
+            {
+              "name": "tvos-arm64"
+            },
+            {
+              "name": "tvos-sim-arm64"
+            },
+            {
+              "name": "visionos-arm64"
+            },
+            {
+              "name": "visionos-sim-arm64"
+            },
+            {
+              "name": "wasm32-unknown"
+            },
+            {
+              "name": "wasm32-unknown-unknown"
+            },
+            {
+              "name": "wasm32-wasi"
+            },
+            {
+              "name": "wasm32-wasip1"
+            },
+            {
+              "name": "watchos-arm64"
+            },
+            {
+              "name": "windows-arm64"
+            },
+            {
+              "name": "windows-x64"
+            },
+            {
+              "name": "x86_64-apple-darwin"
+            },
+            {
+              "name": "x86_64-pc-windows-msvc"
+            },
+            {
+              "name": "x86_64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "name": "--tsan",
+          "tip": [
+            "启用线程 sanitizer。"
+          ]
+        },
+        {
+          "name": "--ubsan",
+          "tip": [
+            "为 C 与 Objective-C 启用未定义行为 sanitizer。"
+          ]
+        },
+        {
+          "name": "-o",
+          "usage": [
+            "-o <OUT>"
+          ],
+          "tip": [
+            "将输出写入 OUT。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "cache",
+      "usage": [
+        "cache prune"
+      ],
+      "tip": [
+        "管理主机缓存。"
+      ],
+      "option": [
+        {
+          "name": "--dry-run",
+          "tip": [
+            "预览 lint 修复，不写入文件。"
+          ]
+        },
+        {
+          "name": "--max-gb",
+          "usage": [
+            "--max-gb <N>"
+          ],
+          "tip": [
+            "将清理限制为最多 N GiB。"
+          ],
+          "next": []
+        }
+      ],
+      "next": [
+        {
+          "name": "prune",
+          "tip": [
+            "清理可重建的缓存条目。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "usage": [
+        "check [PATH|SYM...]"
+      ],
+      "tip": [
+        "检查类型与所有权。"
+      ]
+    },
+    {
+      "name": "daemon",
+      "usage": [
+        "daemon <start|stop|status|serve>"
+      ],
+      "tip": [
+        "控制后台守护进程。"
+      ],
+      "option": [
+        {
+          "name": "--stdio",
+          "tip": [
+            "为守护进程服务使用 stdio。"
+          ]
+        }
+      ],
+      "next": [
+        {
+          "name": "serve",
+          "tip": [
+            "运行守护进程服务。"
+          ],
+          "option": [
+            {
+              "name": "--stdio",
+              "tip": [
+                "为守护进程服务使用 stdio。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "tip": [
+            "启动守护进程。"
+          ]
+        },
+        {
+          "name": "status",
+          "tip": [
+            "报告守护进程状态。"
+          ]
+        },
+        {
+          "name": "stop",
+          "tip": [
+            "停止守护进程。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "guide",
+      "usage": [
+        "guide [topic|list]"
+      ],
+      "tip": [
+        "打印离线语言或标准库参考卡。"
+      ],
+      "next": [
+        {
+          "name": "bytes",
+          "tip": [
+            "Bytes、[u8]、str 与 Vec<u8>、复制与借用、UTF-8、Reader/Writer、bind.Pack"
+          ]
+        },
+        {
+          "name": "concurrency",
+          "tip": [
+            "Tasks、PoolTasks、作用域并行、通道、Mutex、原子操作、取消"
+          ]
+        },
+        {
+          "name": "effects",
+          "tip": [
+            "needs/fails/provide、try/catch、?/??、defer/errdefer、诊断码"
+          ]
+        },
+        {
+          "name": "ffi",
+          "tip": [
+            "声明 C 代码、extern 服务、@export、abi.C、库构建、WebAssembly"
+          ]
+        },
+        {
+          "name": "language",
+          "tip": [
+            "语法、类型、结构体/枚举、模式匹配、Trait、泛型、循环、闭包、可见性"
+          ]
+        },
+        {
+          "name": "list",
+          "tip": [
+            "列出所有指南主题。"
+          ]
+        },
+        {
+          "name": "naming",
+          "tip": [
+            "规范词汇、查找/所有权后缀、谓词、避免重复前缀"
+          ]
+        },
+        {
+          "name": "overview",
+          "tip": [
+            "显示概览卡片。"
+          ]
+        },
+        {
+          "name": "ownership",
+          "tip": [
+            "借用、调用处的 mut/move、线性类型、24 字节缓冲区、视图、克隆层级"
+          ]
+        },
+        {
+          "name": "packages",
+          "tip": [
+            "package.blood、workspace.blood、blood pkg、blood toolchain 及 Blood 自带包列表"
+          ]
+        },
+        {
+          "name": "perf",
+          "tip": [
+            "blood profile、blood bench、@budget、@overflow、SIMD、隐式克隆、文件与套接字"
+          ]
+        },
+        {
+          "name": "std",
+          "tip": [
+            "显示标准库速查表。"
+          ]
+        },
+        {
+          "name": "style",
+          "tip": [
+            "日常 Prefer/Avoid 习惯用法、包/文件布局、可见性、链式配置、构建 DSL"
+          ]
+        },
+        {
+          "name": "testing",
+          "tip": [
+            "test 块、assert、dbg()、TempDir、MemFs、blood test 选项、--seeds、pkg/verify"
+          ]
+        },
+        {
+          "name": "traps",
+          "tip": [
+            "常见编译器/运行时陷阱、CLI 拒绝情形以及 Blood 尚未提供的功能"
+          ]
+        },
+        {
+          "name": "ui",
+          "tip": [
+            "pkg/ui 原生 GUI、pkg/tui 终端 UI、pkg/terminal（App、Style、tokens）"
+          ]
+        },
+        {
+          "name": "upgrading",
+          "tip": [
+            "blood update、toolchain use、UPGRADE.md、api-diff.txt、pkg update、rewrite、lint --fix"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "usage": [
+        "help [--all | <verb>]"
+      ],
+      "tip": [
+        "显示帮助信息。"
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "tip": [
+            "显示所有可用命令。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lint",
+      "usage": [
+        "lint [NAME|FILE...]"
+      ],
+      "tip": [
+        "检查可靠性、风格与死代码。"
+      ],
+      "option": [
+        {
+          "name": "--dead",
+          "tip": [
+            "列出未被任何代码引用的定义。"
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "预览 lint 修复，不写入文件。"
+          ]
+        },
+        {
+          "name": "--entry",
+          "usage": [
+            "--entry <VAL>"
+          ],
+          "tip": [
+            "为死代码分析添加入口。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--fix",
+          "tip": [
+            "应用 lint 修复。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "load",
+      "usage": [
+        "load DIR"
+      ],
+      "tip": [
+        "将包或工作区加载到存储中。"
+      ],
+      "option": [
+        {
+          "name": "--stage-only",
+          "tip": [
+            "加载时跳过检查。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lsp",
+      "tip": [
+        "启动语言服务器。"
+      ]
+    },
+    {
+      "name": "map",
+      "usage": [
+        "map [PATH|GLOB...]"
+      ],
+      "tip": [
+        "列出工作区树与概要。"
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "tip": [
+            "包含所有匹配项。"
+          ]
+        },
+        {
+          "name": "--deps",
+          "tip": [
+            "包含模块依赖。"
+          ]
+        },
+        {
+          "name": "--docs",
+          "tip": [
+            "包含文档。"
+          ]
+        },
+        {
+          "name": "--file",
+          "usage": [
+            "--file <VAL>"
+          ],
+          "tip": [
+            "将查询限制在指定文件中。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--hotspots",
+          "tip": [
+            "报告热点。"
+          ]
+        },
+        {
+          "name": "--in",
+          "usage": [
+            "--in <VAL>"
+          ],
+          "tip": [
+            "将查询限制在指定目录中。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--kind",
+          "usage": [
+            "--kind <fn|type|trait|impl|test>"
+          ],
+          "tip": [
+            "按定义种类过滤。",
+            "可能值: fn, type, trait, impl, test"
+          ],
+          "next": [
+            {
+              "name": "fn"
+            },
+            {
+              "name": "impl"
+            },
+            {
+              "name": "test"
+            },
+            {
+              "name": "trait"
+            },
+            {
+              "name": "type"
+            }
+          ]
+        },
+        {
+          "name": "--limit",
+          "usage": [
+            "--limit <N>"
+          ],
+          "tip": [
+            "设置列出的条目数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--names",
+          "tip": [
+            "只显示名称。"
+          ]
+        },
+        {
+          "name": "--outline",
+          "tip": [
+            "打印大纲。"
+          ]
+        },
+        {
+          "name": "--sig",
+          "tip": [
+            "只显示签名。"
+          ]
+        },
+        {
+          "name": "--smells",
+          "tip": [
+            "报告代码异味。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "usage": [
+        "new [PATH]"
+      ],
+      "tip": [
+        "创建包、库或工作区。"
+      ],
+      "option": [
+        {
+          "name": "--lib",
+          "tip": [
+            "创建库包。"
+          ]
+        },
+        {
+          "name": "--name",
+          "usage": [
+            "--name <PKG>"
+          ],
+          "tip": [
+            "设置包名。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--workspace",
+          "tip": [
+            "创建工作区而不是包。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pkg",
+      "usage": [
+        "pkg <add|remove|update|lock|fetch|why|info>"
+      ],
+      "tip": [
+        "管理依赖与权限。"
+      ],
+      "option": [
+        {
+          "name": "--allow-callback",
+          "usage": [
+            "--allow-callback <IDENT>"
+          ],
+          "tip": [
+            "允许指定的 C 回调。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--allow-ffi",
+          "tip": [
+            "允许依赖使用 FFI。"
+          ]
+        },
+        {
+          "name": "--branch",
+          "usage": [
+            "--branch <BRANCH>"
+          ],
+          "tip": [
+            "为依赖选择 Git 分支。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--caps",
+          "usage": [
+            "--caps <CAP,...>"
+          ],
+          "tip": [
+            "为依赖授予能力。",
+            "可能值: Fs, Net, Process, Env, Stdio, Tty, Clock, Random, Db, Scheduler"
+          ],
+          "repeat": 99,
+          "separator": ",",
+          "next": [
+            {
+              "name": "Clock"
+            },
+            {
+              "name": "Db"
+            },
+            {
+              "name": "Env"
+            },
+            {
+              "name": "Fs"
+            },
+            {
+              "name": "Net"
+            },
+            {
+              "name": "Process"
+            },
+            {
+              "name": "Random"
+            },
+            {
+              "name": "Scheduler"
+            },
+            {
+              "name": "Stdio"
+            },
+            {
+              "name": "Tty"
+            }
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "预览 lint 修复，不写入文件。"
+          ]
+        },
+        {
+          "name": "--hash",
+          "usage": [
+            "--hash <HASH>"
+          ],
+          "tip": [
+            "固定依赖的哈希。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--name",
+          "usage": [
+            "--name <NAME>"
+          ],
+          "tip": [
+            "覆盖依赖名称。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--offline",
+          "tip": [
+            "离线工作。"
+          ]
+        },
+        {
+          "name": "--path",
+          "usage": [
+            "--path <PATH>"
+          ],
+          "tip": [
+            "使用本地路径作为依赖来源。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--rev",
+          "usage": [
+            "--rev <REV>"
+          ],
+          "tip": [
+            "为依赖选择 Git 提交版本。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--tag",
+          "usage": [
+            "--tag <TAG>"
+          ],
+          "tip": [
+            "只运行带有指定标签的测试。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--test",
+          "tip": [
+            "包含仅用于测试的依赖。"
+          ]
+        }
+      ],
+      "next": [
+        {
+          "name": "add",
+          "usage": [
+            "add <SPEC>"
+          ],
+          "tip": [
+            "添加依赖。"
+          ],
+          "option": [
+            {
+              "name": "--allow-callback",
+              "usage": [
+                "--allow-callback <IDENT>"
+              ],
+              "tip": [
+                "允许指定的 C 回调。"
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--allow-ffi",
+              "tip": [
+                "允许依赖使用 FFI。"
+              ]
+            },
+            {
+              "name": "--branch",
+              "usage": [
+                "--branch <BRANCH>"
+              ],
+              "tip": [
+                "为依赖选择 Git 分支。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--caps",
+              "usage": [
+                "--caps <CAP,...>"
+              ],
+              "tip": [
+                "为依赖授予能力。",
+                "可能值: Fs, Net, Process, Env, Stdio, Tty, Clock, Random, Db, Scheduler"
+              ],
+              "repeat": 99,
+              "separator": ",",
+              "next": [
+                {
+                  "name": "Clock"
+                },
+                {
+                  "name": "Db"
+                },
+                {
+                  "name": "Env"
+                },
+                {
+                  "name": "Fs"
+                },
+                {
+                  "name": "Net"
+                },
+                {
+                  "name": "Process"
+                },
+                {
+                  "name": "Random"
+                },
+                {
+                  "name": "Scheduler"
+                },
+                {
+                  "name": "Stdio"
+                },
+                {
+                  "name": "Tty"
+                }
+              ]
+            },
+            {
+              "name": "--dry-run",
+              "tip": [
+                "预览 lint 修复，不写入文件。"
+              ]
+            },
+            {
+              "name": "--hash",
+              "usage": [
+                "--hash <HASH>"
+              ],
+              "tip": [
+                "固定依赖的哈希。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--name",
+              "usage": [
+                "--name <NAME>"
+              ],
+              "tip": [
+                "覆盖依赖名称。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--offline",
+              "tip": [
+                "离线工作。"
+              ]
+            },
+            {
+              "name": "--path",
+              "usage": [
+                "--path <PATH>"
+              ],
+              "tip": [
+                "使用本地路径作为依赖来源。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--rev",
+              "usage": [
+                "--rev <REV>"
+              ],
+              "tip": [
+                "为依赖选择 Git 提交版本。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--tag",
+              "usage": [
+                "--tag <TAG>"
+              ],
+              "tip": [
+                "只运行带有指定标签的测试。"
+              ],
+              "next": []
+            },
+            {
+              "name": "--test",
+              "tip": [
+                "包含仅用于测试的依赖。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fetch",
+          "tip": [
+            "获取已锁定的依赖。"
+          ],
+          "option": [
+            {
+              "name": "--offline",
+              "tip": [
+                "离线工作。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "usage": [
+            "info <NAME>"
+          ],
+          "tip": [
+            "显示包信息。"
+          ]
+        },
+        {
+          "name": "lock",
+          "tip": [
+            "重新生成锁文件。"
+          ],
+          "option": [
+            {
+              "name": "--offline",
+              "tip": [
+                "离线工作。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "usage": [
+            "remove <NAME>"
+          ],
+          "tip": [
+            "移除依赖。"
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "预览 lint 修复，不写入文件。"
+              ]
+            },
+            {
+              "name": "--test",
+              "tip": [
+                "包含仅用于测试的依赖。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "usage": [
+            "update [<NAME>]"
+          ],
+          "tip": [
+            "更新依赖。"
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "预览 lint 修复，不写入文件。"
+              ]
+            },
+            {
+              "name": "--offline",
+              "tip": [
+                "离线工作。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "why",
+          "usage": [
+            "why <NAME>"
+          ],
+          "tip": [
+            "解释某个依赖为何存在。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "usage": [
+        "profile [ENTRY|TARGET...]"
+      ],
+      "tip": [
+        "分析运行时与编译器性能。"
+      ],
+      "option": [
+        {
+          "name": "--against",
+          "usage": [
+            "--against <CMD>"
+          ],
+          "tip": [
+            "与另一条命令对比。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--alloc",
+          "tip": [
+            "分析内存分配。"
+          ]
+        },
+        {
+          "name": "--allow-exit",
+          "usage": [
+            "--allow-exit <CODES>"
+          ],
+          "tip": [
+            "设置逗号分隔的退出码。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--asm",
+          "tip": [
+            "显示某个子串的汇编代码。"
+          ]
+        },
+        {
+          "name": "--bin",
+          "usage": [
+            "--bin <PATH>"
+          ],
+          "tip": [
+            "在主机上使用已编译的二进制文件。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--bytes",
+          "usage": [
+            "--bytes <N>"
+          ],
+          "tip": [
+            "设置要分析的字节数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--callers",
+          "usage": [
+            "--callers <SUBSTR>"
+          ],
+          "tip": [
+            "在采样中显示某个子串的调用者。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--cdylib",
+          "tip": [
+            "生成可热重载的镜像。"
+          ]
+        },
+        {
+          "name": "--compare",
+          "usage": [
+            "--compare <TAG|PATH>"
+          ],
+          "tip": [
+            "与已保存的基线比较。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--diff-asm",
+          "usage": [
+            "--diff-asm <PATH[:SYM]>"
+          ],
+          "tip": [
+            "与已保存路径和符号对比汇编代码。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--fn",
+          "usage": [
+            "--fn <SUBSTR>"
+          ],
+          "tip": [
+            "显示某个子串的汇编代码。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--folded",
+          "usage": [
+            "--folded <PATH>"
+          ],
+          "tip": [
+            "写入折叠栈采样数据。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--heap-live",
+          "tip": [
+            "报告退出时仍存活的堆内存。"
+          ]
+        },
+        {
+          "name": "--limit",
+          "usage": [
+            "--limit <N>"
+          ],
+          "tip": [
+            "设置列出的条目数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--lines",
+          "tip": [
+            "将采样归因到代码行。"
+          ]
+        },
+        {
+          "name": "--mca",
+          "tip": [
+            "运行 LLVM 机器码分析器。"
+          ]
+        },
+        {
+          "name": "--no-checksum",
+          "tip": [
+            "跳过各次运行的 stdout 校验和。"
+          ]
+        },
+        {
+          "name": "--profdata",
+          "usage": [
+            "--profdata <PATH>"
+          ],
+          "tip": [
+            "统计 PGO 剖析计数，而不是计时。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--prove",
+          "tip": [
+            "统计 LLVM 之前的检查数量。"
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "生成发布版本构建。"
+          ]
+        },
+        {
+          "name": "--runs",
+          "usage": [
+            "--runs <N>"
+          ],
+          "tip": [
+            "设置运行次数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--sample",
+          "tip": [
+            "采样程序耗时分布。"
+          ]
+        },
+        {
+          "name": "--sampler",
+          "usage": [
+            "--sampler <MODE>"
+          ],
+          "tip": [
+            "选择采样模式。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--samply",
+          "tip": [
+            "用 samply 打开性能剖析。"
+          ]
+        },
+        {
+          "name": "--save",
+          "usage": [
+            "--save <TAG|PATH>"
+          ],
+          "tip": [
+            "保存基准或性能剖析基线。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--static",
+          "tip": [
+            "构建静态库。"
+          ]
+        },
+        {
+          "name": "--sums",
+          "usage": [
+            "--sums <TSV>"
+          ],
+          "tip": [
+            "写入 TSV 汇总。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--target",
+          "usage": [
+            "--target <TRIPLE>"
+          ],
+          "tip": [
+            "为其他平台构建。",
+            "可能值及 LLVM 三元组见 docs/targets.md。"
+          ],
+          "next": [
+            {
+              "name": "aarch64-apple-darwin"
+            },
+            {
+              "name": "aarch64-pc-windows-msvc"
+            },
+            {
+              "name": "aarch64-unknown-linux-android28"
+            },
+            {
+              "name": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "android-arm64"
+            },
+            {
+              "name": "arm64-apple-ios17.4"
+            },
+            {
+              "name": "arm64-apple-ios17.4-macabi"
+            },
+            {
+              "name": "arm64-apple-ios17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-tvos17.4"
+            },
+            {
+              "name": "arm64-apple-tvos17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-watchos26.0"
+            },
+            {
+              "name": "arm64-apple-xros1.1"
+            },
+            {
+              "name": "arm64-apple-xros1.1-simulator"
+            },
+            {
+              "name": "ios-arm64"
+            },
+            {
+              "name": "ios-sim-arm64"
+            },
+            {
+              "name": "linux-arm64"
+            },
+            {
+              "name": "linux-x64"
+            },
+            {
+              "name": "maccatalyst-arm64"
+            },
+            {
+              "name": "macos-arm64"
+            },
+            {
+              "name": "macos-x64"
+            },
+            {
+              "name": "tvos-arm64"
+            },
+            {
+              "name": "tvos-sim-arm64"
+            },
+            {
+              "name": "visionos-arm64"
+            },
+            {
+              "name": "visionos-sim-arm64"
+            },
+            {
+              "name": "wasm32-unknown"
+            },
+            {
+              "name": "wasm32-unknown-unknown"
+            },
+            {
+              "name": "wasm32-wasi"
+            },
+            {
+              "name": "wasm32-wasip1"
+            },
+            {
+              "name": "watchos-arm64"
+            },
+            {
+              "name": "windows-arm64"
+            },
+            {
+              "name": "windows-x64"
+            },
+            {
+              "name": "x86_64-apple-darwin"
+            },
+            {
+              "name": "x86_64-pc-windows-msvc"
+            },
+            {
+              "name": "x86_64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "name": "--threads",
+          "usage": [
+            "--threads <LIST>"
+          ],
+          "tip": [
+            "设置性能剖析的线程列表。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--warmup",
+          "usage": [
+            "--warmup <N>"
+          ],
+          "tip": [
+            "设置预热次数。"
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "rewrite",
+      "usage": [
+        "rewrite [--to <VERSION> | --pass <NAME> | RULES.blood]"
+      ],
+      "tip": [
+        "应用迁移规则或内置版本迁移。"
+      ],
+      "option": [
+        {
+          "name": "--allow-dirty",
+          "tip": [
+            "允许在脏工作区上执行重写。"
+          ]
+        },
+        {
+          "name": "--apply",
+          "tip": [
+            "将重写应用到文件。"
+          ]
+        },
+        {
+          "name": "--from",
+          "usage": [
+            "--from <VERSION>"
+          ],
+          "tip": [
+            "选择迁移的起始版本。"
+          ],
+          "next": [
+            {
+              "name": "0.0.23"
+            },
+            {
+              "name": "0.0.24"
+            }
+          ]
+        },
+        {
+          "name": "--in",
+          "usage": [
+            "--in <VAL>"
+          ],
+          "tip": [
+            "将查询限制在指定目录中。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--list",
+          "tip": [
+            "预览所有迁移，不应用。"
+          ]
+        },
+        {
+          "name": "--pass",
+          "usage": [
+            "--pass <NAME>"
+          ],
+          "tip": [
+            "运行指定的内置重写 pass。",
+            "可能值: namespace-semicolon, explicit-visibility, bare-match-variant, leading-dot, callable-type, attribute-syntax"
+          ],
+          "next": [
+            {
+              "name": "attribute-syntax"
+            },
+            {
+              "name": "bare-match-variant"
+            },
+            {
+              "name": "callable-type"
+            },
+            {
+              "name": "explicit-visibility"
+            },
+            {
+              "name": "leading-dot"
+            },
+            {
+              "name": "namespace-semicolon"
+            }
+          ]
+        },
+        {
+          "name": "--to",
+          "usage": [
+            "--to <VERSION>"
+          ],
+          "tip": [
+            "选择重写迁移的目标版本。"
+          ],
+          "next": [
+            {
+              "name": "0.0.23"
+            },
+            {
+              "name": "0.0.24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "usage": [
+        "run [ENTRY | FILE.blood]"
+      ],
+      "tip": [
+        "构建并运行入口或 .blood 脚本。"
+      ],
+      "option": [
+        {
+          "name": "--dev",
+          "tip": [
+            "不优化，用于快速构建。"
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "生成发布版本构建。"
+          ]
+        },
+        {
+          "name": "--symbols",
+          "tip": [
+            "在输出中保留调试符号。"
+          ]
+        },
+        {
+          "name": "--target",
+          "usage": [
+            "--target <TRIPLE>"
+          ],
+          "tip": [
+            "为其他平台构建。",
+            "可能值及 LLVM 三元组见 docs/targets.md。"
+          ],
+          "next": [
+            {
+              "name": "aarch64-apple-darwin"
+            },
+            {
+              "name": "aarch64-pc-windows-msvc"
+            },
+            {
+              "name": "aarch64-unknown-linux-android28"
+            },
+            {
+              "name": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "android-arm64"
+            },
+            {
+              "name": "arm64-apple-ios17.4"
+            },
+            {
+              "name": "arm64-apple-ios17.4-macabi"
+            },
+            {
+              "name": "arm64-apple-ios17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-tvos17.4"
+            },
+            {
+              "name": "arm64-apple-tvos17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-watchos26.0"
+            },
+            {
+              "name": "arm64-apple-xros1.1"
+            },
+            {
+              "name": "arm64-apple-xros1.1-simulator"
+            },
+            {
+              "name": "ios-arm64"
+            },
+            {
+              "name": "ios-sim-arm64"
+            },
+            {
+              "name": "linux-arm64"
+            },
+            {
+              "name": "linux-x64"
+            },
+            {
+              "name": "maccatalyst-arm64"
+            },
+            {
+              "name": "macos-arm64"
+            },
+            {
+              "name": "macos-x64"
+            },
+            {
+              "name": "tvos-arm64"
+            },
+            {
+              "name": "tvos-sim-arm64"
+            },
+            {
+              "name": "visionos-arm64"
+            },
+            {
+              "name": "visionos-sim-arm64"
+            },
+            {
+              "name": "wasm32-unknown"
+            },
+            {
+              "name": "wasm32-unknown-unknown"
+            },
+            {
+              "name": "wasm32-wasi"
+            },
+            {
+              "name": "wasm32-wasip1"
+            },
+            {
+              "name": "watchos-arm64"
+            },
+            {
+              "name": "windows-arm64"
+            },
+            {
+              "name": "windows-x64"
+            },
+            {
+              "name": "x86_64-apple-darwin"
+            },
+            {
+              "name": "x86_64-pc-windows-msvc"
+            },
+            {
+              "name": "x86_64-unknown-linux-gnu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "usage": [
+        "show [SYM...]"
+      ],
+      "tip": [
+        "查看符号、签名与调用者。"
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "tip": [
+            "包含所有匹配项。"
+          ]
+        },
+        {
+          "name": "--callers",
+          "tip": [
+            "显示某个符号的调用者。"
+          ]
+        },
+        {
+          "name": "--docs",
+          "tip": [
+            "包含文档。"
+          ]
+        },
+        {
+          "name": "--expanded",
+          "tip": [
+            "显示由 @derive 展开的代码。"
+          ]
+        },
+        {
+          "name": "--kind",
+          "usage": [
+            "--kind <calls|types|traits|impls|all>"
+          ],
+          "tip": [
+            "选择调用者或定义的种类。",
+            "可能值: calls, types, traits, impls, all"
+          ],
+          "next": [
+            {
+              "name": "all"
+            },
+            {
+              "name": "calls"
+            },
+            {
+              "name": "impls"
+            },
+            {
+              "name": "traits"
+            },
+            {
+              "name": "types"
+            }
+          ]
+        },
+        {
+          "name": "--sig",
+          "tip": [
+            "只显示签名。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "usage": [
+        "test [TARGET...]"
+      ],
+      "tip": [
+        "运行测试与模糊测试。"
+      ],
+      "option": [
+        {
+          "name": "--all-reaching",
+          "tip": [
+            "扩大目标可触达的测试集合。"
+          ]
+        },
+        {
+          "name": "--asan",
+          "tip": [
+            "启用地址 sanitizer。"
+          ]
+        },
+        {
+          "name": "--dev",
+          "tip": [
+            "不优化，用于快速构建。"
+          ]
+        },
+        {
+          "name": "--engine",
+          "usage": [
+            "--engine <vm|native>"
+          ],
+          "tip": [
+            "在 VM 上运行测试，而不是原生运行。",
+            "可能值: vm, native"
+          ],
+          "next": [
+            {
+              "name": "native"
+            },
+            {
+              "name": "vm"
+            }
+          ]
+        },
+        {
+          "name": "--exact",
+          "tip": [
+            "只运行名称完全匹配的测试。"
+          ]
+        },
+        {
+          "name": "--fail-fast",
+          "alias": [
+            "-x"
+          ],
+          "usage": [
+            "-x, --fail-fast"
+          ],
+          "tip": [
+            "在第一个失败的测试处停止。"
+          ]
+        },
+        {
+          "name": "--failed",
+          "tip": [
+            "重新运行上次失败的测试。"
+          ]
+        },
+        {
+          "name": "--fuzz",
+          "usage": [
+            "--fuzz <N|Ns>"
+          ],
+          "tip": [
+            "按候选数或秒数搜索失败输入。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--guard",
+          "tip": [
+            "在发布测试中检查整数溢出。"
+          ]
+        },
+        {
+          "name": "--guard=",
+          "usage": [
+            "--guard=<underflow>"
+          ],
+          "tip": [
+            "同时检查无符号下溢。",
+            "可能值: underflow"
+          ],
+          "next": [
+            {
+              "name": "underflow"
+            }
+          ]
+        },
+        {
+          "name": "--last",
+          "tip": [
+            "打印上次保存的测试报告。"
+          ]
+        },
+        {
+          "name": "--list",
+          "tip": [
+            "仅列出测试，不运行。"
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "生成发布版本构建。"
+          ]
+        },
+        {
+          "name": "--replay",
+          "usage": [
+            "--replay <TOKEN>"
+          ],
+          "tip": [
+            "重放 bt1_ 失败令牌。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--seed",
+          "usage": [
+            "--seed <N>"
+          ],
+          "tip": [
+            "运行单个种子。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--seeds",
+          "usage": [
+            "--seeds <N|START:COUNT>"
+          ],
+          "tip": [
+            "运行一个范围或数量的种子。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--show-output",
+          "tip": [
+            "显示通过测试的输出。"
+          ]
+        },
+        {
+          "name": "--shrink-probes",
+          "usage": [
+            "--shrink-probes <N>"
+          ],
+          "tip": [
+            "设置收缩探测次数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--skip-tag",
+          "usage": [
+            "--skip-tag <TAG>"
+          ],
+          "tip": [
+            "排除带有指定标签的测试。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--slowest",
+          "usage": [
+            "--slowest <N>"
+          ],
+          "tip": [
+            "列出最慢的 N 个测试。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--tag",
+          "usage": [
+            "--tag <TAG>"
+          ],
+          "tip": [
+            "只运行带有指定标签的测试。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--timeout",
+          "usage": [
+            "--timeout <SEC|TEST=SEC>"
+          ],
+          "tip": [
+            "设置每个测试的超时时间。"
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--trace",
+          "tip": [
+            "在 VM 上跟踪一个测试用例。"
+          ]
+        },
+        {
+          "name": "--trials",
+          "usage": [
+            "--trials <N>"
+          ],
+          "tip": [
+            "设置试验次数。"
+          ],
+          "next": []
+        },
+        {
+          "name": "--tsan",
+          "tip": [
+            "启用线程 sanitizer。"
+          ]
+        },
+        {
+          "name": "--ubsan",
+          "tip": [
+            "为 C 与 Objective-C 启用未定义行为 sanitizer。"
+          ]
+        },
+        {
+          "name": "--update",
+          "tip": [
+            "更新期望的测试输出。"
+          ]
+        },
+        {
+          "name": "-k",
+          "usage": [
+            "-k <TEXT>"
+          ],
+          "tip": [
+            "按子串过滤测试。"
+          ],
+          "repeat": 99,
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "toolchain",
+      "usage": [
+        "toolchain <install|list|default|use>"
+      ],
+      "tip": [
+        "管理已安装的编译器版本。"
+      ],
+      "next": [
+        {
+          "name": "default",
+          "usage": [
+            "default <ver>"
+          ],
+          "tip": [
+            "设置默认工具链。"
+          ]
+        },
+        {
+          "name": "install",
+          "usage": [
+            "install <ver>"
+          ],
+          "tip": [
+            "安装编译器工具链。"
+          ]
+        },
+        {
+          "name": "list",
+          "tip": [
+            "列出已安装的工具链。"
+          ]
+        },
+        {
+          "name": "use",
+          "usage": [
+            "use <ver>"
+          ],
+          "tip": [
+            "为当前项目固定工具链。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "tip": [
+        "更新 Blood CLI。"
+      ],
+      "option": [
+        {
+          "name": "--check",
+          "tip": [
+            "只检查更新，不安装。"
+          ]
+        },
+        {
+          "name": "--offline",
+          "tip": [
+            "离线工作。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "tip": [
+        "打印编译器版本。"
+      ]
+    }
+  ],
+  "option": [
+    {
+      "name": "--help-all",
+      "tip": [
+        "显示所有命令及其用法概要。"
+      ]
+    },
+    {
+      "name": "--version",
+      "alias": [
+        "-V"
+      ],
+      "usage": [
+        "-V, --version"
+      ],
+      "tip": [
+        "显示版本。"
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--all-errors",
+      "tip": [
+        "报告所有错误，而不是在第一个错误处停止。"
+      ]
+    },
+    {
+      "name": "--color",
+      "usage": [
+        "--color <WHEN>"
+      ],
+      "tip": [
+        "设置颜色模式。",
+        "可能值: never, always, auto"
+      ],
+      "next": [
+        {
+          "name": "always"
+        },
+        {
+          "name": "auto"
+        },
+        {
+          "name": "never"
+        }
+      ]
+    },
+    {
+      "name": "--db",
+      "usage": [
+        "--db <DIR>"
+      ],
+      "tip": [
+        "使用 DIR 中的存储，而不是默认缓存。"
+      ],
+      "next": []
+    },
+    {
+      "name": "--format",
+      "usage": [
+        "--format <FMT>"
+      ],
+      "tip": [
+        "设置输出格式。",
+        "可能值: tty, compact, json"
+      ],
+      "next": [
+        {
+          "name": "compact"
+        },
+        {
+          "name": "json"
+        },
+        {
+          "name": "tty"
+        }
+      ]
+    },
+    {
+      "name": "--frozen",
+      "tip": [
+        "拒绝修改文件或存储。"
+      ]
+    },
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "显示帮助。"
+      ]
+    },
+    {
+      "name": "--json",
+      "tip": [
+        "输出机器可读的 JSON。"
+      ]
+    },
+    {
+      "name": "--no-color",
+      "tip": [
+        "禁用彩色输出。"
+      ]
+    },
+    {
+      "name": "--read-only-store",
+      "tip": [
+        "禁用声明式工作区同步并拒绝已修改的文件。"
+      ]
+    },
+    {
+      "name": "--self-profile",
+      "tip": [
+        "报告编译器各阶段耗时。"
+      ]
+    },
+    {
+      "name": "--self-profile-json",
+      "tip": [
+        "以 JSON 报告编译器各阶段耗时。"
+      ]
+    },
+    {
+      "name": "--self-profile-trace",
+      "usage": [
+        "--self-profile-trace <FILE>"
+      ],
+      "tip": [
+        "将编译器执行跟踪写入 FILE。"
+      ],
+      "next": []
+    },
+    {
+      "name": "--slot",
+      "usage": [
+        "--slot <NAME>"
+      ],
+      "tip": [
+        "指定存储槽位名称。"
+      ],
+      "next": []
+    },
+    {
+      "name": "--store-branch",
+      "usage": [
+        "--store-branch <NAME>"
+      ],
+      "tip": [
+        "选择存储分支。"
+      ],
+      "next": []
+    }
+  ]
+}

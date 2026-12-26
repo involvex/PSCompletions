@@ -1,0 +1,2407 @@
+{
+  "meta": {
+    "url": "https://github.com/anomalyco/blood",
+    "description": [
+      "A stupidly fast language for building anything."
+    ]
+  },
+  "next": [
+    {
+      "name": "bench",
+      "usage": [
+        "bench [FILE|DIR|NAME...]"
+      ],
+      "tip": [
+        "Time public bench_* functions with a regression gate."
+      ],
+      "option": [
+        {
+          "name": "--compare",
+          "usage": [
+            "--compare <REF>"
+          ],
+          "tip": [
+            "Compare against a saved baseline."
+          ],
+          "next": []
+        },
+        {
+          "name": "--hw",
+          "tip": [
+            "Report hardware counters."
+          ]
+        },
+        {
+          "name": "--min-ms",
+          "usage": [
+            "--min-ms <MS>"
+          ],
+          "tip": [
+            "Set the minimum measurement time in milliseconds."
+          ],
+          "next": []
+        },
+        {
+          "name": "--samples",
+          "usage": [
+            "--samples <N>"
+          ],
+          "tip": [
+            "Set the number of samples."
+          ],
+          "next": []
+        },
+        {
+          "name": "--save",
+          "usage": [
+            "--save <PATH|NAME>"
+          ],
+          "tip": [
+            "Save a benchmark or profile baseline."
+          ],
+          "next": []
+        },
+        {
+          "name": "--sums",
+          "usage": [
+            "--sums <TSV>"
+          ],
+          "tip": [
+            "Write a TSV summary."
+          ],
+          "next": []
+        },
+        {
+          "name": "--twin",
+          "usage": [
+            "--twin <NAME>"
+          ],
+          "tip": [
+            "Name a twin benchmark."
+          ],
+          "next": []
+        },
+        {
+          "name": "--warmup-ms",
+          "usage": [
+            "--warmup-ms <MS>"
+          ],
+          "tip": [
+            "Set the warm-up time in milliseconds."
+          ],
+          "next": []
+        },
+        {
+          "name": "-k",
+          "usage": [
+            "-k <SUBSTR>"
+          ],
+          "tip": [
+            "Filter benchmarks by substring."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "usage": [
+        "build [ENTRY]"
+      ],
+      "tip": [
+        "Build a binary, shared library, wasm module, or IR."
+      ],
+      "option": [
+        {
+          "name": "--asan",
+          "tip": [
+            "Enable the address sanitizer."
+          ]
+        },
+        {
+          "name": "--dev",
+          "tip": [
+            "Use no optimization for a quick build."
+          ]
+        },
+        {
+          "name": "--emit",
+          "usage": [
+            "--emit <exe|dylib|cdylib|staticlib|ir>"
+          ],
+          "tip": [
+            "Select the emitted artifact kind.",
+            "Possible values: exe, dylib, cdylib, staticlib, ir"
+          ],
+          "next": [
+            {
+              "name": "cdylib"
+            },
+            {
+              "name": "dylib"
+            },
+            {
+              "name": "exe"
+            },
+            {
+              "name": "ir"
+            },
+            {
+              "name": "staticlib"
+            }
+          ]
+        },
+        {
+          "name": "--emit-header",
+          "usage": [
+            "--emit-header <PATH>"
+          ],
+          "tip": [
+            "Write the C header for a cdylib or staticlib."
+          ],
+          "next": []
+        },
+        {
+          "name": "--lto",
+          "usage": [
+            "--lto <off|thin|full>"
+          ],
+          "tip": [
+            "Select link-time optimization.",
+            "Possible values: off, thin, full"
+          ],
+          "next": [
+            {
+              "name": "full"
+            },
+            {
+              "name": "off"
+            },
+            {
+              "name": "thin"
+            }
+          ]
+        },
+        {
+          "name": "--opt",
+          "usage": [
+            "--opt <0|1|2|3|s|z>"
+          ],
+          "tip": [
+            "Set the optimization level.",
+            "Possible values: 0, 1, 2, 3, s, z"
+          ],
+          "next": [
+            {
+              "name": "0"
+            },
+            {
+              "name": "1"
+            },
+            {
+              "name": "2"
+            },
+            {
+              "name": "3"
+            },
+            {
+              "name": "s"
+            },
+            {
+              "name": "z"
+            }
+          ]
+        },
+        {
+          "name": "--pgo",
+          "usage": [
+            "--pgo <off|generate[=DIR]|use=PATH>"
+          ],
+          "tip": [
+            "Configure profile-guided optimization.",
+            "Possible values: off, generate, generate=<DIR>, use=<PATH>"
+          ],
+          "next": [
+            {
+              "name": "generate"
+            },
+            {
+              "name": "generate=<DIR>"
+            },
+            {
+              "name": "off"
+            },
+            {
+              "name": "use=<PATH>"
+            }
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "Produce a release build."
+          ]
+        },
+        {
+          "name": "--rt-prefix",
+          "usage": [
+            "--rt-prefix <NAME>"
+          ],
+          "tip": [
+            "Prefix runtime hooks in a C library."
+          ],
+          "next": []
+        },
+        {
+          "name": "--state-type",
+          "usage": [
+            "--state-type <TYPE>"
+          ],
+          "tip": [
+            "Record the state layout for a hot-reloadable dylib."
+          ],
+          "next": []
+        },
+        {
+          "name": "--symbols",
+          "tip": [
+            "Keep debug symbols in the output."
+          ]
+        },
+        {
+          "name": "--target",
+          "usage": [
+            "--target <TRIPLE>"
+          ],
+          "tip": [
+            "Build for another platform.",
+            "Possible values and LLVM triples listed in docs/targets.md."
+          ],
+          "next": [
+            {
+              "name": "aarch64-apple-darwin"
+            },
+            {
+              "name": "aarch64-pc-windows-msvc"
+            },
+            {
+              "name": "aarch64-unknown-linux-android28"
+            },
+            {
+              "name": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "android-arm64"
+            },
+            {
+              "name": "arm64-apple-ios17.4"
+            },
+            {
+              "name": "arm64-apple-ios17.4-macabi"
+            },
+            {
+              "name": "arm64-apple-ios17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-tvos17.4"
+            },
+            {
+              "name": "arm64-apple-tvos17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-watchos26.0"
+            },
+            {
+              "name": "arm64-apple-xros1.1"
+            },
+            {
+              "name": "arm64-apple-xros1.1-simulator"
+            },
+            {
+              "name": "ios-arm64"
+            },
+            {
+              "name": "ios-sim-arm64"
+            },
+            {
+              "name": "linux-arm64"
+            },
+            {
+              "name": "linux-x64"
+            },
+            {
+              "name": "maccatalyst-arm64"
+            },
+            {
+              "name": "macos-arm64"
+            },
+            {
+              "name": "macos-x64"
+            },
+            {
+              "name": "tvos-arm64"
+            },
+            {
+              "name": "tvos-sim-arm64"
+            },
+            {
+              "name": "visionos-arm64"
+            },
+            {
+              "name": "visionos-sim-arm64"
+            },
+            {
+              "name": "wasm32-unknown"
+            },
+            {
+              "name": "wasm32-unknown-unknown"
+            },
+            {
+              "name": "wasm32-wasi"
+            },
+            {
+              "name": "wasm32-wasip1"
+            },
+            {
+              "name": "watchos-arm64"
+            },
+            {
+              "name": "windows-arm64"
+            },
+            {
+              "name": "windows-x64"
+            },
+            {
+              "name": "x86_64-apple-darwin"
+            },
+            {
+              "name": "x86_64-pc-windows-msvc"
+            },
+            {
+              "name": "x86_64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "name": "--tsan",
+          "tip": [
+            "Enable the thread sanitizer."
+          ]
+        },
+        {
+          "name": "--ubsan",
+          "tip": [
+            "Enable the undefined-behavior sanitizer for C and Objective-C."
+          ]
+        },
+        {
+          "name": "-o",
+          "usage": [
+            "-o <OUT>"
+          ],
+          "tip": [
+            "Write the output to OUT."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "cache",
+      "usage": [
+        "cache prune"
+      ],
+      "tip": [
+        "Manage the host cache."
+      ],
+      "option": [
+        {
+          "name": "--dry-run",
+          "tip": [
+            "Preview lint fixes without writing."
+          ]
+        },
+        {
+          "name": "--max-gb",
+          "usage": [
+            "--max-gb <N>"
+          ],
+          "tip": [
+            "Limit prune to at most N GiB."
+          ],
+          "next": []
+        }
+      ],
+      "next": [
+        {
+          "name": "prune",
+          "tip": [
+            "Prune rebuildable cache entries."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "usage": [
+        "check [PATH|SYM...]"
+      ],
+      "tip": [
+        "Check types and ownership."
+      ]
+    },
+    {
+      "name": "daemon",
+      "usage": [
+        "daemon <start|stop|status|serve>"
+      ],
+      "tip": [
+        "Control the background daemon."
+      ],
+      "option": [
+        {
+          "name": "--stdio",
+          "tip": [
+            "Use stdio for the daemon server."
+          ]
+        }
+      ],
+      "next": [
+        {
+          "name": "serve",
+          "tip": [
+            "Serve the daemon."
+          ],
+          "option": [
+            {
+              "name": "--stdio",
+              "tip": [
+                "Use stdio for the daemon server."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "tip": [
+            "Start the daemon."
+          ]
+        },
+        {
+          "name": "status",
+          "tip": [
+            "Report daemon status."
+          ]
+        },
+        {
+          "name": "stop",
+          "tip": [
+            "Stop the daemon."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "guide",
+      "usage": [
+        "guide [topic|list]"
+      ],
+      "tip": [
+        "Print an offline language or std reference card."
+      ],
+      "next": [
+        {
+          "name": "bytes",
+          "tip": [
+            "Bytes, [u8], str vs Vec<u8>, what copies vs borrows, UTF-8, Reader/Writer, bind.Pack"
+          ]
+        },
+        {
+          "name": "concurrency",
+          "tip": [
+            "Tasks, PoolTasks, scoped parallelism, channels, Mutex, atomics, cancellation"
+          ]
+        },
+        {
+          "name": "effects",
+          "tip": [
+            "needs/fails/provide, try/catch, ?/??, defer/errdefer, diagnostic codes"
+          ]
+        },
+        {
+          "name": "ffi",
+          "tip": [
+            "Declaring C code, extern service, @export, abi.C, library builds, WebAssembly"
+          ]
+        },
+        {
+          "name": "language",
+          "tip": [
+            "Syntax, types, structs/enums, pattern matching, traits, generics, loops, closures, visibility"
+          ]
+        },
+        {
+          "name": "list",
+          "tip": [
+            "List all guide topics."
+          ]
+        },
+        {
+          "name": "naming",
+          "tip": [
+            "Canonical vocabulary, lookup/ownership suffixes, predicates, avoiding stutter"
+          ]
+        },
+        {
+          "name": "overview",
+          "tip": [
+            "Show the overview card."
+          ]
+        },
+        {
+          "name": "ownership",
+          "tip": [
+            "Borrows, mut/move at call sites, linear types, 24-byte buffers, views, clone ladder"
+          ]
+        },
+        {
+          "name": "packages",
+          "tip": [
+            "package.blood, workspace.blood, blood pkg, blood toolchain, and a list of Blood's own packages"
+          ]
+        },
+        {
+          "name": "perf",
+          "tip": [
+            "blood profile, blood bench, @budget, @overflow, SIMD, hidden clones, files and sockets"
+          ]
+        },
+        {
+          "name": "std",
+          "tip": [
+            "Show the stdlib cheat sheet."
+          ]
+        },
+        {
+          "name": "style",
+          "tip": [
+            "Everyday Prefer/Avoid idioms, package/file layout, visibility, fluent config, build DSLs"
+          ]
+        },
+        {
+          "name": "testing",
+          "tip": [
+            "test blocks, assert, dbg(), TempDir, MemFs, blood test flags, --seeds, pkg/verify"
+          ]
+        },
+        {
+          "name": "traps",
+          "tip": [
+            "Common compiler/runtime traps, CLI refusals, and what Blood does not have yet"
+          ]
+        },
+        {
+          "name": "ui",
+          "tip": [
+            "pkg/ui native GUI, pkg/tui terminal UI, pkg/terminal (App, Style, tokens)"
+          ]
+        },
+        {
+          "name": "upgrading",
+          "tip": [
+            "blood update, toolchain use, UPGRADE.md, api-diff.txt, pkg update, rewrite, lint --fix"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "usage": [
+        "help [--all | <verb>]"
+      ],
+      "tip": [
+        "Display help information."
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "tip": [
+            "Show all available verbs."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lint",
+      "usage": [
+        "lint [NAME|FILE...]"
+      ],
+      "tip": [
+        "Lint for soundness, style, and dead code."
+      ],
+      "option": [
+        {
+          "name": "--dead",
+          "tip": [
+            "List definitions that nothing reaches."
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "Preview lint fixes without writing."
+          ]
+        },
+        {
+          "name": "--entry",
+          "usage": [
+            "--entry <VAL>"
+          ],
+          "tip": [
+            "Add an entry point for dead-code analysis."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--fix",
+          "tip": [
+            "Apply lint fixes."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "load",
+      "usage": [
+        "load DIR"
+      ],
+      "tip": [
+        "Load a package or workspace into the store."
+      ],
+      "option": [
+        {
+          "name": "--stage-only",
+          "tip": [
+            "Skip checking when loading."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lsp",
+      "tip": [
+        "Start the language server."
+      ]
+    },
+    {
+      "name": "map",
+      "usage": [
+        "map [PATH|GLOB...]"
+      ],
+      "tip": [
+        "Map the workspace tree and outline."
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "tip": [
+            "Include all matches."
+          ]
+        },
+        {
+          "name": "--deps",
+          "tip": [
+            "Include module dependencies."
+          ]
+        },
+        {
+          "name": "--docs",
+          "tip": [
+            "Include documentation."
+          ]
+        },
+        {
+          "name": "--file",
+          "usage": [
+            "--file <VAL>"
+          ],
+          "tip": [
+            "Restrict the query to files."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--hotspots",
+          "tip": [
+            "Report hotspots."
+          ]
+        },
+        {
+          "name": "--in",
+          "usage": [
+            "--in <VAL>"
+          ],
+          "tip": [
+            "Restrict the query to directories."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--kind",
+          "usage": [
+            "--kind <fn|type|trait|impl|test>"
+          ],
+          "tip": [
+            "Filter by definition kind.",
+            "Possible values: fn, type, trait, impl, test"
+          ],
+          "next": [
+            {
+              "name": "fn"
+            },
+            {
+              "name": "impl"
+            },
+            {
+              "name": "test"
+            },
+            {
+              "name": "trait"
+            },
+            {
+              "name": "type"
+            }
+          ]
+        },
+        {
+          "name": "--limit",
+          "usage": [
+            "--limit <N>"
+          ],
+          "tip": [
+            "Set the number of listed items."
+          ],
+          "next": []
+        },
+        {
+          "name": "--names",
+          "tip": [
+            "Show names only."
+          ]
+        },
+        {
+          "name": "--outline",
+          "tip": [
+            "Print an outline."
+          ]
+        },
+        {
+          "name": "--sig",
+          "tip": [
+            "Show only signatures."
+          ]
+        },
+        {
+          "name": "--smells",
+          "tip": [
+            "Report code smells."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "usage": [
+        "new [PATH]"
+      ],
+      "tip": [
+        "Create a package, library, or workspace."
+      ],
+      "option": [
+        {
+          "name": "--lib",
+          "tip": [
+            "Create a library package."
+          ]
+        },
+        {
+          "name": "--name",
+          "usage": [
+            "--name <PKG>"
+          ],
+          "tip": [
+            "Set the package name."
+          ],
+          "next": []
+        },
+        {
+          "name": "--workspace",
+          "tip": [
+            "Create a workspace instead of a package."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pkg",
+      "usage": [
+        "pkg <add|remove|update|lock|fetch|why|info>"
+      ],
+      "tip": [
+        "Manage dependencies and authority."
+      ],
+      "option": [
+        {
+          "name": "--allow-callback",
+          "usage": [
+            "--allow-callback <IDENT>"
+          ],
+          "tip": [
+            "Allow named C callbacks."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--allow-ffi",
+          "tip": [
+            "Allow FFI in the dependency."
+          ]
+        },
+        {
+          "name": "--branch",
+          "usage": [
+            "--branch <BRANCH>"
+          ],
+          "tip": [
+            "Select a Git branch for the dependency."
+          ],
+          "next": []
+        },
+        {
+          "name": "--caps",
+          "usage": [
+            "--caps <CAP,...>"
+          ],
+          "tip": [
+            "Grant capabilities to the dependency.",
+            "Possible values: Fs, Net, Process, Env, Stdio, Tty, Clock, Random, Db, Scheduler"
+          ],
+          "repeat": 99,
+          "separator": ",",
+          "next": [
+            {
+              "name": "Clock"
+            },
+            {
+              "name": "Db"
+            },
+            {
+              "name": "Env"
+            },
+            {
+              "name": "Fs"
+            },
+            {
+              "name": "Net"
+            },
+            {
+              "name": "Process"
+            },
+            {
+              "name": "Random"
+            },
+            {
+              "name": "Scheduler"
+            },
+            {
+              "name": "Stdio"
+            },
+            {
+              "name": "Tty"
+            }
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "tip": [
+            "Preview lint fixes without writing."
+          ]
+        },
+        {
+          "name": "--hash",
+          "usage": [
+            "--hash <HASH>"
+          ],
+          "tip": [
+            "Pin a dependency hash."
+          ],
+          "next": []
+        },
+        {
+          "name": "--name",
+          "usage": [
+            "--name <NAME>"
+          ],
+          "tip": [
+            "Override the dependency name."
+          ],
+          "next": []
+        },
+        {
+          "name": "--offline",
+          "tip": [
+            "Work offline."
+          ]
+        },
+        {
+          "name": "--path",
+          "usage": [
+            "--path <PATH>"
+          ],
+          "tip": [
+            "Use a local path as the dependency source."
+          ],
+          "next": []
+        },
+        {
+          "name": "--rev",
+          "usage": [
+            "--rev <REV>"
+          ],
+          "tip": [
+            "Select a Git revision for the dependency."
+          ],
+          "next": []
+        },
+        {
+          "name": "--tag",
+          "usage": [
+            "--tag <TAG>"
+          ],
+          "tip": [
+            "Run only tests with the given tag."
+          ],
+          "next": []
+        },
+        {
+          "name": "--test",
+          "tip": [
+            "Include test-only dependencies."
+          ]
+        }
+      ],
+      "next": [
+        {
+          "name": "add",
+          "usage": [
+            "add <SPEC>"
+          ],
+          "tip": [
+            "Add a dependency."
+          ],
+          "option": [
+            {
+              "name": "--allow-callback",
+              "usage": [
+                "--allow-callback <IDENT>"
+              ],
+              "tip": [
+                "Allow named C callbacks."
+              ],
+              "repeat": 99,
+              "next": []
+            },
+            {
+              "name": "--allow-ffi",
+              "tip": [
+                "Allow FFI in the dependency."
+              ]
+            },
+            {
+              "name": "--branch",
+              "usage": [
+                "--branch <BRANCH>"
+              ],
+              "tip": [
+                "Select a Git branch for the dependency."
+              ],
+              "next": []
+            },
+            {
+              "name": "--caps",
+              "usage": [
+                "--caps <CAP,...>"
+              ],
+              "tip": [
+                "Grant capabilities to the dependency.",
+                "Possible values: Fs, Net, Process, Env, Stdio, Tty, Clock, Random, Db, Scheduler"
+              ],
+              "repeat": 99,
+              "separator": ",",
+              "next": [
+                {
+                  "name": "Clock"
+                },
+                {
+                  "name": "Db"
+                },
+                {
+                  "name": "Env"
+                },
+                {
+                  "name": "Fs"
+                },
+                {
+                  "name": "Net"
+                },
+                {
+                  "name": "Process"
+                },
+                {
+                  "name": "Random"
+                },
+                {
+                  "name": "Scheduler"
+                },
+                {
+                  "name": "Stdio"
+                },
+                {
+                  "name": "Tty"
+                }
+              ]
+            },
+            {
+              "name": "--dry-run",
+              "tip": [
+                "Preview lint fixes without writing."
+              ]
+            },
+            {
+              "name": "--hash",
+              "usage": [
+                "--hash <HASH>"
+              ],
+              "tip": [
+                "Pin a dependency hash."
+              ],
+              "next": []
+            },
+            {
+              "name": "--name",
+              "usage": [
+                "--name <NAME>"
+              ],
+              "tip": [
+                "Override the dependency name."
+              ],
+              "next": []
+            },
+            {
+              "name": "--offline",
+              "tip": [
+                "Work offline."
+              ]
+            },
+            {
+              "name": "--path",
+              "usage": [
+                "--path <PATH>"
+              ],
+              "tip": [
+                "Use a local path as the dependency source."
+              ],
+              "next": []
+            },
+            {
+              "name": "--rev",
+              "usage": [
+                "--rev <REV>"
+              ],
+              "tip": [
+                "Select a Git revision for the dependency."
+              ],
+              "next": []
+            },
+            {
+              "name": "--tag",
+              "usage": [
+                "--tag <TAG>"
+              ],
+              "tip": [
+                "Run only tests with the given tag."
+              ],
+              "next": []
+            },
+            {
+              "name": "--test",
+              "tip": [
+                "Include test-only dependencies."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fetch",
+          "tip": [
+            "Fetch locked dependencies."
+          ],
+          "option": [
+            {
+              "name": "--offline",
+              "tip": [
+                "Work offline."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "usage": [
+            "info <NAME>"
+          ],
+          "tip": [
+            "Show package information."
+          ]
+        },
+        {
+          "name": "lock",
+          "tip": [
+            "Regenerate the lockfile."
+          ],
+          "option": [
+            {
+              "name": "--offline",
+              "tip": [
+                "Work offline."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "usage": [
+            "remove <NAME>"
+          ],
+          "tip": [
+            "Remove a dependency."
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "Preview lint fixes without writing."
+              ]
+            },
+            {
+              "name": "--test",
+              "tip": [
+                "Include test-only dependencies."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "usage": [
+            "update [<NAME>]"
+          ],
+          "tip": [
+            "Update dependencies."
+          ],
+          "option": [
+            {
+              "name": "--dry-run",
+              "tip": [
+                "Preview lint fixes without writing."
+              ]
+            },
+            {
+              "name": "--offline",
+              "tip": [
+                "Work offline."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "why",
+          "usage": [
+            "why <NAME>"
+          ],
+          "tip": [
+            "Explain why a dependency is present."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "usage": [
+        "profile [ENTRY|TARGET...]"
+      ],
+      "tip": [
+        "Profile runtime and compiler performance."
+      ],
+      "option": [
+        {
+          "name": "--against",
+          "usage": [
+            "--against <CMD>"
+          ],
+          "tip": [
+            "Compare against another command."
+          ],
+          "next": []
+        },
+        {
+          "name": "--alloc",
+          "tip": [
+            "Profile allocations."
+          ]
+        },
+        {
+          "name": "--allow-exit",
+          "usage": [
+            "--allow-exit <CODES>"
+          ],
+          "tip": [
+            "Set the comma-separated exit codes."
+          ],
+          "next": []
+        },
+        {
+          "name": "--asm",
+          "tip": [
+            "Show assembly for a substring."
+          ]
+        },
+        {
+          "name": "--bin",
+          "usage": [
+            "--bin <PATH>"
+          ],
+          "tip": [
+            "Use an already-built binary on the host."
+          ],
+          "next": []
+        },
+        {
+          "name": "--bytes",
+          "usage": [
+            "--bytes <N>"
+          ],
+          "tip": [
+            "Set the number of bytes to profile."
+          ],
+          "next": []
+        },
+        {
+          "name": "--callers",
+          "usage": [
+            "--callers <SUBSTR>"
+          ],
+          "tip": [
+            "Show callers of a substring in the sample."
+          ],
+          "next": []
+        },
+        {
+          "name": "--cdylib",
+          "tip": [
+            "Emit a hot-reloadable image."
+          ]
+        },
+        {
+          "name": "--compare",
+          "usage": [
+            "--compare <TAG|PATH>"
+          ],
+          "tip": [
+            "Compare against a saved baseline."
+          ],
+          "next": []
+        },
+        {
+          "name": "--diff-asm",
+          "usage": [
+            "--diff-asm <PATH[:SYM]>"
+          ],
+          "tip": [
+            "Diff assembly against a saved path and symbol."
+          ],
+          "next": []
+        },
+        {
+          "name": "--fn",
+          "usage": [
+            "--fn <SUBSTR>"
+          ],
+          "tip": [
+            "Show assembly for a substring."
+          ],
+          "next": []
+        },
+        {
+          "name": "--folded",
+          "usage": [
+            "--folded <PATH>"
+          ],
+          "tip": [
+            "Write a folded stack profile."
+          ],
+          "next": []
+        },
+        {
+          "name": "--heap-live",
+          "tip": [
+            "Report heap memory still live at exit."
+          ]
+        },
+        {
+          "name": "--limit",
+          "usage": [
+            "--limit <N>"
+          ],
+          "tip": [
+            "Set the number of listed items."
+          ],
+          "next": []
+        },
+        {
+          "name": "--lines",
+          "tip": [
+            "Attribute samples to lines."
+          ]
+        },
+        {
+          "name": "--mca",
+          "tip": [
+            "Run the LLVM machine-code analyzer."
+          ]
+        },
+        {
+          "name": "--no-checksum",
+          "tip": [
+            "Skip the stdout checksum across runs."
+          ]
+        },
+        {
+          "name": "--profdata",
+          "usage": [
+            "--profdata <PATH>"
+          ],
+          "tip": [
+            "Count PGO profile counts instead of timing."
+          ],
+          "next": []
+        },
+        {
+          "name": "--prove",
+          "tip": [
+            "Count checks before LLVM."
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "Produce a release build."
+          ]
+        },
+        {
+          "name": "--runs",
+          "usage": [
+            "--runs <N>"
+          ],
+          "tip": [
+            "Set the number of runs."
+          ],
+          "next": []
+        },
+        {
+          "name": "--sample",
+          "tip": [
+            "Sample where the program spends time."
+          ]
+        },
+        {
+          "name": "--sampler",
+          "usage": [
+            "--sampler <MODE>"
+          ],
+          "tip": [
+            "Select the sampling mode."
+          ],
+          "next": []
+        },
+        {
+          "name": "--samply",
+          "tip": [
+            "Open the profile in samply."
+          ]
+        },
+        {
+          "name": "--save",
+          "usage": [
+            "--save <TAG|PATH>"
+          ],
+          "tip": [
+            "Save a benchmark or profile baseline."
+          ],
+          "next": []
+        },
+        {
+          "name": "--static",
+          "tip": [
+            "Build a static library."
+          ]
+        },
+        {
+          "name": "--sums",
+          "usage": [
+            "--sums <TSV>"
+          ],
+          "tip": [
+            "Write a TSV summary."
+          ],
+          "next": []
+        },
+        {
+          "name": "--target",
+          "usage": [
+            "--target <TRIPLE>"
+          ],
+          "tip": [
+            "Build for another platform.",
+            "Possible values and LLVM triples listed in docs/targets.md."
+          ],
+          "next": [
+            {
+              "name": "aarch64-apple-darwin"
+            },
+            {
+              "name": "aarch64-pc-windows-msvc"
+            },
+            {
+              "name": "aarch64-unknown-linux-android28"
+            },
+            {
+              "name": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "android-arm64"
+            },
+            {
+              "name": "arm64-apple-ios17.4"
+            },
+            {
+              "name": "arm64-apple-ios17.4-macabi"
+            },
+            {
+              "name": "arm64-apple-ios17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-tvos17.4"
+            },
+            {
+              "name": "arm64-apple-tvos17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-watchos26.0"
+            },
+            {
+              "name": "arm64-apple-xros1.1"
+            },
+            {
+              "name": "arm64-apple-xros1.1-simulator"
+            },
+            {
+              "name": "ios-arm64"
+            },
+            {
+              "name": "ios-sim-arm64"
+            },
+            {
+              "name": "linux-arm64"
+            },
+            {
+              "name": "linux-x64"
+            },
+            {
+              "name": "maccatalyst-arm64"
+            },
+            {
+              "name": "macos-arm64"
+            },
+            {
+              "name": "macos-x64"
+            },
+            {
+              "name": "tvos-arm64"
+            },
+            {
+              "name": "tvos-sim-arm64"
+            },
+            {
+              "name": "visionos-arm64"
+            },
+            {
+              "name": "visionos-sim-arm64"
+            },
+            {
+              "name": "wasm32-unknown"
+            },
+            {
+              "name": "wasm32-unknown-unknown"
+            },
+            {
+              "name": "wasm32-wasi"
+            },
+            {
+              "name": "wasm32-wasip1"
+            },
+            {
+              "name": "watchos-arm64"
+            },
+            {
+              "name": "windows-arm64"
+            },
+            {
+              "name": "windows-x64"
+            },
+            {
+              "name": "x86_64-apple-darwin"
+            },
+            {
+              "name": "x86_64-pc-windows-msvc"
+            },
+            {
+              "name": "x86_64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "name": "--threads",
+          "usage": [
+            "--threads <LIST>"
+          ],
+          "tip": [
+            "Set thread list for profiling."
+          ],
+          "next": []
+        },
+        {
+          "name": "--warmup",
+          "usage": [
+            "--warmup <N>"
+          ],
+          "tip": [
+            "Set the number of warm-up runs."
+          ],
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "rewrite",
+      "usage": [
+        "rewrite [--to <VERSION> | --pass <NAME> | RULES.blood]"
+      ],
+      "tip": [
+        "Apply migration rules or bundled release migrations."
+      ],
+      "option": [
+        {
+          "name": "--allow-dirty",
+          "tip": [
+            "Allow rewriting a dirty working tree."
+          ]
+        },
+        {
+          "name": "--apply",
+          "tip": [
+            "Apply rewrites to files."
+          ]
+        },
+        {
+          "name": "--from",
+          "usage": [
+            "--from <VERSION>"
+          ],
+          "tip": [
+            "Select the starting version for a migration."
+          ],
+          "next": [
+            {
+              "name": "0.0.23"
+            },
+            {
+              "name": "0.0.24"
+            }
+          ]
+        },
+        {
+          "name": "--in",
+          "usage": [
+            "--in <VAL>"
+          ],
+          "tip": [
+            "Restrict the query to directories."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--list",
+          "tip": [
+            "Preview all migrations without applying."
+          ]
+        },
+        {
+          "name": "--pass",
+          "usage": [
+            "--pass <NAME>"
+          ],
+          "tip": [
+            "Run a named built-in rewrite pass.",
+            "Possible values: namespace-semicolon, explicit-visibility, bare-match-variant, leading-dot, callable-type, attribute-syntax"
+          ],
+          "next": [
+            {
+              "name": "attribute-syntax"
+            },
+            {
+              "name": "bare-match-variant"
+            },
+            {
+              "name": "callable-type"
+            },
+            {
+              "name": "explicit-visibility"
+            },
+            {
+              "name": "leading-dot"
+            },
+            {
+              "name": "namespace-semicolon"
+            }
+          ]
+        },
+        {
+          "name": "--to",
+          "usage": [
+            "--to <VERSION>"
+          ],
+          "tip": [
+            "Select a rewrite migration target version."
+          ],
+          "next": [
+            {
+              "name": "0.0.23"
+            },
+            {
+              "name": "0.0.24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "usage": [
+        "run [ENTRY | FILE.blood]"
+      ],
+      "tip": [
+        "Build and run an entry or a .blood script."
+      ],
+      "option": [
+        {
+          "name": "--dev",
+          "tip": [
+            "Use no optimization for a quick build."
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "Produce a release build."
+          ]
+        },
+        {
+          "name": "--symbols",
+          "tip": [
+            "Keep debug symbols in the output."
+          ]
+        },
+        {
+          "name": "--target",
+          "usage": [
+            "--target <TRIPLE>"
+          ],
+          "tip": [
+            "Build for another platform.",
+            "Possible values and LLVM triples listed in docs/targets.md."
+          ],
+          "next": [
+            {
+              "name": "aarch64-apple-darwin"
+            },
+            {
+              "name": "aarch64-pc-windows-msvc"
+            },
+            {
+              "name": "aarch64-unknown-linux-android28"
+            },
+            {
+              "name": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "android-arm64"
+            },
+            {
+              "name": "arm64-apple-ios17.4"
+            },
+            {
+              "name": "arm64-apple-ios17.4-macabi"
+            },
+            {
+              "name": "arm64-apple-ios17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-tvos17.4"
+            },
+            {
+              "name": "arm64-apple-tvos17.4-simulator"
+            },
+            {
+              "name": "arm64-apple-watchos26.0"
+            },
+            {
+              "name": "arm64-apple-xros1.1"
+            },
+            {
+              "name": "arm64-apple-xros1.1-simulator"
+            },
+            {
+              "name": "ios-arm64"
+            },
+            {
+              "name": "ios-sim-arm64"
+            },
+            {
+              "name": "linux-arm64"
+            },
+            {
+              "name": "linux-x64"
+            },
+            {
+              "name": "maccatalyst-arm64"
+            },
+            {
+              "name": "macos-arm64"
+            },
+            {
+              "name": "macos-x64"
+            },
+            {
+              "name": "tvos-arm64"
+            },
+            {
+              "name": "tvos-sim-arm64"
+            },
+            {
+              "name": "visionos-arm64"
+            },
+            {
+              "name": "visionos-sim-arm64"
+            },
+            {
+              "name": "wasm32-unknown"
+            },
+            {
+              "name": "wasm32-unknown-unknown"
+            },
+            {
+              "name": "wasm32-wasi"
+            },
+            {
+              "name": "wasm32-wasip1"
+            },
+            {
+              "name": "watchos-arm64"
+            },
+            {
+              "name": "windows-arm64"
+            },
+            {
+              "name": "windows-x64"
+            },
+            {
+              "name": "x86_64-apple-darwin"
+            },
+            {
+              "name": "x86_64-pc-windows-msvc"
+            },
+            {
+              "name": "x86_64-unknown-linux-gnu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "usage": [
+        "show [SYM...]"
+      ],
+      "tip": [
+        "Inspect symbols, signatures, and callers."
+      ],
+      "option": [
+        {
+          "name": "--all",
+          "tip": [
+            "Include all matches."
+          ]
+        },
+        {
+          "name": "--callers",
+          "tip": [
+            "Show who calls a symbol."
+          ]
+        },
+        {
+          "name": "--docs",
+          "tip": [
+            "Include documentation."
+          ]
+        },
+        {
+          "name": "--expanded",
+          "tip": [
+            "Show code expanded from derives."
+          ]
+        },
+        {
+          "name": "--kind",
+          "usage": [
+            "--kind <calls|types|traits|impls|all>"
+          ],
+          "tip": [
+            "Select the kind of caller or definition.",
+            "Possible values: calls, types, traits, impls, all"
+          ],
+          "next": [
+            {
+              "name": "all"
+            },
+            {
+              "name": "calls"
+            },
+            {
+              "name": "impls"
+            },
+            {
+              "name": "traits"
+            },
+            {
+              "name": "types"
+            }
+          ]
+        },
+        {
+          "name": "--sig",
+          "tip": [
+            "Show only signatures."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "usage": [
+        "test [TARGET...]"
+      ],
+      "tip": [
+        "Run tests and fuzzing."
+      ],
+      "option": [
+        {
+          "name": "--all-reaching",
+          "tip": [
+            "Widen the set of tests reached by a target."
+          ]
+        },
+        {
+          "name": "--asan",
+          "tip": [
+            "Enable the address sanitizer."
+          ]
+        },
+        {
+          "name": "--dev",
+          "tip": [
+            "Use no optimization for a quick build."
+          ]
+        },
+        {
+          "name": "--engine",
+          "usage": [
+            "--engine <vm|native>"
+          ],
+          "tip": [
+            "Run tests on the VM instead of natively.",
+            "Possible values: vm, native"
+          ],
+          "next": [
+            {
+              "name": "native"
+            },
+            {
+              "name": "vm"
+            }
+          ]
+        },
+        {
+          "name": "--exact",
+          "tip": [
+            "Run tests with the exact given name."
+          ]
+        },
+        {
+          "name": "--fail-fast",
+          "alias": [
+            "-x"
+          ],
+          "usage": [
+            "-x, --fail-fast"
+          ],
+          "tip": [
+            "Stop at the first failing test."
+          ]
+        },
+        {
+          "name": "--failed",
+          "tip": [
+            "Rerun the last failing tests."
+          ]
+        },
+        {
+          "name": "--fuzz",
+          "usage": [
+            "--fuzz <N|Ns>"
+          ],
+          "tip": [
+            "Search for a failing input by candidates or seconds."
+          ],
+          "next": []
+        },
+        {
+          "name": "--guard",
+          "tip": [
+            "Check integer overflow in release tests."
+          ]
+        },
+        {
+          "name": "--guard=",
+          "usage": [
+            "--guard=<underflow>"
+          ],
+          "tip": [
+            "Also check unsigned underflow.",
+            "Possible values: underflow"
+          ],
+          "next": [
+            {
+              "name": "underflow"
+            }
+          ]
+        },
+        {
+          "name": "--last",
+          "tip": [
+            "Print the last saved test report."
+          ]
+        },
+        {
+          "name": "--list",
+          "tip": [
+            "Only list tests, without running them."
+          ]
+        },
+        {
+          "name": "--release",
+          "tip": [
+            "Produce a release build."
+          ]
+        },
+        {
+          "name": "--replay",
+          "usage": [
+            "--replay <TOKEN>"
+          ],
+          "tip": [
+            "Replay a bt1_ failure token."
+          ],
+          "next": []
+        },
+        {
+          "name": "--seed",
+          "usage": [
+            "--seed <N>"
+          ],
+          "tip": [
+            "Run one seed."
+          ],
+          "next": []
+        },
+        {
+          "name": "--seeds",
+          "usage": [
+            "--seeds <N|START:COUNT>"
+          ],
+          "tip": [
+            "Run a range or count of seeds."
+          ],
+          "next": []
+        },
+        {
+          "name": "--show-output",
+          "tip": [
+            "Show output from passing tests."
+          ]
+        },
+        {
+          "name": "--shrink-probes",
+          "usage": [
+            "--shrink-probes <N>"
+          ],
+          "tip": [
+            "Set the number of shrink probes."
+          ],
+          "next": []
+        },
+        {
+          "name": "--skip-tag",
+          "usage": [
+            "--skip-tag <TAG>"
+          ],
+          "tip": [
+            "Exclude tests with the given tag."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--slowest",
+          "usage": [
+            "--slowest <N>"
+          ],
+          "tip": [
+            "Report the N slowest tests."
+          ],
+          "next": []
+        },
+        {
+          "name": "--tag",
+          "usage": [
+            "--tag <TAG>"
+          ],
+          "tip": [
+            "Run only tests with the given tag."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--timeout",
+          "usage": [
+            "--timeout <SEC|TEST=SEC>"
+          ],
+          "tip": [
+            "Set per-test timeouts."
+          ],
+          "repeat": 99,
+          "next": []
+        },
+        {
+          "name": "--trace",
+          "tip": [
+            "Trace one test case on the VM."
+          ]
+        },
+        {
+          "name": "--trials",
+          "usage": [
+            "--trials <N>"
+          ],
+          "tip": [
+            "Set the number of trials."
+          ],
+          "next": []
+        },
+        {
+          "name": "--tsan",
+          "tip": [
+            "Enable the thread sanitizer."
+          ]
+        },
+        {
+          "name": "--ubsan",
+          "tip": [
+            "Enable the undefined-behavior sanitizer for C and Objective-C."
+          ]
+        },
+        {
+          "name": "--update",
+          "tip": [
+            "Update expected test output."
+          ]
+        },
+        {
+          "name": "-k",
+          "usage": [
+            "-k <TEXT>"
+          ],
+          "tip": [
+            "Filter tests by substring."
+          ],
+          "repeat": 99,
+          "next": []
+        }
+      ]
+    },
+    {
+      "name": "toolchain",
+      "usage": [
+        "toolchain <install|list|default|use>"
+      ],
+      "tip": [
+        "Manage installed compiler versions."
+      ],
+      "next": [
+        {
+          "name": "default",
+          "usage": [
+            "default <ver>"
+          ],
+          "tip": [
+            "Set the default toolchain."
+          ]
+        },
+        {
+          "name": "install",
+          "usage": [
+            "install <ver>"
+          ],
+          "tip": [
+            "Install a compiler toolchain."
+          ]
+        },
+        {
+          "name": "list",
+          "tip": [
+            "List installed toolchains."
+          ]
+        },
+        {
+          "name": "use",
+          "usage": [
+            "use <ver>"
+          ],
+          "tip": [
+            "Pin the toolchain for the current project."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "tip": [
+        "Update the Blood CLI."
+      ],
+      "option": [
+        {
+          "name": "--check",
+          "tip": [
+            "Check for an update without installing."
+          ]
+        },
+        {
+          "name": "--offline",
+          "tip": [
+            "Work offline."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "tip": [
+        "Print the compiler version."
+      ]
+    }
+  ],
+  "option": [
+    {
+      "name": "--help-all",
+      "tip": [
+        "Show all verbs and synopses."
+      ]
+    },
+    {
+      "name": "--version",
+      "alias": [
+        "-V"
+      ],
+      "usage": [
+        "-V, --version"
+      ],
+      "tip": [
+        "Show the version."
+      ]
+    }
+  ],
+  "global_option": [
+    {
+      "name": "--all-errors",
+      "tip": [
+        "Report all errors instead of stopping at the first."
+      ]
+    },
+    {
+      "name": "--color",
+      "usage": [
+        "--color <WHEN>"
+      ],
+      "tip": [
+        "Set the color mode.",
+        "Possible values: never, always, auto"
+      ],
+      "next": [
+        {
+          "name": "always"
+        },
+        {
+          "name": "auto"
+        },
+        {
+          "name": "never"
+        }
+      ]
+    },
+    {
+      "name": "--db",
+      "usage": [
+        "--db <DIR>"
+      ],
+      "tip": [
+        "Use a store in DIR instead of the default cache."
+      ],
+      "next": []
+    },
+    {
+      "name": "--format",
+      "usage": [
+        "--format <FMT>"
+      ],
+      "tip": [
+        "Set the output format.",
+        "Possible values: tty, compact, json"
+      ],
+      "next": [
+        {
+          "name": "compact"
+        },
+        {
+          "name": "json"
+        },
+        {
+          "name": "tty"
+        }
+      ]
+    },
+    {
+      "name": "--frozen",
+      "tip": [
+        "Refuse to change files or the store."
+      ]
+    },
+    {
+      "name": "--help",
+      "alias": [
+        "-h"
+      ],
+      "usage": [
+        "-h, --help"
+      ],
+      "tip": [
+        "Show help."
+      ]
+    },
+    {
+      "name": "--json",
+      "tip": [
+        "Emit machine-readable JSON output."
+      ]
+    },
+    {
+      "name": "--no-color",
+      "tip": [
+        "Disable colored output."
+      ]
+    },
+    {
+      "name": "--read-only-store",
+      "tip": [
+        "Disable declarative workspace sync and refuse changed files."
+      ]
+    },
+    {
+      "name": "--self-profile",
+      "tip": [
+        "Report compiler phase timings."
+      ]
+    },
+    {
+      "name": "--self-profile-json",
+      "tip": [
+        "Report compiler phase timings as JSON."
+      ]
+    },
+    {
+      "name": "--self-profile-trace",
+      "usage": [
+        "--self-profile-trace <FILE>"
+      ],
+      "tip": [
+        "Write a compiler execution trace to FILE."
+      ],
+      "next": []
+    },
+    {
+      "name": "--slot",
+      "usage": [
+        "--slot <NAME>"
+      ],
+      "tip": [
+        "Name the store slot."
+      ],
+      "next": []
+    },
+    {
+      "name": "--store-branch",
+      "usage": [
+        "--store-branch <NAME>"
+      ],
+      "tip": [
+        "Select the store branch."
+      ],
+      "next": []
+    }
+  ]
+}
